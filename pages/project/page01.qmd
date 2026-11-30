@@ -1,83 +1,85 @@
 ---
-title: "This is the pages/project/page01.qmd title"
+title: "Data & Methods"
+subtitle: "Where the numbers come from, how I cleaned them, and why the charts look the way they do"
+author: "Emre Koçer"
 ---
 
-This is a Quarto website.
+## The data
 
-## This is a header
+The data come from the National Park Service's **IRMA Visitor Use Statistics** system (irma.nps.gov). Each row is one park unit in one month, January 1980 through December 2025. There are **190,444 rows** and **18 columns**, covering about 400 units of 20 types (National Park, National Monument, National Historic Site, National Seashore, and so on) across 7 NPS regions.
 
-With content ... 
+The main variable is **recreation visits**: people entering a park for recreation, as opposed to commuters, staff, or through-traffic. Each park counts these differently (traffic counters with a persons-per-vehicle multiplier, ticket counts, trail counters), so the numbers are well-documented estimates and not exact headcounts. The data also include overnight stays (tent, RV, backcountry, lodging), which I did not use.
 
-### And a sub-header 
+## Cleaning steps
 
-And more content ... 
+All cleaning happens in `pages/project/src/data/clean_park_visits.R`:
 
-along with full URL links <https://quarto.org/docs/websites> or  labelled [Claremont McKenna College](https://cmc.edu) links.
+| Issue found | What I did |
+|---|---|
+| One unit code (SAMA) has two names after Salem Maritime was redesignated | Used the most recent name so the unit is one series |
+| 4 rows have negative visit counts (NPS corrections, e.g. San Juan Island NHP, Nov 2002: -20,331) | Flagged them and set them to 0 |
+| The number of units reporting grows from 275 (1980) to 400 (2025) | Built an `in_since_1980` flag, and for the state map kept only units reporting every year 1990-2025, so new parks don't look like growth |
+| 20 park types are too many to compare | Grouped them into 5 groups: National Parks; Monuments; History & Memorials; Recreation & Water; Parkways, Preserves & Trails |
+| Need monthly and yearly views | Wrote a monthly park-level file and a yearly park-level summary (with summer share and peak month) to `data/cleaned/` |
 
+**Note on "National Park."** The `park_type` column holds each unit's *current* designation for every year. Units that were upgraded recently, such as Gateway Arch (2018), Indiana Dunes (2019) and New River Gorge (2020), count as National Parks for the whole series. That makes the "63 National Parks" a fixed set, which is what you want when comparing trends.
 
-### And a code block 
+## Analysis choices
 
-```{r, loading-libraries-and-functions}
-#| message: false
-#| warning: false
-#| include: false
+- **Five-year averages (Figures 4, 5, 6, 8).** Comparing 2005-09 to 2021-25 instead of single years keeps one fire, flood, or shutdown year from driving the result.
+- **Shares instead of counts (Figures 7, 8, 9).** These figures ask about the *shape* of the season, so each year or park is converted to the percent of its own yearly visits that fall in each month.
+- **Confidence intervals (Figure 7).** For each month and period I averaged the monthly share across the ten years and computed a t-based 95% confidence interval: mean ± t(0.975, n-1) × SD/√n.
+- **Distributions instead of averages (Figure 5).** Units are compared by median and interquartile range, with every unit shown, and units under 10,000 visits a year are dropped because small denominators produce extreme percentages.
+- **Seasonal center and strength (Figure 9).** Months wrap around (December sits next to January), so I averaged them as angles on a circle. The direction gives the center of a park's season. The length (0 to 1) gives how concentrated visits are. Parks with strength below 0.10 are labeled "All year," and the rest are split by whether their center falls in summer.
+- **Same-month-of-2019 index (Figure 10).** Each month of 2020-23 is divided by the same month of 2019 to remove seasonality, then smoothed with a 3-month rolling average.
+- **2020 left out of seasonal averages.** Closures in spring 2020 would distort any "typical year" shape.
 
-# libraries
-library(here)
-library(ggplot2) 
-library(dplyr) 
-source(here::here("pages", "project", "src", "functions", "save_plot_as_png.R"))
-```
+## Design system
 
+All ten figures share one theme (`src/functions/theme_parks.R`) so the site reads as one piece:
 
-```{r, getting-data}
-#| message: false
-#| warning: false
-#| include: false
+- **Color has one job per chart.** Blue is the main series. **Orange** is the single highlight (Great Smoky Mountains in Figure 3, Utah in Figure 4, the 2020 closure in Figure 2). Gray is context. A single blue ramp from light to dark encodes magnitude, with darker meaning more (Schloss et al., 2018). A **blue-gray-red** diverging scale with a neutral gray midpoint encodes growth vs. decline. I replaced the default viridis and rainbow-style palettes from my exploratory plots, because a single-hue ramp reads more intuitively as "more vs. less" (Liu & Heer, 2018).
+- **Headings state the finding; chart titles say what is plotted.** Each section heading is a sentence with the finding, a one-line box above the chart says why the chart is there, and the chart's own title and subtitle say exactly what is plotted and how to read it. Text such as titles plays a large role in what people remember and understand from a visualization (Borkin et al., 2015).
+- **Position first.** The comparisons that matter most (trend, before vs. after, monthly share) use position on a common scale. That is the most accurate channel in graphical perception experiments (Heer & Bostock, 2010). Color is saved for the heatmaps, where the goal is to see an overall pattern.
+- **Honest axes.** Where an axis does not start at zero (Figure 1), the subtitle says so and the annotations give the real percentages (Pandey et al., 2015; Witt, 2019). Figure 4 uses a log scale and says so in both the subtitle and the axis title.
+- **Plot types.** The ten figures use seven types, with no type used more than twice: line chart (1, 10), heatmap (2, 9), bar chart (ranked bar chart in 3, diverging bar chart in 8), dumbbell plot (4), box plot with jittered points (5), tile-grid map with sparklines (6), and interval (point-range) plot (7). Together they cover trends (1, 2, 10), comparisons (3, 4, 5, 6, 8), uncertainty (5, 7) and annotation and direct labels (1, 3, 4, 7, 8).
+- **Accessibility.** Every figure has descriptive alt text. Key values are labeled directly so no reader depends on color alone, and the blue and orange pair stays distinguishable for the most common forms of color blindness.
 
-# call script to read clean/wrangle and write data for later use 
-source(here::here("pages", "project", "src", "data", "data_cleaning.R"))
+## From exploration to final figures
 
-# read data
-mtcars <- readRDS(here::here("pages", "project", "data", "mtcars.Rds"))
-```
+My first round of exploratory plots (in `src/explore_park_visits.R`) used default ggplot styling: a viridis heatmap by region, a stacked area chart of park-group shares, and a scatterplot of summer share against park size. They showed that seasonality and the post-2013 jump were the most interesting patterns. The final figures change the design in four ways:
 
+- National totals moved from region-level to park-level views.
+- Stacked areas, which are hard to compare except on the bottom layer, became separate lines and small multiples.
+- Rainbow-like palettes became single-purpose colors.
+- Every chart got a plain title that says what is plotted, a section heading that states its finding, and annotations that explain the key points.
 
-```{r, plot-mpg-by-wt-for-cyl}
-#| echo: false
-#| message: false
-#| warning: false
+## Reproducing the site
 
-# create plot
-# recommendation: always save plots as png so that you have an easily accessible
-# plot file available for other purpose (slide, sharing, etc.); extracting plots
-# from a webpage manually is more difficult 
-# then embed the png into the webpage 
-#
-p <- 
-  mtcars |>
-  # get only 6 cylinder cars
-  filter(cyl %in% 4:6) |>
-  ggplot(mapping = aes(x = wt, y = mpg)) +
-  geom_point()
-```
+1. Open `bio-and-project-site.Rproj` in RStudio.
+2. Make sure `pages/project/data/park_visits_irma_nps_gov.Rds` exists. The cleaning script reads it.
+3. Render the site (`quarto render`, or Build > Render Website). `index.qmd` sources every `src/plots/fig*.R` script, which rebuilds the cleaned data if needed and saves each figure to `pages/project/figs/`.
 
-<!-- SAVE PLOT AS PNG -->
+Packages: `here`, `dplyr`, `tidyr`, `ggplot2`, `scales`, `ggrepel`, `ragg`.
 
-```{r, saveplot}
-#| message: false
-#| warning: false
-#| include: false
+All figure code is in `pages/project/src/plots/` (one script per figure, `fig01_...R` to `fig10_...R`, plus `00_setup.R`), and the shared theme is in `pages/project/src/functions/theme_parks.R`.
 
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-wt-for-cyl.png"
-)
-```
+## References
 
-## Plot Header
+Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., & Oliva, A. (2015). Beyond memorability: Visualization recognition and recall. *IEEE Transactions on Visualization and Computer Graphics, 22*(1), 519-528.
 
-![](/pages/project/figs/mpg-by-wt-for-cyl.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+Correll, M., & Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. *IEEE Transactions on Visualization and Computer Graphics, 20*(12), 2142-2151.
 
+Heer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*, 203-212.
 
+Liu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. *Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems*, 1-12.
+
+National Park Service. (2025). *Visitor Use Statistics* [Data set]. Integrated Resource Management Applications. https://irma.nps.gov/Stats/
+
+Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. *Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems*, 1469-1478.
+
+Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., & Wang, A. S. (2018). Mapping color to meaning in colormap data visualizations. *IEEE Transactions on Visualization and Computer Graphics, 25*(1), 810-819.
+
+Szafir, D. A., Haroz, S., Gleicher, M., & Franconeri, S. (2016). Four types of ensemble coding in data visualizations. *Journal of Vision, 16*(5), 11.
+
+Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. *Meta-Psychology, 3*.

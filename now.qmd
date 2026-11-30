@@ -1,20 +1,22 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
 ---
 
-This is a Quarto website.
+*What I'm focused on right now. Last updated November 2026.*
 
-## This is a header
+## Building
 
-With content ... 
+- **This website.** I'm finishing [45 Years of National Park Visits](pages/project/index.qmd), a data visualization project for PSYC167 Data Visualization. It looks at how National Park visits went from a 27-year plateau to record highs, and why the summer rush is fading.
 
-### And a sub-header 
+## Studying
 
-And more content ... 
+- **Data visualization and perception.** How the way a chart is designed changes what people see in it, from color scales to cut-off axes.
 
+## Working on
 
-[My Now page](now.qmd)
+- **Leading the research team** at the Kravis Leadership Institute, building a framework for responsible leadership in tech.
+- **Planning my senior year**, including thesis work for Spring 2027.
 
-[My Project page](pages/project/index.qmd)
+---
 
-[Go back home](index.qmd)
+[My Project page](pages/project/index.qmd) · [Go back home](index.qmd)

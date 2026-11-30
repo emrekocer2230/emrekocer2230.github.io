@@ -1,34 +1,48 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Emre Koçer"       # the title of the index page
+subtitle: "Economics & Psychology · Claremont McKenna College"
 about:
-  # template types
-  #template: jolla
   template: trestles
-  #template: broadside
-  # image details
   image: files/profile-pic.jpg
-  image-width: 20em            # to adjust size
+  image-width: 18em            # to adjust size
   image-shape: round           # to make round
-  
   links:
-    # add others
     - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
-
+      text: LinkedIn
+      href: https://www.linkedin.com/in/emre-kocer
+    - icon: github
+      text: GitHub
+      href: https://github.com/emrekocer2230
+    - icon: file-earmark-text
+      text: Resume
+      href: files/resume.pdf
 ---
 
-I am a ... blah blah
+Hi, I'm Emre. I study Economics and Psychology with a Data Science sequence at Claremont McKenna College (Class of 2027). I'm interested in how people make decisions, and in turning messy data into clear stories that help them make better ones.
+
+Outside of class I've worked on the go-to-market team at an AI startup, sourced deals as a venture capital analyst, and led a research team studying responsible leadership. When I'm not doing that, I'm usually playing chess or basketball, or diving (I'm a scuba instructor).
+
+::: project-card
+**Featured project: [45 Years of National Park Visits](pages/project/index.qmd)**
+
+Using National Park Service data from 1980 to 2025, I look at how park visits sat on a 27-year plateau before jumping to record highs, which parks drove that growth, and why the summer rush is fading. Ten charts, built in R.
+:::
 
 ## Education
 
-Institution | City, State
-B.A in Degree | start - finish
+**Claremont McKenna College** · Claremont, CA\
+B.A. in Economics and Psychology, Data Science Sequence · Expected May 2027
 
 ## Experience
 
-Organization A | Title | start - finish
+**Kravis Leadership Institute, CMC** · Research Team Lead · 2023 to present
 
-Organization b | Title | start - finish
+**Unthread** · Go-to-Market Engineer · 2025 to 2026
 
+**Treeo VC** · Analyst · 2024 to 2025
+
+**CMC Admission** · Tour Guide · 2022 to present
+
+## Skills
+
+R, Python, SQL, Tableau · Turkish (native), English (fluent), Spanish (conversational)
