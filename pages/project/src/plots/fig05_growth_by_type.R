@@ -1,8 +1,13 @@
 ################################################################################
-# fig05_growth_by_type.R
-# Box plots (with every unit as a dot): percent change in average yearly
-# visits from 2005-09 to 2021-25, for every NPS unit, grouped by type.
-# Shows the spread within each group, not just the average.
+# Script:  fig05_growth_by_type.R
+# Author:  Emre Kocer
+#
+# Purpose: Figure 5, box plots with every unit as a dot. Percent change in
+#          average yearly visits from 2005-09 to 2021-25 for NPS units with at
+#          least 10,000 visits a year, grouped by type of unit.
+#
+# Inputs:  annual (from 00_setup.R)
+# Outputs: p (ggplot), figs/fig05-growth-by-type.png
 ################################################################################
 
 source(here::here("pages", "project", "src", "plots", "00_setup.R"))
@@ -41,9 +46,11 @@ set.seed(167)
 p <-
   ggplot(unit_growth, aes(change, axis_lab)) +
   geom_vline(xintercept = 0, color = park_cols$ink_3, linewidth = .4) +
-  geom_jitter(aes(color = is_np), height = .18, size = 1.7, alpha = .75) +
+  geom_jitter_interactive(aes(color = is_np, data_id = unit_code,
+                              tooltip = sprintf("%s\n%s: %+.0f%%", park, park_group, 100 * change)),
+                          height = .18, size = 1.7, alpha = .75) +
   geom_boxplot(aes(color = is_np), fill = NA, width = .5, outlier.shape = NA, linewidth = .6) +
-  scale_color_manual(values = c(`TRUE` = park_cols$blue, `FALSE` = park_cols$ink_3), guide = "none") +
+  scale_color_manual(values = c(`TRUE` = park_cols$green, `FALSE` = park_cols$ink_3), guide = "none") +
   scale_x_continuous(labels = label_percent(), breaks = seq(-1, 2, .5)) +
   coord_cartesian(xlim = c(-1, 2.1)) +
   labs(

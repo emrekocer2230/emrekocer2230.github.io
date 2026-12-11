@@ -1,7 +1,13 @@
 ################################################################################
-# fig01_plateau_and_boom.R
-# Annual recreation visits to the 63 National Parks, 1980-2025, annotated
-# with the long plateau, the 2014-2016 jump, the 2020 closure, and the record.
+# Script:  fig01_plateau_and_boom.R
+# Author:  Emre Kocer
+#
+# Purpose: Figure 1, line chart. Total yearly visits to the 63 National Parks,
+#          1980-2025, with the 1987-2013 plateau, the 2013-2016 jump, the 2020
+#          closures and the 2024 record marked.
+#
+# Inputs:  np_annual (from 00_setup.R)
+# Outputs: p (ggplot), figs/fig01-plateau-and-boom.png
 ################################################################################
 
 source(here::here("pages", "project", "src", "plots", "00_setup.R"))
@@ -28,9 +34,15 @@ p <-
            label = sprintf("The plateau: 27 years averaging %.0f million visits", plateau_mean),
            color = park_cols$ink_2, size = 3.5) +
   # the line
-  geom_line(color = park_cols$blue, linewidth = 1.1) +
+  geom_line(color = park_cols$green, linewidth = 1.1) +
+  # invisible hover targets, one per year (they appear when hovered)
+  geom_point_interactive(aes(tooltip = sprintf("%d: %.1fM visits", year, visits),
+                             data_id = year),
+                         color = park_cols$green, fill = park_cols$bg, shape = 21,
+                         size = 2.6, stroke = 1.1, alpha = 0, hover_nearest = TRUE,
+                         hover_css = "fill-opacity:1;stroke-opacity:1;") +
   geom_point(data = bind_rows(v2013, v2016, low_2020, record),
-             color = park_cols$blue, fill = "white", shape = 21, size = 2.6, stroke = 1.1) +
+             color = park_cols$green, fill = park_cols$bg, shape = 21, size = 2.6, stroke = 1.1) +
   # annotations
   annotate("text", x = 2014.2, y = 96.5, hjust = 1, size = 3.4, color = park_cols$ink, lineheight = .95,
            label = sprintf("2013 to 2016: +%.0f%% in three years\n(run-up to the 2016 NPS centennial)",

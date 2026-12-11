@@ -2,21 +2,20 @@
 title: "Now"
 ---
 
-*What I'm focused on right now. Last updated November 2026.*
+*What I'm focused on right now. Last updated December 2026.*
+
+## Research
+
+I just submitted my senior thesis proposal, [The Different Identities of Bilinguals](thesis.qmd). It asks whether the language you remember in changes who stands at the center of your own memories.
 
 ## Building
 
-- **This website.** I'm finishing [45 Years of National Park Visits](pages/project/index.qmd), a data visualization project for PSYC167 Data Visualization. It looks at how National Park visits went from a 27-year plateau to record highs, and why the summer rush is fading.
+This website, including [45 Years of National Park Visits](pages/project/index.qmd), my final project for PSYC167 Data Visualization.
 
-## Studying
+## Leading
 
-- **Data visualization and perception.** How the way a chart is designed changes what people see in it, from color scales to cut-off axes.
+A research team at the Kravis Leadership Institute, building a framework for responsible leadership in tech.
 
-## Working on
+## Next
 
-- **Leading the research team** at the Kravis Leadership Institute, building a framework for responsible leadership in tech.
-- **Planning my senior year**, including thesis work for Spring 2027.
-
----
-
-[My Project page](pages/project/index.qmd) · [Go back home](index.qmd)
+Finishing the fall semester, then my last semester at CMC before graduating in May 2027.

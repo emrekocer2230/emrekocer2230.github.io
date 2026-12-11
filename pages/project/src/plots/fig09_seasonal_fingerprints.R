@@ -1,8 +1,13 @@
 ################################################################################
-# fig09_seasonal_fingerprints.R
-# One row per National Park: when in the year do people visit? Each row is
-# scaled to its own busiest month so small and large parks are comparable.
-# Rows are ordered by the "center" of each park's visiting season.
+# Script:  fig09_seasonal_fingerprints.R
+# Author:  Emre Kocer
+#
+# Purpose: Figure 9, heatmap. One row per National Park and one column per
+#          month, each row scaled to its own busiest month. Parks are grouped by
+#          their peak month and sorted within each group.
+#
+# Inputs:  np_monthly (from 00_setup.R)
+# Outputs: p (ggplot), figs/fig09-seasonal-fingerprints.png
 ################################################################################
 
 source(here::here("pages", "project", "src", "plots", "00_setup.R"))
@@ -18,10 +23,19 @@ fp <-
          rel   = visits / max(visits)) |>
   ungroup()
 
-# seasonal "center" and "strength" for each park, treating months as a circle
-# (so December and January count as neighbors):
+# Each park's peak month decides its group. "All year" parks have visits spread
+# almost evenly over the year (seasonal strength below 0.10).
+# Seasonal center and strength treat the months as a circle, so December and
+# January count as neighbors:
 #   center   = the average month of a visit (1 = Jan ... 12 = Dec)
 #   strength = 0 if visits are spread evenly over the year, 1 if all in one month
+peak_tbl <-
+  fp |>
+  group_by(park) |>
+  slice_max(share, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(park, peak_month = month)
+
 order_tbl <-
   fp |>
   group_by(park, state) |>
@@ -30,17 +44,19 @@ order_tbl <-
     sy = sum(share * sin(2 * pi * (month - 1) / 12)),
     .groups = "drop"
   ) |>
+  left_join(peak_tbl, by = "park") |>
   mutate(
     strength = sqrt(cx^2 + sy^2),
     center   = (atan2(sy, cx) * 12 / (2 * pi)) %% 12 + 1,
     group = case_when(
-      strength < .10                ~ "All year",
-      center < 5.5 | center > 9.5   ~ "Winter & spring peak",
-      TRUE                          ~ "Summer peak"
+      strength < .10              ~ "All year",
+      peak_month %in% 6:8         ~ "Summer peak",
+      peak_month %in% 9:11        ~ "Fall peak",
+      TRUE                        ~ "Winter & spring peak"
     ),
-    group = factor(group, levels = c("All year", "Winter & spring peak", "Summer peak")),
-    # sort: winter parks by center month; summer parks from mildest to sharpest peak
-    sort_key = if_else(group == "Summer peak", strength, center),
+    group = factor(group, levels = c("All year", "Winter & spring peak", "Summer peak", "Fall peak")),
+    # winter/spring parks by season center; summer and fall parks from mildest to sharpest peak
+    sort_key = if_else(group %in% c("Summer peak", "Fall peak"), strength, center),
     label = paste0(sub(" NP.*$", "", park), " (", state, ")")
   ) |>
   arrange(group, sort_key)
@@ -53,9 +69,12 @@ n_parks <- nrow(order_tbl)
 
 p <-
   ggplot(fp, aes(month_lab, label, fill = rel)) +
-  geom_tile(color = "white", linewidth = .6) +
-  facet_grid(group ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  scale_fill_gradientn(colors = c("#f4f8fd", park_blues), limits = c(0, 1),
+  geom_tile_interactive(aes(data_id = label,
+                            tooltip = sprintf("%s, %s\n%.1f%% of the year's visits", label, month_lab, 100 * share)),
+                        color = park_cols$bg, linewidth = .6) +
+  facet_grid(group ~ ., scales = "free_y", space = "free_y", switch = "y",
+             labeller = labeller(group = label_wrap_gen(8))) +
+  scale_fill_gradientn(colors = c(park_cols$bg, park_greens), limits = c(0, 1),
                        breaks = c(0, .5, 1),
                        labels = c("Quiet", "Half of peak", "Busiest month"),
                        name = NULL) +
@@ -64,7 +83,8 @@ p <-
   guides(fill = guide_colorbar(barwidth = unit(14, "lines"), barheight = unit(.5, "lines"))) +
   labs(
     title = "Monthly visit pattern at each of the 63 National Parks, 2015-2025",
-    subtitle = sprintf("Each row is one of the %d parks, scaled to its own busiest month (darkest). 2020 left out.", n_parks),
+    subtitle = sprintf("Each row is one of the %d parks, scaled to its own busiest month (%s). 2020 left out.", n_parks,
+                       if (isTRUE(getOption("parks.dark"))) "brightest" else "darkest"),
     x = NULL, y = NULL, caption = park_caption
   ) +
   theme(panel.grid.major = element_blank(),
@@ -72,7 +92,8 @@ p <-
         axis.text.y = element_text(size = rel(.78), color = park_cols$ink),
         axis.text.x = element_text(size = rel(.85)),
         strip.placement = "outside",
-        strip.text.y.left = element_text(angle = 90, hjust = .5, size = rel(.85), face = "bold", color = park_cols$ink),
+        strip.text.y.left = element_text(angle = 0, hjust = 0, vjust = .5, size = rel(.85), face = "bold",
+                                          color = park_cols$ink, lineheight = 1),
         panel.spacing.y = unit(.8, "lines"))
 
 save_plot_as_png(plot = p, file_name = "fig09-seasonal-fingerprints.png", width = 8.5, height = 13)

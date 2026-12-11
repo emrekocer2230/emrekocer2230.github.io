@@ -44,3 +44,26 @@ rsconnect/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Personal notes and scratch work (kept locally, not part of the site)
+PROJECT_GUIDE.md
+sandbox/
+about.qmd
+pages/project/figs/explore/
+
+# Old figures no longer used on the site
+pages/project/figs/fig08-summer-share-scatter.png
+pages/project/figs/mpg-*.png
+
+# Starter datasets from the course template (the project only uses
+# park_visits_irma_nps_gov.Rds and data/cleaned/*.Rds)
+pages/project/data/ai_student_impact_dataset.Rds
+pages/project/data/airlines_flights.Rds
+pages/project/data/coffee_shop.Rds
+pages/project/data/escape_room.Rds
+pages/project/data/fitness_tracking.Rds
+pages/project/data/global_tech_startups_2026.Rds
+pages/project/data/medical_insurance.Rds
+pages/project/data/mtcars.Rds
+pages/project/data/restaurant_dining.Rds
+pages/project/data/women_clothing.Rds

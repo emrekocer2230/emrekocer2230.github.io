@@ -1,90 +1,41 @@
 ---
 title: "AI Usage"
-subtitle: "How I worked with AI on this project, step by step and figure by figure"
+subtitle: "How I worked with AI on this project"
 author: "Emre Koçer"
 ---
 
-I collaborated with several AI models during this project, mainly Claude (Anthropic), as a coding and writing partner. Together we cleaned the data, wrote and revised the R code for each figure, tested design options, and drafted the explanations. I chose the questions, decided which charts and findings to keep, checked the results against the data, and rewrote the explanations in my own words. This page is a running log of what we did together, and I update it as the project changes.
+I worked with AI, mainly Claude (Anthropic), as a coding and writing partner on this project. I chose the questions, the story and the design decisions, decided which charts and findings to keep, reviewed every figure and directed every redesign. Claude wrote most of the code (data cleaning, the ggplot figures, the ggiraph interactivity and the site's CSS and JavaScript), found research to support design choices, and drafted parts of the text, which I directed, reviewed and edited.
 
-## Cleaning and organizing the data
+## What I decided
 
-- **Walking through the raw data.** We first checked the raw file (190,444 rows, one park unit per month, 1980-2025) for problems before making any charts.
-- **What we found and fixed:**
-  - One unit (Salem Maritime) appears under two names after it was renamed. We merged it into one series.
-  - Four months have *negative* visit counts, which are NPS corrections. We flagged them and set them to 0.
-  - 19 values are missing in the overnight-stays column. No figure uses that column, so we left it as is.
-  - The number of units reporting grows from 275 in 1980 to 400 in 2025. We added a flag for units reporting since 1980, and for the state map we kept only units that reported every year from 1990 to 2025, so newly opened parks don't look like growth.
-- **National Parks vs. everything else.** The data covers about 400 NPS "units," but only 63 are officially National Parks. We separated those 63 from the monuments, historic sites, seashores and other units, and grouped the 20 unit types into 5 groups so the types could be compared.
-- **Building views to explore.** We made monthly and yearly summary files so we could look at yearly totals, individual parks, the season within each year, growth over time, and changes by state.
+- **The questions and the story.** I picked the four questions, the order of the figures and the takeaways, and I wrote the section headings in my own voice.
+- **The look of the site.** I asked for the forest-green design, dark mode as the default, and a simpler, less busy layout.
+- **Interactivity first.** After seeing the static charts, I asked for every chart to be interactive and for the interaction to be obvious: exact numbers on hover, highlighting instead of extra labels, and legends you can point at. Each figure now has an Interactive tab and a Static tab with the plain image and its full description.
+- **The December 2026 redesign.** I asked for one green-and-gold color system with purple for decline (a purple-gray-green scale that stays readable for color-blind readers); to color Figure 4 by percent change instead of highlighting Utah; to move Figure 6's legend to the right and make it interactive; to join Figure 7's points with a line; to color Figure 8 by the size of the change; and to replace Figure 10, where I chose small-multiple area charts from the options Claude suggested.
 
-## Design choices across all figures
+## What Claude did
 
-- **One color system.** Blue for the main data, orange for the one thing to notice, gray for context, and a red-to-blue scale for growth vs. decline. The colors were chosen with colorblind readers in mind.
-- **Titles, boxes and headings.** At first each chart's title stated its finding, which repeated the section heading. We restructured it: the section heading states the finding, a one-line box above the chart explains why the chart is there, and the chart's own title and subtitle say exactly what is plotted. Later I rewrote the section headings in my own words, several as questions, and changed every box to start with "This graph shows...".
-- **Clean backgrounds.** We removed gridlines that showed through the heatmaps and the state map, and fixed labels that were cut off or overlapping.
-- **Backing choices with readings.** I directed the revisions to each chart, and I used AI models to find published research that supports the design choices. Each reading is cited in the Design choices text where it applies. Borkin et al. (2015), which found that titles strongly shape what people remember from a chart, supports the clear titles and headings.
+- **Cleaning.** Checked the raw file (190,444 park-months, 1980-2025) and fixed what we found: Salem Maritime's two names were merged into one, four negative counts (NPS corrections) were set to 0, and units that started reporting late were flagged so new parks don't look like growth. It also grouped 20 unit types into 5.
+- **Figures.** Wrote and revised the ten figure scripts and the shared theme (`theme_parks.R`), including the light and dark palettes and the ggiraph tooltips and highlighting.
+- **Research.** Found the published studies cited in the design choices on the [Data & Methods](page01.qmd) page (for example Pandey et al., 2015 and Witt, 2019 for Figure 1's axis, and Correll & Gleicher, 2014 for Figure 7's intervals).
+- **Text.** Drafted alt text, the "What it shows" and "How to read it" text, and parts of the Data & Methods page, which I edited.
 
 ## Figure by figure
 
-**Figure 1: Yearly visits.** The starting point: how many people visit National Parks each year, and how that has changed.
+| Figure | Chart type | Biggest change along the way | What's interactive |
+|:--|:--|:--|:--|
+| 1 | Line chart | Axis starts at 50M, plateau band and notes | Year and visits on hover |
+| 2 | Calendar heatmap | Single green scale, gold box for 2020 | Month, year and visits; the hovered tile is outlined |
+| 3 | Ranked bar chart | Only the Smokies highlighted (gold) | Park and 2025 visits |
+| 4 | Dumbbell chart | Colored by % change instead of a Utah highlight | Both averages and the exact %; the whole row highlights |
+| 5 | Box plot with dots | Every unit shown; medians in the labels | Unit name, type and % change |
+| 6 | Tile-grid map | Five color bins with a legend on the right | Pointing at a legend color lights up those states |
+| 7 | Interval plot | Lines join each period's months | Monthly share and 95% interval; period labels highlight a line |
+| 8 | Diverging bar chart | Replaced a hard-to-read scatterplot; colored by size of change | Both summer shares and the change |
+| 9 | Seasonal heatmap | Parks grouped by peak month | Park, month and share; the whole row highlights |
+| 10 | Small-multiple area charts | Replaced overlaid lines; extended to 2025 | Pointing at a panel highlights it; exact % by month |
 
-- Started the y-axis at 50 million so the 27-year plateau and the 2013-2016 jump are visible, and said so in the subtitle.
-- Added a gray band for the plateau years and labeled the key years (the jump, the 2020 drop, the 2024 record) with real percentages.
-- Fixed a mismatch where the text called it the "2014 jump" while the chart showed 2013-2016, and shortened the chart subtitle.
-- Backed by Pandey et al. (2015) and Witt (2019), which support starting the y-axis at 50 million.
+## What I checked
 
-**Figure 2: Month-by-month heatmap.** To see whether the trend from Figure 1 is spread across the year or concentrated in certain seasons.
-
-- Used a single blue scale from light to dark instead of a rainbow palette, so darker always means more visits.
-- Outlined the April-May 2020 closures in orange.
-- Shortened the chart subtitle and tightened the design explanation.
-- Backed by Szafir et al. (2016) for reading the heatmap at a glance, and Schloss et al. (2018) and Liu & Heer (2018) for the light-to-dark blue scale.
-
-**Figure 3: The most-visited parks.** To find the "shining stars" that take the biggest share of visits.
-
-- Highlighted Great Smoky Mountains in orange and left every other bar gray, so the outlier stands out.
-- Labeled values directly on the bars so no one has to read the axis.
-- Removed the in-chart note comparing the Smokies to Zion and Yellowstone, since the text already makes that point.
-- Backed by Heer & Bostock (2010), which supports using bar length on a shared baseline.
-
-**Figure 4: Who grew the most.** Looking at growth in each big park to spot the up-and-coming ones.
-
-- Used a dumbbell chart (before dot, after dot) on a log scale so equal distances mean equal percent growth.
-- Colored the four Utah parks orange, since they turned out to be a big part of the story.
-- Reworded the heading to name both periods being compared (2005-09 to 2021-25).
-
-**Figure 5: Growth by type of park.** Checking whether the boom happened at every kind of park or mainly at National Parks.
-
-- Showed every unit as a dot over a box plot, so the spread is visible and not just the average.
-- Put each group's median and number of units in its label, and left out tiny units whose percent changes are too noisy.
-- Made the dots slightly more visible and rewrote "How to read it" in plainer language with a worked example (Zion).
-
-**Figure 6: Growth by state.** Looking at a new variable, geography, to see where in the country park visits grew or shrank.
-
-- Used a tile map so every state gets the same space, with a small trend line inside each square.
-- Used a red-to-blue scale with a gray middle, so growth and decline read as opposites.
-- Reworded the heading and text so the turning point matches Figure 1.
-
-**Figure 7: Is the summer rush shrinking?** Figure 2 hinted that the busy season was getting longer, so we tested whether summer's share of each year's visits had really dropped.
-
-- Made the confidence-interval bars darker so they can be seen even when they are short.
-- Shortened the explanation inside the chart and moved the reasoning into the text above it.
-- Simplified the box and subtitle, and corrected the description of the confidence-interval bars.
-- Backed by Correll & Gleicher (2014), which guided how the confidence intervals are drawn.
-
-**Figure 8: Is it every park, or just a few?** We wanted to know whether the change in Figure 7 was happening at most parks or only at a few big ones.
-
-- Replaced the hard-to-read scatterplot with a sorted diverging bar chart of each park's change in summer share: blue bars to the left for parks that became less summer-heavy, orange bars to the right for the rest.
-- Backed by Heer & Bostock (2010), which supports comparing lengths on a shared scale.
-
-**Figure 9: Every park's season.** One large chart to see big patterns, especially when each park is busiest, which also shows the best time to visit each one.
-
-- Organized the parks into three groups: year-round parks, parks that peak in winter and spring, and summer parks.
-- Fixed the sorting after the first version put year-round parks at the top and bottom, where they looked like extreme cases. Within each group, parks are sorted by when their season centers, and summer parks from the mildest peak to the sharpest.
-- Reviewed the text and the row order (kept sorting by season rather than by state, so similar parks sit together).
-
-**Figure 10: Recovery after COVID-19.** A focus on one critical event, the 2020 shutdowns, to see how each type of park performed afterward.
-
-- Compared each month with the same month in 2019 to remove normal seasonal swings.
-- Gave each park type its own panel and kept the other types as gray lines behind it for comparison.
-- Rewrote the text to explain what each panel and line means, and checked the recovery dates against the data (Monuments and History & Memorials recovered around the end of 2021, not 2022).
+- I reviewed every chart and its text and directed the changes.
+- Claude re-checked the numbers in the text against the data.

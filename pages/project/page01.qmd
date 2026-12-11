@@ -22,7 +22,7 @@ All cleaning happens in `pages/project/src/data/clean_park_visits.R`:
 | 20 park types are too many to compare | Grouped them into 5 groups: National Parks; Monuments; History & Memorials; Recreation & Water; Parkways, Preserves & Trails |
 | Need monthly and yearly views | Wrote a monthly park-level file and a yearly park-level summary (with summer share and peak month) to `data/cleaned/` |
 
-**Note on "National Park."** The `park_type` column holds each unit's *current* designation for every year. Units that were upgraded recently, such as Gateway Arch (2018), Indiana Dunes (2019) and New River Gorge (2020), count as National Parks for the whole series. That makes the "63 National Parks" a fixed set, which is what you want when comparing trends.
+**Note on "National Park."** The `park_type` column holds each unit's *current* designation for every year. Units that were upgraded recently, such as Gateway Arch, Indiana Dunes and New River Gorge, count as National Parks for the whole series. That makes the "63 National Parks" a fixed set, which is what you want when comparing trends.
 
 ## Analysis choices
 
@@ -30,20 +30,53 @@ All cleaning happens in `pages/project/src/data/clean_park_visits.R`:
 - **Shares instead of counts (Figures 7, 8, 9).** These figures ask about the *shape* of the season, so each year or park is converted to the percent of its own yearly visits that fall in each month.
 - **Confidence intervals (Figure 7).** For each month and period I averaged the monthly share across the ten years and computed a t-based 95% confidence interval: mean ± t(0.975, n-1) × SD/√n.
 - **Distributions instead of averages (Figure 5).** Units are compared by median and interquartile range, with every unit shown, and units under 10,000 visits a year are dropped because small denominators produce extreme percentages.
-- **Seasonal center and strength (Figure 9).** Months wrap around (December sits next to January), so I averaged them as angles on a circle. The direction gives the center of a park's season. The length (0 to 1) gives how concentrated visits are. Parks with strength below 0.10 are labeled "All year," and the rest are split by whether their center falls in summer.
-- **Same-month-of-2019 index (Figure 10).** Each month of 2020-23 is divided by the same month of 2019 to remove seasonality, then smoothed with a 3-month rolling average.
+- **Seasonal center and strength (Figure 9).** Months wrap around (December sits next to January), so I averaged them as angles on a circle. The direction gives the center of a park's season. The length (0 to 1) gives how concentrated visits are. Parks with strength below 0.10 are labeled "All year," and the rest are grouped by their peak month (winter and spring, summer, or fall). Center and strength then sort the parks within each group.
+- **Same-month-of-2019 index (Figure 10).** Each month of 2020-25 is divided by the same month of 2019 to remove seasonality, then smoothed with a 3-month rolling average.
 - **2020 left out of seasonal averages.** Closures in spring 2020 would distort any "typical year" shape.
 
 ## Design system
 
 All ten figures share one theme (`src/functions/theme_parks.R`) so the site reads as one piece:
 
-- **Color has one job per chart.** Blue is the main series. **Orange** is the single highlight (Great Smoky Mountains in Figure 3, Utah in Figure 4, the 2020 closure in Figure 2). Gray is context. A single blue ramp from light to dark encodes magnitude, with darker meaning more (Schloss et al., 2018). A **blue-gray-red** diverging scale with a neutral gray midpoint encodes growth vs. decline. I replaced the default viridis and rainbow-style palettes from my exploratory plots, because a single-hue ramp reads more intuitively as "more vs. less" (Liu & Heer, 2018).
+- **Color has one job per chart.** Green shows how much (a single light-to-dark ramp, where darker means more; Schloss et al., 2018), gold is the one highlight (the Smokies in Figure 3, the 2020 closures in Figure 2), gray is context, and a purple-gray-green scale shows decline vs. growth (Figures 4, 6, 8, 10). Single-hue ramps replaced the default viridis and rainbow palettes from my exploration because they read more naturally as "more vs. less" (Liu & Heer, 2018). Every chart also has a dark-mode version drawn from the same theme, where brighter means more.
 - **Headings state the finding; chart titles say what is plotted.** Each section heading is a sentence with the finding, a one-line box above the chart says why the chart is there, and the chart's own title and subtitle say exactly what is plotted and how to read it. Text such as titles plays a large role in what people remember and understand from a visualization (Borkin et al., 2015).
-- **Position first.** The comparisons that matter most (trend, before vs. after, monthly share) use position on a common scale. That is the most accurate channel in graphical perception experiments (Heer & Bostock, 2010). Color is saved for the heatmaps, where the goal is to see an overall pattern.
+- **Position first.** The comparisons that matter most (trend, before vs. after, monthly share) use position on a common scale. That is the most accurate channel in graphical perception experiments (Heer & Bostock, 2010). Color is saved for the heatmaps, where the goal is to see an overall pattern, and for repeating the size of a change.
 - **Honest axes.** Where an axis does not start at zero (Figure 1), the subtitle says so and the annotations give the real percentages (Pandey et al., 2015; Witt, 2019). Figure 4 uses a log scale and says so in both the subtitle and the axis title.
-- **Plot types.** The ten figures use seven types, with no type used more than twice: line chart (1, 10), heatmap (2, 9), bar chart (ranked bar chart in 3, diverging bar chart in 8), dumbbell plot (4), box plot with jittered points (5), tile-grid map with sparklines (6), and interval (point-range) plot (7). Together they cover trends (1, 2, 10), comparisons (3, 4, 5, 6, 8), uncertainty (5, 7) and annotation and direct labels (1, 3, 4, 7, 8).
-- **Accessibility.** Every figure has descriptive alt text. Key values are labeled directly so no reader depends on color alone, and the blue and orange pair stays distinguishable for the most common forms of color blindness.
+- **Plot types.** The ten figures use eight types, with no type used more than twice: line chart (1), heatmap (2, 9), bar chart (ranked bar chart in 3, diverging bar chart in 8), dumbbell plot (4), box plot with jittered points (5), tile-grid map with sparklines (6), interval (point-range) plot (7), and small-multiple area charts (10). Together they cover trends (1, 2, 10), comparisons (3, 4, 5, 6, 8), uncertainty (5, 7) and annotation and direct labels (1, 3, 4, 7, 8).
+- **Accessibility.** Every figure has a Static tab with the plain image and a full text description (alt text). The decline vs. growth scale uses purple and green (a PRGn-style pair) instead of red and green, so it stays distinguishable for the common forms of color blindness, and the direction of every change is also shown by position (left or right of zero, above or below 100%) and by labels or hover text.
+- **Interactivity.** Each figure opens on an Interactive tab. Hovering works the same way on every chart: the item under the cursor stays solid, everything else fades, and a tooltip gives the exact numbers. In Figure 6 the legend keys are interactive, in Figure 7 the period labels are, and in Figures 4, 9 and 10 hovering any piece of a row or panel highlights the whole park or group. The Static tab shows the saved PNG, which carries its full title, subtitle and labels, so it reads without any hovering.
+
+## Design choices by figure
+
+### Figure 1: yearly visits
+The y-axis starts at 50 million instead of 0, because a zero baseline would squash the plateau and the 2013-2016 jump into a nearly flat line. Cutting an axis can exaggerate change (Pandey et al., 2015), so the subtitle says the axis is cut and the notes give the real percentages. Witt (2019) found that tighter axis ranges help viewers judge effect sizes, which supports zooming in.
+
+### Figure 2: calendar heatmap
+The heatmap puts the two time scales (year and season) on two axes so both are visible at once, and readers can take in a whole region of tiles at a glance (Szafir et al., 2016). The single green scale follows the "dark-is-more" expectation people have on a light background (Schloss et al., 2018) and avoids rainbow scales, which perform poorly in colormap studies (Liu & Heer, 2018).
+
+### Figure 3: the most-visited parks
+A ranked bar chart is the simplest accurate way to compare a handful of amounts, because bar length on a common baseline is easy to judge (Heer & Bostock, 2010). Only the Smokies are colored (gold), so the eye goes straight to the outlier.
+
+### Figure 4: who grew the most
+A dumbbell shows *before*, *after* and *change* in one mark. The log scale makes equal lengths mean equal *percent* growth, so the Smokies (12 million visits) don't dwarf everything else, and the labeled percentages mean nobody has to decode the log scale. Five-year averages smooth out single bad years such as fires or shutdowns.
+
+### Figure 5: growth by type of park
+An average would hide the spread within each type, so the chart shows every unit on top of a box plot. The spread is a form of uncertainty: it tells you how much to trust the median as a description of any one park. Each row label gives the median and the number of units behind it.
+
+### Figure 6: growth by state
+A tile grid gives every state the same space, where a normal map would let Alaska and Texas fill the page and hide Rhode Island. The diverging scale has a neutral gray middle, so "no change" fades back and the eye goes to the extremes. Only units that reported every year from 1990 to 2025 count, so a new park doesn't look like growth; some states have only one or two such units, so their color reflects a single site.
+
+### Figure 7: the summer share
+This is the uncertainty plot: each point averages about ten years, and showing its interval lets readers judge whether a difference is bigger than normal year-to-year noise. Correll and Gleicher (2014) showed that how an interval is drawn changes how people read it, so I used plain point-and-interval marks instead of bars with error bars. Gray is the past (context) and green is now (subject).
+
+### Figure 8: change in summer share by park
+Plotting the change itself leaves one thing to judge for each park, left or right of zero on a shared scale, which is the most accurate way people compare values (Heer & Bostock, 2010). Sorting the bars lets the eye count how many parks went each way.
+
+### Figure 9: every park's season
+Raw counts would turn the chart into a ranking of park size, so scaling each row makes the shape of the season the only thing being compared. Parks are grouped by their peak month and sorted by when their season centers and how concentrated it is, so similar parks sit together. This was the hardest figure to get right: my first version put year-round parks such as American Samoa at the top and bottom, where they looked extreme, and splitting the parks into labeled groups fixed that.
+
+### Figure 10: recovery after 2020
+Comparing each month to *the same month in 2019* removes seasonality, which would otherwise swamp the recovery (see Figure 9). Small multiples on a shared y-axis keep the five groups from tangling, and filling the gap to 100% turns "how far from normal, and for how long" into an area you can compare at a glance. The panels run from fastest to slowest recovery, so the message reads left to right.
 
 ## From exploration to final figures
 
@@ -52,19 +85,19 @@ My first round of exploratory plots (in `src/explore_park_visits.R`) used defaul
 - National totals moved from region-level to park-level views.
 - Stacked areas, which are hard to compare except on the bottom layer, became separate lines and small multiples.
 - Rainbow-like palettes became single-purpose colors.
-- Every chart got a plain title that says what is plotted, a section heading that states its finding, and annotations that explain the key points.
+- Every chart got a plain title that says what is plotted, a section heading that states its finding, and annotations that explain the key points. In the last round every chart also became interactive.
 
 ## Reproducing the site
 
 1. Open `bio-and-project-site.Rproj` in RStudio.
 2. Make sure `pages/project/data/park_visits_irma_nps_gov.Rds` exists. The cleaning script reads it.
-3. Render the site (`quarto render`, or Build > Render Website). `index.qmd` sources every `src/plots/fig*.R` script, which rebuilds the cleaned data if needed and saves each figure to `pages/project/figs/`.
+3. Render the site (`quarto render`, or Build > Render Website). `index.qmd` sources every `src/plots/fig*.R` script, which rebuilds the cleaned data if needed and saves each figure to `pages/project/figs/`. Each script runs twice, once with the light palette (saved as the PNG) and once with the dark palette for the site's dark mode.
 
-Packages: `here`, `dplyr`, `tidyr`, `ggplot2`, `scales`, `ggrepel`, `ragg`.
+Requires R 4.1 or newer (the code uses the native pipe `|>`). Packages: `here`, `dplyr`, `tidyr`, `ggplot2`, `scales`, `ggrepel`, `ragg`, `ggiraph`, `htmlwidgets`, `htmltools`, `jsonlite` and `knitr`.
 
 All figure code is in `pages/project/src/plots/` (one script per figure, `fig01_...R` to `fig10_...R`, plus `00_setup.R`), and the shared theme is in `pages/project/src/functions/theme_parks.R`.
 
-## References
+## References {#references}
 
 Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., & Oliva, A. (2015). Beyond memorability: Visualization recognition and recall. *IEEE Transactions on Visualization and Computer Graphics, 22*(1), 519-528.
 

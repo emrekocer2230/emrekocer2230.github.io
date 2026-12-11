@@ -1,0 +1,56 @@
+<script>
+// One shared scroll animation for every page: the top of the page builds in on
+// load, then headings, text, tables (row by row), cards and charts rise in and
+// sharpen as they scroll into view. Plays on every visit. Without JavaScript,
+// or with reduced motion turned on, the page simply appears.
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion-on");
+
+  var sel = ".card-x, .cv section, .scale-bar, h2, h3, h4, p, table, ul, ol, figure, .cell, .html-widget, iframe, .callout";
+  // a figure in a tab (the Static charts) shows at once when its tab opens
+  var skip = "#title-block-header, .navbar, .quarto-title-block, .parks-hero, .home-hero, .nf, .tab-pane figure";
+  var items = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+    if (el.closest(skip)) return false;
+    var parent = el.parentElement && el.parentElement.closest(sel);   // outermost only
+    return !(parent && main.contains(parent));
+  });
+
+  var charts = [], rest = [];
+  items.forEach(function (el) {
+    el.classList.add("reveal");
+    if (el.matches(".cell") && el.querySelector(".html-widget")) { el.classList.add("reveal-chart"); charts.push(el); return; }
+    if (el.matches("figure, .card-x, iframe")) el.classList.add("reveal-chart");
+    if (el.matches("h2")) el.classList.add("reveal-head");
+    if (el.matches("table")) {
+      el.classList.add("reveal-table");
+      Array.prototype.forEach.call(el.querySelectorAll("tbody tr"), function (tr, i) {
+        tr.style.setProperty("--r", (120 + i * 110) + "ms");
+      });
+    }
+    rest.push(el);
+  });
+
+  // reveal what enters together in page order, a short step apart; a table that
+  // arrives with the thesis scale waits for the scale to finish drawing
+  var show = function (entries, io) {
+    var hits = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    hits.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    var scale = hits.some(function (el) { return el.matches(".scale-bar"); });
+    hits.forEach(function (el, i) {
+      var d = Math.min(i * 60, 180);
+      if (scale && el.matches("table")) d = 1700;
+      el.style.setProperty("--d", d + "ms");
+      el.classList.add("is-visible");
+      io.unobserve(el);
+    });
+  };
+  var ioText  = new IntersectionObserver(show, { threshold: 0.12 });
+  var ioChart = new IntersectionObserver(show, { threshold: 0.2 });
+  rest.forEach(function (el) { ioText.observe(el); });
+  charts.forEach(function (el) { ioChart.observe(el); });
+});
+</script>

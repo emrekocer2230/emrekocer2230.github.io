@@ -7,43 +7,48 @@ project:
     - "index.qmd"  # index/landing page
     #- "about.qmd" # about page (hidden for now)
     - "now.qmd"    # now page
+    - "thesis.qmd"   # senior thesis summary
+    - "404.qmd"      # page-not-found page
     - "pages/"     # page files
     - "!posts/"    # don't render blog posts
     #- "!pages/"   # to NOT render pages in this dir
     #- "**/*.qmd"  # to render all pages
   
+  resources:
+    - "pages/kli/kli_dashboard.html"
+
   preview: 
     port: 1909
 
 website:
-  #title: ""                        # omitted
+  title: "Emre Koçer"               # adds "· Emre Koçer" to browser tab titles
   favicon: files/favicon.svg
   page-footer:
-    center: "Emre Koçer · Claremont McKenna College · Built with R and Quarto"
-  #site-url: https://yoursite.com   # needed for rss feed
-  #description: ""                  # optional
+    left: "Emre Koçer"
+    right:
+      - text: "GitHub"
+        href: https://github.com/emrekocer2230
+      - text: "LinkedIn"
+        href: https://www.linkedin.com/in/emre-kocer
+      - text: "Resume"
+        href: files/resume.pdf
+  site-url: https://emrekocer2230.github.io
+  description: "Emre Koçer: Economics and Psychology at Claremont McKenna College. Data visualization, research, and projects."
+  image: /files/og-image.png        # default link-preview image
+  open-graph: true                  # link previews (LinkedIn, iMessage, Slack)
+  twitter-card: true
 
   #google-analytics: <Insert your ID here> # if you collect google data
   #cookie-consent: true             # if you are collecting cookies
   navbar:
+    title: false                    # the name is already the first link
     left: # left side of navbar
       - href: index.qmd               # index/home page
         text: "Emre Koçer"            # home page title (instead of title:)
-      
-      - href: now.qmd               # my now page
-        text: Now                   # now page title
-      
-      # about page hidden for now (still template text)
-      #- href: about.qmd
-      #  text: About
 
-      # optional resume; comment out it not desired
-      - href: files/resume.pdf      # pdf file
-        text: Resume                 # resume page title
-        
-      # project pages with a dropdown
-      - text: "National Parks Project"   # page text
-        menu: 
+      # class project (PSYC167) with a dropdown
+      - text: "National Parks Project"
+        menu:
           - text: "The Story: 45 Years of Park Visits"
             href: pages/project/index.qmd    # the data viz story (10 figures)
           - text: "Data & Methods"
@@ -51,6 +56,22 @@ website:
           - text: "AI Usage"
             href: pages/project/ai-usage.qmd   # how AI was used, figure by figure
 
+      # side work
+      - text: "Other Work"
+        menu:
+          - text: "Senior Thesis"
+            href: thesis.qmd
+          - text: "KLI Leadership Dashboard"
+            href: pages/kli/index.qmd
+
+      - href: now.qmd               # my now page
+        text: Now
+
+      - href: files/resume.pdf      # pdf file
+        text: Resume
+
+      - href: index.qmd#contact     # scrolls to the contact block on the home page
+        text: Contact
 
     right: # right side of navbar 
       - icon: github
@@ -63,10 +84,14 @@ website:
 # format and style
 format:
   html:
-    theme:
-      light: 
-        - cosmo                 # base theme 
+    include-after-body:
+      - files/animations.html   # subtle scroll animations
+      - files/mode-switch.html  # sun/moon light-dark switch
+    theme:                      # dark is listed first, so first-time visitors start in dark mode
+      dark:
+        - cosmo
+        - styles/custom.scss
+        - styles/dark.scss      # forest-green dark mode (toggle in the navbar)
+      light:
+        - cosmo                 # base theme
         - styles/custom.scss    # custom scss
-      #dark: 
-      #  - cosmo                 # base theme 
-      #  - styles/custom.scss    # Same file, uses [data-theme="dark"]

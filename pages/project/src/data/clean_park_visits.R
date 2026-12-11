@@ -1,31 +1,24 @@
 ################################################################################
-# Script Name: clean_park_visits.R
-# Author: Emre Kocer
-# GitHub: emrekocer2230
+# Script:  clean_park_visits.R
+# Author:  Emre Kocer
 #
-# Purpose: Reads the raw NPS visitor use data (1980-2025, monthly, by park unit),
-#          fixes small data issues, adds grouping variables, and writes a
-#          cleaned file to pages/project/data/cleaned/.
+# Purpose: Reads the raw NPS visitor use data (1980-2025, monthly, by park
+#          unit), fixes small data issues, adds grouping variables, and writes
+#          the cleaned monthly and annual files every figure script uses.
 #
-# Input:   pages/project/data/park_visits_irma_nps_gov.Rds
-# Output:  pages/project/data/cleaned/park_visits_clean.Rds   (monthly, park level)
-#          pages/project/data/cleaned/park_visits_annual.Rds  (annual, park level)
-#
-# Status:  EXPLORATORY. Groupings below are first-pass choices for poking at
-#          the data and will likely change once the project type is settled.
+# Inputs:  data/park_visits_irma_nps_gov.Rds
+# Outputs: data/cleaned/park_visits_clean.Rds   (monthly, one row per unit-month)
+#          data/cleaned/park_visits_annual.Rds  (annual, one row per unit-year)
 ################################################################################
 
-################################################################################
-# Load libraries
+# load libraries ---------------------------------------------------------------
 library(here)
 library(dplyr)
 
-################################################################################
-# Read raw data
+# read raw data ----------------------------------------------------------------
 raw <- readRDS(here::here("pages", "project", "data", "park_visits_irma_nps_gov.Rds"))
 
-################################################################################
-# Notes on raw data (checked 10/7)
+# notes on raw data (checked 10/7) ---------------------------------------------
 # - 190,444 rows x 18 cols; one row = one park unit in one month
 # - years 1980-2025, all 12 months present for 2025
 # - 406 unit codes but 407 park names: SAMA was renamed
@@ -36,8 +29,7 @@ raw <- readRDS(here::here("pages", "project", "data", "park_visits_irma_nps_gov.
 #   totals mix real change with new parks being added
 # - 19 NAs in non_recreation_overnight_stays
 
-################################################################################
-# Clean
+# clean ------------------------------------------------------------------------
 cleaned <-
   raw |>
   mutate(
@@ -92,8 +84,7 @@ cleaned <-
   ) |>
   ungroup()
 
-################################################################################
-# Annual park-level summary
+# annual park-level summary ----------------------------------------------------
 annual <-
   cleaned |>
   group_by(year, unit_code, park, park_type, park_group, region, state,
@@ -121,7 +112,6 @@ annual <-
                "Large (500k-2M)", "Very large (2M+)")
   ))
 
-################################################################################
-# Write cleaned data
+# write cleaned data -----------------------------------------------------------
 saveRDS(cleaned, here::here("pages", "project", "data", "cleaned", "park_visits_clean.Rds"))
 saveRDS(annual,  here::here("pages", "project", "data", "cleaned", "park_visits_annual.Rds"))

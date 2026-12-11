@@ -1,0 +1,95 @@
+/*-- scss:defaults --*/
+// Dark mode: deep forest page, cream text, a lighter green for links.
+// Layered after custom.scss, so these defaults win.
+$paper:      #0f1f19;
+$surface:    #16291f;
+$ink:        #ece6d8;
+$muted:      #a9b3ab;     // 8:1 on the page
+$hair:       rgba(255, 255, 255, .1);
+$link-color: #7fc4a4;     // 8.6:1 on the page
+$navbar-fg:  #a9b3ab;
+$navbar-hl:  #ece6d8;
+$table-color: #ece6d8;
+$table-striped-color: #ece6d8;
+$table-hover-color: #ece6d8;
+
+/*-- scss:rules --*/
+$d-page: #0f1f19; $d-surface: #16291f; $d-cream: #ece6d8; $d-green: #7fc4a4; $d-muted: #a9b3ab;
+$d-ring: 0 0 0 1px rgba(255,255,255,.08), 0 12px 30px -14px rgba(0,0,0,.6);
+
+/* chrome */
+#quarto-header .navbar { background: rgba(15, 31, 25, .8) !important; border-bottom-color: rgba(255,255,255,.08); }
+.navbar .dropdown-menu { background: $d-surface; box-shadow: $d-ring; }
+.navbar .dropdown-item { color: $d-cream; }
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus { background: rgba(255,255,255,.06); color: #fff; }
+.quarto-color-scheme-toggle .bi::before { filter: none; }
+.nav-footer, footer.footer { background: #0a1712; }
+
+/* type and links */
+main a:not(.btn) { color: $d-green; }
+.btn-quiet { background: $d-surface; color: $d-cream; box-shadow: $d-ring; }
+.btn-quiet:hover, .btn-quiet:focus { background: #1d3428; color: #fff; }
+.btn-primary { background: #2f6b54; border-color: #2f6b54; }
+.btn-primary:hover, .btn-primary:focus { background: #3a7d63; border-color: #3a7d63; }
+main .table thead th { border-bottom-color: rgba(255,255,255,.18); }
+main .table { --bs-table-bg: transparent; color: $d-cream; }
+
+/* home */
+.home-hero .hero-text p { color: #d9d3c4; }
+.home-photo { box-shadow: $d-ring; }
+.thesis-cover { background: $d-surface; }
+.thesis-cover .tc-title { color: $d-cream; }
+.thesis-cover .tc-foot { border-top-color: rgba(255,255,255,.1); }
+.card-x .card-media { box-shadow: $d-ring; }
+.work-band { background: linear-gradient(to bottom, $d-page 0, #1a4232 130px, #13321f calc(100% - 130px), $d-page 100%); }
+.contact-band { background: linear-gradient(to bottom, $d-page 0, #1a4232 130px, #0a1712 100%); }
+.btn-cream { color: #0a1712; }
+
+/* Parks page: the bands become deep greens of slightly different depth */
+.parks-hero { background: $d-page; color: $d-cream; }
+.parks-hero .parks-title { color: $d-cream; }
+.hero-line .hl-line { stroke: $d-green; stroke-opacity: .7; }
+.band-paper { background: $d-page; }
+.band-sage { background: url($contour-light) repeat-x 0 22px, linear-gradient(to bottom, $d-page 0, #132a20 140px); }
+.band-sand { background: url($contour-light) repeat-x 160px 22px, linear-gradient(to bottom, #132a20 0, #172f25 140px); }
+.band-forest { background: url($contour-light) repeat-x 320px 40px, linear-gradient(to bottom, #172f25 0, #1f4e3d 150px); }
+.chapter-end { background: url($contour-light) repeat-x 80px 60px, linear-gradient(to bottom, #1f4e3d 0, $d-page 150px); }
+.chapter h2 { border-top-color: rgba(255,255,255,.1); }
+.chapter-intro .chapter-inner { border-top-color: rgba(255,255,255,.1); }
+
+/* charts sit on the dark surface (their dark versions are drawn for it) */
+.chapter-inner .panel-tabset.fig-frame {
+  background: $d-surface; color: $d-cream; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px -12px rgba(0,0,0,.5);
+}
+.chapter-inner .panel-tabset.fig-frame:hover { box-shadow: 0 0 0 1px rgba(127,196,164,.6), 0 8px 24px -12px rgba(0,0,0,.55); }
+.band-forest .chapter-inner .panel-tabset.fig-frame { background: #12261d; }
+.chapter-inner .panel-tabset.fig-frame figcaption,
+.chapter-inner .panel-tabset.fig-frame .figure-caption { color: $d-muted; border-top-color: rgba(255,255,255,.1); }
+main iframe { background: transparent; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px -12px rgba(0,0,0,.5); }
+main iframe:hover { box-shadow: 0 0 0 1px rgba(127,196,164,.6), 0 8px 24px -12px rgba(0,0,0,.55); }
+
+/* switch */
+.mode-switch { color: $d-cream !important; border-color: rgba(255,255,255,.14); }
+.mode-switch:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.26); }
+
+/* thesis scale */
+.scale-bar .sb-line { stroke: $d-green; }
+.scale-bar .sb-tick::after { background: $d-green; }
+
+code { background: $d-surface; color: $d-cream; }
+
+/* home on the continuous background */
+.home .work-band .card-x .card-media { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px -12px rgba(0,0,0,.5); }
+.home .work-band .card-x:hover .card-media { box-shadow: 0 0 0 1px rgba(127,196,164,.6), 0 8px 24px -12px rgba(0,0,0,.55); }
+.home .btn-cream { background: #ece6d8; color: #0a1712; }
+.home .btn-cream:hover, .home .btn-cream:focus { background: #fff; color: #0a1712; }
+.home .btn-ghost-cream { color: #ece6d8; border-color: rgba(255,255,255,.25); }
+.home .btn-ghost-cream:hover, .home .btn-ghost-cream:focus { color: #fff; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.45); }
+.home .btn-ghost-cream.is-done { color: #9fd3b8; border-color: #9fd3b8; }
+body:has(.home) #quarto-header.headroom--not-top .navbar { background: rgba(15, 31, 25, .8) !important; }
+
+/* the feature card's frame matches the dark chart preview inside it */
+.home .work-band .card-x.feature .card-media, .work-band .card-x.feature .card-media { background: #16291f; }
+.fig-frame .nav-tabs { border-bottom-color: rgba(255,255,255,.1); }
+.fig-frame .nav-tabs .nav-link { color: $d-muted; }
+.fig-frame .nav-tabs .nav-link.active { color: $d-cream; border-bottom-color: #7fc4a4; }

@@ -8,7 +8,7 @@
 
 <meta name="author" content="Emre Koçer">
 
-<title>AI Usage</title>
+<title>AI Usage – Emre Koçer</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -41,10 +41,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-10dd7786abc1801b623b0ffa8c1f2e55.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-63cc97d83f267f06efa78e43c321d919.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-205858505183a50446e718b1fb5e9db4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,9 +76,181 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<meta property="og:title" content="AI Usage – Emre Koçer">
+<meta property="og:description" content="How I worked with AI on this project">
+<meta property="og:image" content="https://emrekocer2230.github.io/files/og-image.png">
+<meta property="og:site_name" content="Emre Koçer">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="AI Usage – Emre Koçer">
+<meta name="twitter:description" content="How I worked with AI on this project">
+<meta name="twitter:image" content="https://emrekocer2230.github.io/files/og-image.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -91,14 +265,6 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Emre Koçer</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../now.html"> 
-<span class="menu-text">Now</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../files/resume.pdf"> 
-<span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-national-parks-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -119,6 +285,33 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-other-work" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Other Work</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-other-work">    
+        <li>
+    <a class="dropdown-item" href="../../thesis.html">
+ <span class="dropdown-text">Senior Thesis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/kli/index.html">
+ <span class="dropdown-text">KLI Leadership Dashboard</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../now.html"> 
+<span class="menu-text">Now</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/resume.pdf"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#contact"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -134,6 +327,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -146,10 +340,11 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">AI Usage</h1>
-<p class="subtitle lead">How I worked with AI on this project, step by step and figure by figure</p>
+<p class="subtitle lead">How I worked with AI on this project</p>
 </div>
 
 
@@ -172,103 +367,224 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>I collaborated with several AI models during this project, mainly Claude (Anthropic), as a coding and writing partner. Together we cleaned the data, wrote and revised the R code for each figure, tested design options, and drafted the explanations. I chose the questions, decided which charts and findings to keep, checked the results against the data, and rewrote the explanations in my own words. This page is a running log of what we did together, and I update it as the project changes.</p>
-<section id="cleaning-and-organizing-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="cleaning-and-organizing-the-data">Cleaning and organizing the data</h2>
+<p>I worked with AI, mainly Claude (Anthropic), as a coding and writing partner on this project. I chose the questions, the story and the design decisions, decided which charts and findings to keep, reviewed every figure and directed every redesign. Claude wrote most of the code (data cleaning, the ggplot figures, the ggiraph interactivity and the site’s CSS and JavaScript), found research to support design choices, and drafted parts of the text, which I directed, reviewed and edited.</p>
+<section id="what-i-decided" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-decided">What I decided</h2>
 <ul>
-<li><strong>Walking through the raw data.</strong> We first checked the raw file (190,444 rows, one park unit per month, 1980-2025) for problems before making any charts.</li>
-<li><strong>What we found and fixed:</strong>
-<ul>
-<li>One unit (Salem Maritime) appears under two names after it was renamed. We merged it into one series.</li>
-<li>Four months have <em>negative</em> visit counts, which are NPS corrections. We flagged them and set them to 0.</li>
-<li>19 values are missing in the overnight-stays column. No figure uses that column, so we left it as is.</li>
-<li>The number of units reporting grows from 275 in 1980 to 400 in 2025. We added a flag for units reporting since 1980, and for the state map we kept only units that reported every year from 1990 to 2025, so newly opened parks don’t look like growth.</li>
-</ul></li>
-<li><strong>National Parks vs.&nbsp;everything else.</strong> The data covers about 400 NPS “units,” but only 63 are officially National Parks. We separated those 63 from the monuments, historic sites, seashores and other units, and grouped the 20 unit types into 5 groups so the types could be compared.</li>
-<li><strong>Building views to explore.</strong> We made monthly and yearly summary files so we could look at yearly totals, individual parks, the season within each year, growth over time, and changes by state.</li>
+<li><strong>The questions and the story.</strong> I picked the four questions, the order of the figures and the takeaways, and I wrote the section headings in my own voice.</li>
+<li><strong>The look of the site.</strong> I asked for the forest-green design, dark mode as the default, and a simpler, less busy layout.</li>
+<li><strong>Interactivity first.</strong> After seeing the static charts, I asked for every chart to be interactive and for the interaction to be obvious: exact numbers on hover, highlighting instead of extra labels, and legends you can point at. Each figure now has an Interactive tab and a Static tab with the plain image and its full description.</li>
+<li><strong>The December 2026 redesign.</strong> I asked for one green-and-gold color system with purple for decline (a purple-gray-green scale that stays readable for color-blind readers); to color Figure 4 by percent change instead of highlighting Utah; to move Figure 6’s legend to the right and make it interactive; to join Figure 7’s points with a line; to color Figure 8 by the size of the change; and to replace Figure 10, where I chose small-multiple area charts from the options Claude suggested.</li>
 </ul>
 </section>
-<section id="design-choices-across-all-figures" class="level2">
-<h2 class="anchored" data-anchor-id="design-choices-across-all-figures">Design choices across all figures</h2>
+<section id="what-claude-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-claude-did">What Claude did</h2>
 <ul>
-<li><strong>One color system.</strong> Blue for the main data, orange for the one thing to notice, gray for context, and a red-to-blue scale for growth vs.&nbsp;decline. The colors were chosen with colorblind readers in mind.</li>
-<li><strong>Titles, boxes and headings.</strong> At first each chart’s title stated its finding, which repeated the section heading. We restructured it: the section heading states the finding, a one-line box above the chart explains why the chart is there, and the chart’s own title and subtitle say exactly what is plotted. Later I rewrote the section headings in my own words, several as questions, and changed every box to start with “This graph shows…”.</li>
-<li><strong>Clean backgrounds.</strong> We removed gridlines that showed through the heatmaps and the state map, and fixed labels that were cut off or overlapping.</li>
-<li><strong>Backing choices with readings.</strong> I directed the revisions to each chart, and I used AI models to find published research that supports the design choices. Each reading is cited in the Design choices text where it applies. Borkin et al.&nbsp;(2015), which found that titles strongly shape what people remember from a chart, supports the clear titles and headings.</li>
+<li><strong>Cleaning.</strong> Checked the raw file (190,444 park-months, 1980-2025) and fixed what we found: Salem Maritime’s two names were merged into one, four negative counts (NPS corrections) were set to 0, and units that started reporting late were flagged so new parks don’t look like growth. It also grouped 20 unit types into 5.</li>
+<li><strong>Figures.</strong> Wrote and revised the ten figure scripts and the shared theme (<code>theme_parks.R</code>), including the light and dark palettes and the ggiraph tooltips and highlighting.</li>
+<li><strong>Research.</strong> Found the published studies cited in the design choices on the <a href="../../pages/project/page01.html">Data &amp; Methods</a> page (for example Pandey et al., 2015 and Witt, 2019 for Figure 1’s axis, and Correll &amp; Gleicher, 2014 for Figure 7’s intervals).</li>
+<li><strong>Text.</strong> Drafted alt text, the “What it shows” and “How to read it” text, and parts of the Data &amp; Methods page, which I edited.</li>
 </ul>
 </section>
 <section id="figure-by-figure" class="level2">
 <h2 class="anchored" data-anchor-id="figure-by-figure">Figure by figure</h2>
-<p><strong>Figure 1: Yearly visits.</strong> The starting point: how many people visit National Parks each year, and how that has changed.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Figure</th>
+<th style="text-align: left;">Chart type</th>
+<th style="text-align: left;">Biggest change along the way</th>
+<th style="text-align: left;">What’s interactive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Line chart</td>
+<td style="text-align: left;">Axis starts at 50M, plateau band and notes</td>
+<td style="text-align: left;">Year and visits on hover</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Calendar heatmap</td>
+<td style="text-align: left;">Single green scale, gold box for 2020</td>
+<td style="text-align: left;">Month, year and visits; the hovered tile is outlined</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Ranked bar chart</td>
+<td style="text-align: left;">Only the Smokies highlighted (gold)</td>
+<td style="text-align: left;">Park and 2025 visits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Dumbbell chart</td>
+<td style="text-align: left;">Colored by % change instead of a Utah highlight</td>
+<td style="text-align: left;">Both averages and the exact %; the whole row highlights</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Box plot with dots</td>
+<td style="text-align: left;">Every unit shown; medians in the labels</td>
+<td style="text-align: left;">Unit name, type and % change</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Tile-grid map</td>
+<td style="text-align: left;">Five color bins with a legend on the right</td>
+<td style="text-align: left;">Pointing at a legend color lights up those states</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Interval plot</td>
+<td style="text-align: left;">Lines join each period’s months</td>
+<td style="text-align: left;">Monthly share and 95% interval; period labels highlight a line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Diverging bar chart</td>
+<td style="text-align: left;">Replaced a hard-to-read scatterplot; colored by size of change</td>
+<td style="text-align: left;">Both summer shares and the change</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Seasonal heatmap</td>
+<td style="text-align: left;">Parks grouped by peak month</td>
+<td style="text-align: left;">Park, month and share; the whole row highlights</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Small-multiple area charts</td>
+<td style="text-align: left;">Replaced overlaid lines; extended to 2025</td>
+<td style="text-align: left;">Pointing at a panel highlights it; exact % by month</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-i-checked" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-checked">What I checked</h2>
 <ul>
-<li>Started the y-axis at 50 million so the 27-year plateau and the 2013-2016 jump are visible, and said so in the subtitle.</li>
-<li>Added a gray band for the plateau years and labeled the key years (the jump, the 2020 drop, the 2024 record) with real percentages.</li>
-<li>Fixed a mismatch where the text called it the “2014 jump” while the chart showed 2013-2016, and shortened the chart subtitle.</li>
-<li>Backed by Pandey et al.&nbsp;(2015) and Witt (2019), which support starting the y-axis at 50 million.</li>
-</ul>
-<p><strong>Figure 2: Month-by-month heatmap.</strong> To see whether the trend from Figure 1 is spread across the year or concentrated in certain seasons.</p>
-<ul>
-<li>Used a single blue scale from light to dark instead of a rainbow palette, so darker always means more visits.</li>
-<li>Outlined the April-May 2020 closures in orange.</li>
-<li>Shortened the chart subtitle and tightened the design explanation.</li>
-<li>Backed by Szafir et al.&nbsp;(2016) for reading the heatmap at a glance, and Schloss et al.&nbsp;(2018) and Liu &amp; Heer (2018) for the light-to-dark blue scale.</li>
-</ul>
-<p><strong>Figure 3: The most-visited parks.</strong> To find the “shining stars” that take the biggest share of visits.</p>
-<ul>
-<li>Highlighted Great Smoky Mountains in orange and left every other bar gray, so the outlier stands out.</li>
-<li>Labeled values directly on the bars so no one has to read the axis.</li>
-<li>Removed the in-chart note comparing the Smokies to Zion and Yellowstone, since the text already makes that point.</li>
-<li>Backed by Heer &amp; Bostock (2010), which supports using bar length on a shared baseline.</li>
-</ul>
-<p><strong>Figure 4: Who grew the most.</strong> Looking at growth in each big park to spot the up-and-coming ones.</p>
-<ul>
-<li>Used a dumbbell chart (before dot, after dot) on a log scale so equal distances mean equal percent growth.</li>
-<li>Colored the four Utah parks orange, since they turned out to be a big part of the story.</li>
-<li>Reworded the heading to name both periods being compared (2005-09 to 2021-25).</li>
-</ul>
-<p><strong>Figure 5: Growth by type of park.</strong> Checking whether the boom happened at every kind of park or mainly at National Parks.</p>
-<ul>
-<li>Showed every unit as a dot over a box plot, so the spread is visible and not just the average.</li>
-<li>Put each group’s median and number of units in its label, and left out tiny units whose percent changes are too noisy.</li>
-<li>Made the dots slightly more visible and rewrote “How to read it” in plainer language with a worked example (Zion).</li>
-</ul>
-<p><strong>Figure 6: Growth by state.</strong> Looking at a new variable, geography, to see where in the country park visits grew or shrank.</p>
-<ul>
-<li>Used a tile map so every state gets the same space, with a small trend line inside each square.</li>
-<li>Used a red-to-blue scale with a gray middle, so growth and decline read as opposites.</li>
-<li>Reworded the heading and text so the turning point matches Figure 1.</li>
-</ul>
-<p><strong>Figure 7: Is the summer rush shrinking?</strong> Figure 2 hinted that the busy season was getting longer, so we tested whether summer’s share of each year’s visits had really dropped.</p>
-<ul>
-<li>Made the confidence-interval bars darker so they can be seen even when they are short.</li>
-<li>Shortened the explanation inside the chart and moved the reasoning into the text above it.</li>
-<li>Simplified the box and subtitle, and corrected the description of the confidence-interval bars.</li>
-<li>Backed by Correll &amp; Gleicher (2014), which guided how the confidence intervals are drawn.</li>
-</ul>
-<p><strong>Figure 8: Is it every park, or just a few?</strong> We wanted to know whether the change in Figure 7 was happening at most parks or only at a few big ones.</p>
-<ul>
-<li>Replaced the hard-to-read scatterplot with a sorted diverging bar chart of each park’s change in summer share: blue bars to the left for parks that became less summer-heavy, orange bars to the right for the rest.</li>
-<li>Backed by Heer &amp; Bostock (2010), which supports comparing lengths on a shared scale.</li>
-</ul>
-<p><strong>Figure 9: Every park’s season.</strong> One large chart to see big patterns, especially when each park is busiest, which also shows the best time to visit each one.</p>
-<ul>
-<li>Organized the parks into three groups: year-round parks, parks that peak in winter and spring, and summer parks.</li>
-<li>Fixed the sorting after the first version put year-round parks at the top and bottom, where they looked like extreme cases. Within each group, parks are sorted by when their season centers, and summer parks from the mildest peak to the sharpest.</li>
-<li>Reviewed the text and the row order (kept sorting by season rather than by state, so similar parks sit together).</li>
-</ul>
-<p><strong>Figure 10: Recovery after COVID-19.</strong> A focus on one critical event, the 2020 shutdowns, to see how each type of park performed afterward.</p>
-<ul>
-<li>Compared each month with the same month in 2019 to remove normal seasonal swings.</li>
-<li>Gave each park type its own panel and kept the other types as gray lines behind it for comparison.</li>
-<li>Rewrote the text to explain what each panel and line means, and checked the recovery dates against the data (Monuments and History &amp; Memorials recovered around the end of 2021, not 2022).</li>
+<li>I reviewed every chart and its text and directed the changes.</li>
+<li>Claude re-checked the numbers in the text against the data.</li>
 </ul>
 
 
 </section>
 
 </main> <!-- /main -->
+<script>
+// One shared scroll animation for every page: the top of the page builds in on
+// load, then headings, text, tables (row by row), cards and charts rise in and
+// sharpen as they scroll into view. Plays on every visit. Without JavaScript,
+// or with reduced motion turned on, the page simply appears.
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion-on");
+
+  var sel = ".card-x, .cv section, .scale-bar, h2, h3, h4, p, table, ul, ol, figure, .cell, .html-widget, iframe, .callout";
+  // a figure in a tab (the Static charts) shows at once when its tab opens
+  var skip = "#title-block-header, .navbar, .quarto-title-block, .parks-hero, .home-hero, .nf, .tab-pane figure";
+  var items = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+    if (el.closest(skip)) return false;
+    var parent = el.parentElement && el.parentElement.closest(sel);   // outermost only
+    return !(parent && main.contains(parent));
+  });
+
+  var charts = [], rest = [];
+  items.forEach(function (el) {
+    el.classList.add("reveal");
+    if (el.matches(".cell") && el.querySelector(".html-widget")) { el.classList.add("reveal-chart"); charts.push(el); return; }
+    if (el.matches("figure, .card-x, iframe")) el.classList.add("reveal-chart");
+    if (el.matches("h2")) el.classList.add("reveal-head");
+    if (el.matches("table")) {
+      el.classList.add("reveal-table");
+      Array.prototype.forEach.call(el.querySelectorAll("tbody tr"), function (tr, i) {
+        tr.style.setProperty("--r", (120 + i * 110) + "ms");
+      });
+    }
+    rest.push(el);
+  });
+
+  // reveal what enters together in page order, a short step apart; a table that
+  // arrives with the thesis scale waits for the scale to finish drawing
+  var show = function (entries, io) {
+    var hits = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    hits.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    var scale = hits.some(function (el) { return el.matches(".scale-bar"); });
+    hits.forEach(function (el, i) {
+      var d = Math.min(i * 60, 180);
+      if (scale && el.matches("table")) d = 1700;
+      el.style.setProperty("--d", d + "ms");
+      el.classList.add("is-visible");
+      io.unobserve(el);
+    });
+  };
+  var ioText  = new IntersectionObserver(show, { threshold: 0.12 });
+  var ioChart = new IntersectionObserver(show, { threshold: 0.2 });
+  rest.forEach(function (el) { ioText.observe(el); });
+  charts.forEach(function (el) { ioChart.observe(el); });
+});
+</script>
+<script>
+// Light/dark switch. Quarto's own toggle does the switching and remembers the
+// choice; this restyles it (sun in light mode, moon in dark mode), gives it a
+// clear label, and moves it next to the GitHub and LinkedIn icons.
+document.addEventListener("DOMContentLoaded", function () {
+  var t = document.querySelector(".quarto-color-scheme-toggle");
+  if (!t) return;
+  var svg = function (cls, body) {
+    return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  };
+  t.classList.add("mode-switch");
+  t.classList.remove("px-1");
+  t.innerHTML = '<span class="icons">' +
+    svg("sun", '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>') +
+    svg("moon", '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>') + '</span>';
+  var label = function () {
+    var dark = document.body.classList.contains("quarto-dark");
+    var text = dark ? "Switch to light mode" : "Switch to dark mode";
+    t.setAttribute("aria-label", text); t.setAttribute("title", text);
+  };
+  label();
+  new MutationObserver(label).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  // wide screens: first item of the right-hand icon group; narrow: stays in the top bar
+  var right = document.querySelector("#navbarCollapse .navbar-nav.ms-auto");
+  var home = t.parentElement, li = document.createElement("li");
+  li.className = "nav-item mode-li";
+  var place = function (wide) {
+    if (wide && right) { li.appendChild(t); right.insertBefore(li, right.firstChild); }
+    else { home.insertBefore(t, home.firstChild); if (li.parentNode) li.parentNode.removeChild(li); }
+  };
+  var mq = window.matchMedia("(min-width: 992px)");
+  place(mq.matches);
+  mq.addEventListener("change", function (e) { place(e.matches); });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -340,7 +656,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/emrekocer2230\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -671,13 +987,29 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Emre Koçer</p>
+</div>   
     <div class="nav-footer-center">
-<p>Emre Koçer · Claremont McKenna College · Built with R and Quarto</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/emrekocer2230">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/emre-kocer">
+<p>LinkedIn</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../files/resume.pdf">
+<p>Resume</p>
+</a>
+  </li>  
+</ul>
     </div>
   </div>
 </footer>

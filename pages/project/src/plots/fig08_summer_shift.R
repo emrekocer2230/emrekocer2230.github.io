@@ -1,10 +1,14 @@
 ################################################################################
-# fig08_summer_shift.R
-# Diverging bar chart: for each National Park, the change in the share of
-# yearly visits that fall in June-August, 2005-09 vs. 2021-25 (percentage
-# points). Parks are sorted by change; blue = smaller summer share now.
-# (Replaces an earlier scatterplot of then-vs-now summer share that was hard
-# to read.)
+# Script:  fig08_summer_shift.R
+# Author:  Emre Kocer
+#
+# Purpose: Figure 8, diverging bar chart. Change in each National Park's June-
+#          August share of yearly visits, 2005-09 vs. 2021-25 (percentage
+#          points), sorted by change (green = smaller summer share now, purple =
+#          larger).
+#
+# Inputs:  np_monthly (from 00_setup.R)
+# Outputs: p (ggplot), figs/fig08-summer-shift.png
 ################################################################################
 
 source(here::here("pages", "project", "src", "plots", "00_setup.R"))
@@ -31,13 +35,23 @@ ssB <- ss |>
          change = share_now - share_then,
          less_summer = change < 0)
 
-p <- ggplot(ssB, aes(x = change * 100, y = name, fill = less_summer)) +
-  geom_col(width = .75) +
+p <- ggplot(ssB, aes(x = change * 100, y = name, fill = change * 100)) +
+  geom_col_interactive(aes(data_id = name,
+                           tooltip = sprintf("%s (%s)\nSummer share: %.0f%% in 2005-09, %.0f%% in 2021-25\nChange: %+.1f points",
+                                             name, state, 100 * share_then, 100 * share_now, 100 * change)),
+                       width = .75) +
   geom_vline(xintercept = 0, color = park_cols$ink_2, linewidth = .4) +
-  scale_fill_manual(values = c(`TRUE` = park_cols$blue, `FALSE` = park_cols$orange),
-                    labels = c(`TRUE` = "Less summer-heavy now", `FALSE` = "Same or more summer-heavy now"), name = NULL) +
+  # color follows the size of the change: deeper green = much less summer-heavy,
+  # purple = more summer-heavy, near-gray = little change
+  scale_fill_gradient2(low = park_cols$green, mid = park_cols$context, high = park_cols$purple,
+                       midpoint = 0, limits = c(-10, 10), oob = scales::squish,
+                       breaks = c(-10, -5, 0, 5, 10),
+                       labels = c("-10 or less", "-5", "0", "+5", "+10 or more"),
+                       name = "Change (points)") +
+  guides(fill = guide_colorbar(barwidth = unit(12, "lines"), barheight = unit(.5, "lines"),
+                               title.position = "top")) +
   labs(title = "Change in each National Park's summer share of visits, 2005-09 to 2021-25",
-       subtitle = sprintf("Percentage-point change in the share of visits in June-August.\n%d of %d parks became less summer-heavy (blue).", n_less, nrow(ssB)),
+       subtitle = sprintf("Percentage-point change in the share of visits in June-August.\n%d of %d parks became less summer-heavy (green).", n_less, nrow(ssB)),
        x = "Change in summer share (percentage points)", y = NULL, caption = park_caption) +
   theme(legend.position = "top", legend.justification = "left", panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 7.5))
 

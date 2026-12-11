@@ -1,0 +1,86 @@
+---
+title: "The Different Identities of Bilinguals"
+subtitle: "Senior Thesis in Psychology · Claremont McKenna College · Fall 2026"
+author: "Emre Koçer"
+toc: true
+toc-title: "On this page"
+---
+
+[Read the full thesis (PDF)](files/kocer-senior-thesis.pdf)
+
+A student who has just moved to a new country reads the question on the board, understands it, but can't find the words to answer it. They haven't become less intelligent. They just haven't built a way to express the same self in the new language yet. Whether the person who eventually answers that question is the same person who first walked into the classroom is the question behind this thesis.
+
+## The question
+
+Bilinguals often remember events from one part of their life in the language of another. My thesis asks whether the language a memory is recalled in changes only **which** memories come to mind, or also **how** a memory is told and **who stands at its center**.
+
+Two models give different answers:
+
+- **Encoding specificity** (Tulving & Thomson, 1973). A memory is easiest to reach in the language it was formed in. Language changes *which* memories are available, but the same memory should be told the same way in either language.
+- **The self-memory system** (Conway & Pleydell-Pearce, 2000), together with cultural frame switching (Hong et al., 2000). Memories are rebuilt around the self that is active when you recall them. Each language brings back a different cultural self, so the *same* memory can be told with more focus on "I" or on "we." This is the model I test.
+
+Earlier work with Russian-English bilinguals (Marian & Neisser, 2000; Marian & Kaushanskaya, 2004) found that language shaped both which memories were recalled and how they were told. But because each memory was only told in one language, both models could explain the results. My three experiments are built to pull them apart.
+
+## How the self is measured
+
+Every experiment uses the same outcome: the main agent rating (Marian & Kaushanskaya, 2004), where coders read each memory and rate who the main actor is.
+
+```{=html}
+<div class="scale-bar" aria-hidden="true">
+  <div class="sb-track">
+    <svg viewBox="0 0 100 4" preserveAspectRatio="none"><path class="sb-line" d="M0 2 H100" pathLength="1"/></svg>
+    <span class="sb-tick" style="left:0%;--i:0">1</span>
+    <span class="sb-tick" style="left:25%;--i:1">2</span>
+    <span class="sb-tick" style="left:50%;--i:2">3</span>
+    <span class="sb-tick" style="left:75%;--i:3">4</span>
+    <span class="sb-tick" style="left:100%;--i:4">5</span>
+  </div>
+  <div class="sb-ends"><span>Self</span><span>Others</span></div>
+</div>
+```
+
+| Rating | Who is at the center | Example |
+|:----:|:---------------|:----------------------------------------|
+| 1 | Only the self | *"I took the ferry alone and walked along the shore until it got dark."* |
+| 2 | Mostly the self | *"I cooked dinner for the first time while my sister watched TV."* |
+| 3 | Self and others equally | *"My friends and I planned the trip together and split the driving."* |
+| 4 | Mostly others | *"My grandmother made the holiday meal, and we all helped set the table."* |
+| 5 | Only others | *"My uncles argued all evening, and my aunts tried to calm them down."* |
+
+A lower number means a more self-focused memory; a higher number means a more group-focused one. Coders rate each transcript in the language it was told in, and no coder sees both tellings of the same memory.
+
+## Experiment 1: Same memory, two languages
+
+200 Russian-English bilinguals who moved to the U.S. between ages 8 and 16. Each person tells the same four memories (two from Russia, two from the U.S.) in Russian and, a week later, in English, to the same interviewer.
+
+Prediction: the same memory gets a higher, more group-focused rating when told in Russian, and the gap is biggest for memories from Russia. If encoding specificity is enough, there should be no difference at all. This is the head-to-head test of the two models.
+
+## Experiment 2: Does it matter how you learned English?
+
+200 Turkish-English bilinguals in the U.S., all raised in Turkey. Half learned English online as teenagers in Turkey; half learned it by immersion after moving. Both groups tell memories from their teenage years in Turkey, once in Turkish and once in English.
+
+Prediction: the language shift is larger for immersion learners, because their English self was built in a different life. For online learners, English was already part of their teenage life in Turkey.
+
+## Experiment 3: Bilinguals who never moved
+
+400 people at five sites (Thailand, Mexico, Türkiye, Poland, Italy) who have never lived in an English-speaking country: a pre-internet generation (45 to 60) and a social media generation (18 to 25). They do the same two-language recall, and report their daily hours of English used online.
+
+Prediction: a smaller version of the shift appears for the social media generation and grows with daily online English, showing that online life can build part of an English-linked self without moving abroad.
+
+## Why it matters
+
+More than 1 in 5 people in the United States speak a language other than English at home (U.S. Census Bureau, 2025), and 5.3 million U.S. public school students are English learners (NCES, 2024). If the language someone remembers in can change who stands at the center of their past, bilinguals may carry more than one version of their own history. That matters for therapy held in a second language, for testimony given in English about events lived in another language, and for teachers asking students to write about their own lives.
+
+*This is a research proposal: the experiments are designed and powered but not yet run. Submitted December 2026 to Professor Gabriel Cook.*
+
+## Key references
+
+Conway, M. A., & Pleydell-Pearce, C. W. (2000). The construction of autobiographical memories in the self-memory system. *Psychological Review, 107*(2), 261–288.
+
+Hong, Y., Morris, M. W., Chiu, C., & Benet-Martínez, V. (2000). Multicultural minds: A dynamic constructivist approach to culture and cognition. *American Psychologist, 55*(7), 709–720.
+
+Marian, V., & Kaushanskaya, M. (2004). Self-construal and emotion in bicultural bilinguals. *Journal of Memory and Language, 51*(2), 190–201.
+
+Marian, V., & Neisser, U. (2000). Language-dependent recall of autobiographical memories. *Journal of Experimental Psychology: General, 129*(3), 361–368.
+
+Tulving, E., & Thomson, D. M. (1973). Encoding specificity and retrieval processes in episodic memory. *Psychological Review, 80*(5), 352–373.

@@ -2,38 +2,138 @@
 title: "Finding America's Parks: 45 Years of National Park Visits"
 subtitle: "How many people visit, when they come, and where the crowds have grown"
 author: "Emre Koçer"
+toc: false
+image: /files/parks-preview.png
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-```{r, loading-libraries-and-functions}
-#| message: false
-#| warning: false
+```{r}
+#| label: setup
 #| include: false
 
-# Each figure lives in its own script in pages/project/src/plots/.
-# Every script sources 00_setup.R (libraries, theme, cleaned data), builds one
-# plot, and saves it as a png in pages/project/figs/ with save_plot_as_png().
-# The png is then embedded below.
+# Each figure lives in its own script in pages/project/src/plots/. Every script
+# sources 00_setup.R (libraries, theme, cleaned data), builds one plot (p) and
+# saves it as a png in pages/project/figs/ with save_plot_as_png().
+# This page shows each figure twice: as an interactive chart (ggiraph) and as
+# the static png.
+library(ggiraph)
 plot_dir <- here::here("pages", "project", "src", "plots")
+source(here::here("pages", "project", "src", "functions", "theme_parks.R"))
 ```
 
-```{r, make-figures}
-#| message: false
-#| warning: false
+```{r}
+#| label: make-figures
 #| include: false
 
+# Run every figure script twice and keep its plot:
+#   figs       light palette (this run also saves the png)
+#   figs_dark  dark palette for the site's dark mode (options(parks.dark = TRUE);
+#              the save_plot_as_png() line is skipped, so the pngs stay light)
+figs      <- list()
+figs_dark <- list()
 for (f in list.files(plot_dir, pattern = "^fig[0-9]{2}_.*\\.R$", full.names = TRUE)) {
-  source(f, local = new.env())
+  id <- substr(basename(f), 1, 5)
+
+  env <- new.env()
+  source(f, local = env)
+  figs[[id]] <- env$p
+
+  code <- readLines(f)
+  code <- code[!grepl("^\\s*save_plot_as_png\\(", code)]
+  env_dark <- new.env()
+  options(parks.dark = TRUE)
+  eval(parse(text = code), envir = env_dark)
+  options(parks.dark = FALSE)
+  figs_dark[[id]] <- env_dark$p
+}
+
+# visits line for the top banner (writes figs/hero-line.svg)
+source(file.path(plot_dir, "hero_line.R"), local = new.env())
+```
+
+```{r}
+#| label: show-fig
+#| include: false
+
+# Interactive version of a figure, in a light and a dark copy; the page's CSS
+# shows the copy that matches the color mode. The same hover style is used on
+# every chart: the hovered item stays solid and everything else fades.
+show_fig <- function(id, w, h) {
+  clear <- theme(plot.background   = element_rect(fill = "transparent", color = NA),
+                 panel.background  = element_rect(fill = "transparent", color = NA),
+                 legend.background = element_rect(fill = "transparent", color = NA),
+                 legend.key        = element_rect(fill = "transparent", color = NA))
+  tip_colors <- c(light = "background:#fff;color:#22201c;border:1px solid #ddd;",
+                  dark  = "background:#16291f;color:#ece6d8;border:1px solid rgba(255,255,255,.15);")
+  label <- sprintf("Interactive version of Figure %d. The Static tab has the image with a full text description.",
+                   as.integer(substr(id, 4, 5)))
+  aria  <- sprintf("function(el){el.setAttribute('role','img');el.setAttribute('aria-label',%s);}",
+                   jsonlite::toJSON(label, auto_unbox = TRUE))
+
+  widget <- function(plot, mode) {
+    old <- theme_set(theme_parks(dark = mode == "dark"))
+    on.exit(theme_set(old))
+    girafe(
+      ggobj = plot + clear,
+      width_svg = w, height_svg = h, bg = "transparent",
+      options = list(
+        opts_hover(css = "opacity:1;"),
+        opts_hover_inv(css = "opacity:0.3;"),
+        opts_hover_key(css = "opacity:1;stroke-width:2px;"),
+        opts_tooltip(css = paste0(tip_colors[[mode]], "padding:6px 9px;border-radius:6px;",
+                                  "font-family:Inter,sans-serif;font-size:13px;"),
+                     use_fill = FALSE),
+        opts_selection(type = "none"),
+        opts_toolbar(saveaspng = FALSE)
+      )
+    ) |>
+      htmlwidgets::onRender(aria)
+  }
+
+  htmltools::tagList(
+    htmltools::div(class = "chart-light", widget(figs[[id]], "light")),
+    htmltools::div(class = "chart-dark",  widget(figs_dark[[id]], "dark"))
+  )
 }
 ```
 
-The National Park Service data set counts the visitors to every one of its park units, each month. This project dives deeper into the data from 1980 through 2025 (190,444 park-months across ~ 400 units) to answer these four questions:
+```{r}
+#| label: banner
+#| results: asis
+
+# top banner: title, then the visits line from hero_line.R (figs/hero-line.svg)
+cat("```{=html}",
+    '<div class="parks-hero column-screen">',
+    '<div class="parks-hero-inner">',
+    "<h1 class=\"parks-title\">Finding America's Parks: 45 Years of National Park Visits</h1>",
+    '<p class="parks-subtitle">How many people visit, when they come, and where the crowds have grown</p>',
+    "</div>",
+    readLines(here::here("pages", "project", "figs", "hero-line.svg")),
+    "</div>",
+    "```", sep = "\n")
+```
+
+::::: {.chapter .band-paper .chapter-intro .column-screen}
+:::: {.chapter-inner}
+The National Park Service counts the visitors to every one of its park units, each month. This project dives deeper into that data from 1980 through 2025 (190,444 park-months across 406 units). It is a survey-style project (Option 1): it looks for the broad patterns across the whole data set, with a closer look at the 2020 COVID-19 closures, and answers these four questions:
 
 1. **How many people visit, and how has that changed?** (Figures 1-3)
 2. **Which parks, places, and types of parks grew?** (Figures 4-6)
 3. **When in the year do people go, and is that changing?** (Figures 7-9)
 4. **How did different kinds of parks recover after the 2020 closures?** (Figure 10)
 
-Most graphs in this study focus on the true 63 units officially named "National Park" (such as Yellowstone, Zion, Great Smoky Mountains), since that is what most people mean by "national parks." However, Figures 5, 6 and 10 use all 400 NPS units. The [Data & Methods](page01.qmd) page explains the data, the cleaning steps, and the design choices.
+**How to read this page.** Every chart is interactive. Point at a line, bar, dot or tile to see its exact numbers. The thing you point at stays solid while everything else fades, and where a chart has a legend or labeled groups, pointing at those highlights the whole group. Color is the same on every chart: green shows how much (in light mode darker means more, in dark mode brighter means more), gold marks the one thing to notice, gray is background, and purple means a decline. Each chart also has a Static tab with the plain image.
+
+Most graphs focus on the 63 units officially named "National Park" (such as Yellowstone, Zion and Great Smoky Mountains), since that is what most people mean by "national parks." Figure 5 uses the 340 units of every type with at least 10,000 visits a year, Figure 6 the 311 units with complete records from 1990 to 2025, and Figure 10 all 400 units that reported from 2019 to 2025. The [Data & Methods](page01.qmd) page explains the data, the cleaning steps, and the design choices behind each chart.
+::::
+:::::
+
+:::::: {.chapter .band-paper .column-screen}
+::::: {.chapter-inner}
+## How many people visit, and how has that changed? {#part-1 .chapter-title .unnumbered}
 
 ## 1. A 27-year plateau, then a virus
 
@@ -41,15 +141,22 @@ Most graphs in this study focus on the true 63 units officially named "National 
 This graph shows total yearly visits to the 63 National Parks from 1980 to 2025.
 :::
 
-![Figure 1. Annual recreation visits to the 63 National Parks, 1980-2025.](/pages/project/figs/fig01-plateau-and-boom.png){width=95% fig-alt="Line chart of yearly recreation visits to the 63 National Parks from 1980 to 2025. Visits rise from 54 million in 1980 to about 66 million by 1987, then stay flat around 70 million from 1987 to 2013, shaded as 'the plateau.' Visits then jump 27 percent between 2013 and 2016, reaching about 88 million. They drop to 68 million in 2020 because of closures, then recover to a record 94.3 million in 2024."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** For 27 years, from 1987 to 2013, National Park visits barely moved. They averaged about 70 million a year and never left the range of 65 to 76 million. Then, in just three years from 2013 to 2016, visits jumped 27%.
+```{r}
+#| label: widget-01
+show_fig("fig01", 9, 5)
+```
 
-That jump happened in the run-up to the Park Service's 2016 centennial, when the NPS ran a huge ad campaign. The 2020 closures erased that gain for one year (a 25% drop), but by 2021 visits were back above 2019, and 2024 set the record at 94.3 million.
+### Static
 
-**How to read it.** The line is total yearly visits. The gray band marks the plateau years, and the thin line inside is the plateau average. Hollow points mark the four years the annotations refer to.
+![Annual recreation visits to the 63 National Parks, 1980-2025.](figs/fig01-plateau-and-boom.png){#fig-01 fig-alt="Line chart of yearly recreation visits to the 63 National Parks from 1980 to 2025. Visits rise from 54 million in 1980 to about 66 million by 1987, then stay flat around 70 million from 1987 to 2013, shaded as 'the plateau.' Visits then jump 27 percent between 2013 and 2016, reaching about 88 million. They drop to 68 million in 2020 because of closures, then recover to a record 94.3 million in 2024."}
+::::
 
-**Design choices.** The y-axis starts at 50 million instead of 0. A zero baseline would squash the plateau and the 2013-2016 jump into a nearly flat line, which would eliminate the visual purpose of the graph. Cutting an axis can exaggerate change (Pandey et al., 2015), so the subtitle says plainly that the axis is cut, and the annotations give the real percentages so readers don't have to judge size from slope. Witt (2019) found that axis ranges of about 1.5 standard deviations help viewers judge effect sizes better than full-range axes, which supports zooming in. I used one color for one series and added annotations instead of a legend, so the chart reads as a single story.
+**What it shows.** For 27 years, from 1987 to 2013, National Park visits barely moved: they averaged about 70 million a year and stayed between 64 and 76 million. Then, in just three years from 2013 to 2016, visits jumped 27%. That jump came in the run-up to the Park Service's 2016 centennial and its "Find Your Park" campaign (National Park Service, 2018). The 2020 closures erased that gain for one year (a 25% drop), but by 2021 visits were back above 2019, and 2024 set the record at 94.3 million.
+
+**How to read it.** The line is total yearly visits. The gray band marks the plateau years, the thin line inside it is the plateau average, and the hollow points are the four years the notes refer to.
 
 ## 2. The attraction of the parks, month by month
 
@@ -57,29 +164,51 @@ That jump happened in the run-up to the Park Service's 2016 centennial, when the
 This graph shows monthly visits to the 63 National Parks, to see whether the growth came evenly across the year or in certain seasons.
 :::
 
-![Figure 2. Monthly visits to the 63 National Parks, every month from January 1980 to December 2025.](/pages/project/figs/fig02-calendar-heatmap.png){width=100% fig-alt="Calendar heatmap with years 1980 to 2025 across and months January to December down. Darker blue tiles mean more visits. July and August are the darkest every year. After about 2014 the summer band gets darker and the dark color spreads into May, June, September and October. April and May 2020 are outlined in orange and are much lighter than the years around them."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** This is the same data portrayed in Figure 1, but broken into 552 months. Two patterns stand out. First, summer has always dominated: July and August are the darkest row in every one of the 46 years. Second, since 2014 the dark band has spread *outward*, and May, September and October now look the way June used to. The April-May 2020 closures stand out as a pale gap.
+```{r}
+#| label: widget-02
+show_fig("fig02", 10, 5)
+```
 
-**How to read it.** Each tile is one month at all 63 parks combined. Read across a row to follow one month over 46 years, or down a column to see one year's season. Darker blue means more visits.
+### Static
 
-**Design choices.** The heatmap separates the two time scales (year and season) onto two axes so both are visible at once. Readers can take in the overall "summary" of a region of tiles at a glance, which is the kind of ensemble perception Szafir et al. (2016) describe. The color scale uses a single hue that runs from light to dark. That matches the "dark-is-more" expectation people have for color scales on a light background (Schloss et al., 2018) and avoids the rainbow scales that perform poorly in colormap studies (Liu & Heer, 2018).
+![Monthly visits to the 63 National Parks, every month from January 1980 to December 2025.](figs/fig02-calendar-heatmap.png){#fig-02 fig-alt="Calendar heatmap with years 1980 to 2025 across and months January to December down. Darker green tiles mean more visits. July and August are the darkest every year. After about 2014 the summer band gets darker and the dark color spreads into May, June, September and October. April and May 2020 are outlined in gold and are much lighter than the years around them."}
+::::
+
+**What it shows.** This is the same data as Figure 1, broken into 552 months. Summer has always dominated: July and August are the strongest rows in every one of the 46 years. Since 2014 the busy band has spread *outward*, so May, September and October now look the way June used to. The April-May 2020 closures show up as a gap.
+
+**How to read it.** Each tile is one month at all 63 parks combined. Read across a row to follow one month over 46 years, or down a column to see one year's season; the tile you point at gets an outline.
 
 ## 3. Is there **one** best park?
 
 ::: {.callout-note appearance="simple" icon=false}
-This graph shows the 15 most-visited National Parks, ranked by their 2025 visits.
+This graph shows the 15 most-visited National Parks, ranked by their 2025 visits, to see whether a few parks carry most of the crowds.
 :::
 
-![Figure 3. Recreation visits in 2025 for the 15 most-visited National Parks.](/pages/project/figs/fig03-top-parks.png){width=90% fig-alt="Horizontal bar chart of the 15 most-visited National Parks in 2025, sorted from most to least. Great Smoky Mountains is highlighted in orange at 11.5 million visits. All other bars are gray: Zion 5.0 million, Yellowstone 4.8 million, Grand Canyon 4.4 million, Yosemite 4.3 million, Rocky Mountain 4.2 million, Acadia 4.1 million, and down to Gateway Arch at 2.2 million."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** Great Smoky Mountains, on the Tennessee-North Carolina line, had 11.5 million visits in 2025. That is more than Zion and Yellowstone combined, and about one in every eight visits to any National Park. It sits within a day's drive of much of the eastern U.S. with no entrance fee, so it works more like a giant regional park than a once-in-a-lifetime trip.
+```{r}
+#| label: widget-03
+show_fig("fig03", 9, 5.5)
+```
 
-The 15 parks shown here account for about two-thirds of all National Park visits. The other 48 parks share the remaining third.
+### Static
+
+![Recreation visits in 2025 for the 15 most-visited National Parks.](figs/fig03-top-parks.png){#fig-03 fig-alt="Horizontal bar chart of the 15 most-visited National Parks in 2025, sorted from most to least. Great Smoky Mountains is highlighted in gold at 11.5 million visits. All other bars are gray: Zion 5.0 million, Yellowstone 4.8 million, Grand Canyon 4.4 million, Yosemite 4.3 million, Rocky Mountain 4.2 million, Acadia 4.1 million, and down to Gateway Arch at 2.2 million."}
+::::
+
+**What it shows.** Great Smoky Mountains, on the Tennessee-North Carolina line, had 11.5 million visits in 2025. That is more than Zion and Yellowstone combined, and about one in every eight visits to any National Park. It charges no entrance fee, only a parking tag (National Park Service, n.d.). The 15 parks shown here account for about two-thirds of all National Park visits, and the other 48 parks share the remaining third.
 
 **How to read it.** Each bar is one park's 2025 visits, sorted from most to least, with the exact value at the end of the bar.
+:::::
+::::::
 
-**Design choices.** A ranked bar chart is the simplest accurate way to compare a handful of amounts, because bar length on a common baseline is easy to judge (Heer & Bostock, 2010). Only the subject of the chart is colored, and everything else is gray context, so the eye goes straight to the outlier. Values are labeled directly on the bars, so there is no need to read the axis.
+:::::: {.chapter .band-sage .column-screen}
+::::: {.chapter-inner}
+## Which parks, places, and types of parks grew? {#part-2 .chapter-title .unnumbered}
 
 ## 4. Who grew the most from 2005-09 to 2021-25? Four of the top seven are in Utah
 
@@ -87,15 +216,22 @@ The 15 parks shown here account for about two-thirds of all National Park visits
 This graph shows how much each big National Park grew before and after the boom, to see whether the growth from Figure 1 was shared equally.
 :::
 
-![Figure 4. Average yearly visits in 2005-09 versus 2021-25 for every National Park now above 1 million visits per year.](/pages/project/figs/fig04-who-grew.png){width=90% fig-alt="Dumbbell chart of 25 National Parks sorted by percent change in average yearly visits from 2005-09 to 2021-25. Gray dots are the earlier period and colored dots are the recent period, on a log scale. Utah parks are orange: Capitol Reef grew 136 percent, Bryce Canyon 120 percent, Zion 83 percent and Arches 76 percent. Other large gains are Joshua Tree at 131 percent, Hot Springs at 91 percent and Acadia at 88 percent. Grand Canyon and Olympic barely changed, and Gateway Arch is the only park that declined, down 18 percent."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** The boom was not shared equally throughout the parks. Out of the 25 National Parks that get more than a million visits a year, the four Utah parks were among the seven fastest-growing: Capitol Reef (+136%), Bryce Canyon (+120%), Zion (+83%) and Arches (+76%).
+```{r}
+#| label: widget-04
+show_fig("fig04", 9, 7.5)
+```
 
-Joshua Tree (+131%) and Acadia (+88%) also roughly doubled. Some famous parks, by contrast, barely moved: Grand Canyon grew 7% and Olympic 1%. Gateway Arch, the most urban park on the list, is the only one that shrank (-18%).
+### Static
 
-**How to read it.** Each row is a park. The gray dot is its average yearly visits in 2005-09 and the colored dot is 2021-25. The longer the bar, the bigger the growth. Five-year averages smooth out single bad years such as fires or shutdowns.
+![Average yearly visits in 2005-09 versus 2021-25 for every National Park now above 1 million visits per year.](figs/fig04-who-grew.png){#fig-04 fig-alt="Dumbbell chart of 25 National Parks sorted by percent change in average yearly visits from 2005-09 to 2021-25. Gray dots are the earlier period and colored dots are the recent period, on a log scale. The recent dot and its bar are colored by percent change, from gray (little change) to deep green (largest growth), with purple for decline. The four Utah parks are among the fastest: Capitol Reef grew 136 percent, Bryce Canyon 120 percent, Zion 83 percent and Arches 76 percent. Other large gains are Joshua Tree at 131 percent, Hot Springs at 91 percent and Acadia at 88 percent. Grand Canyon and Olympic barely changed, and Gateway Arch, the only park that declined (down 18 percent), is drawn in purple."}
+::::
 
-**Design choices.** A dumbbell shows *before*, *after* and *change* in one mark, where two bar charts would make the reader compare across them. The x-axis is logarithmic, so equal lengths mean equal *percent* growth. That keeps Great Smoky Mountains (12 million visits) from dwarfing everything else. Color is used for one job only: orange picks out Utah and every other park is blue. The labeled percentages are there so no reader has to decode a log scale to get the answer.
+**What it shows.** The boom was not shared equally throughout the parks. Out of the 25 National Parks that get more than a million visits a year, the four Utah parks were among the seven fastest-growing: Capitol Reef (+136%), Bryce Canyon (+120%), Zion (+83%) and Arches (+76%). Joshua Tree (+131%) and Acadia (+88%) also roughly doubled. Some famous parks, by contrast, barely moved: Grand Canyon grew 7% and Olympic 1%. Gateway Arch, the most urban park on the list, is the only one that shrank (-18%).
+
+**How to read it.** Each row is a park: the gray dot is its average yearly visits in 2005-09 and the colored dot is 2021-25. The longer the bar, the bigger the growth, and the color repeats it (deeper green = more growth, purple = decline; legend at right).
 
 ## 5. Grouping by different *kinds* of parks
 
@@ -103,45 +239,74 @@ Joshua Tree (+131%) and Acadia (+88%) also roughly doubled. Some famous parks, b
 This graph shows how visits changed for every type of NPS unit, to see whether the growth in Figure 4 happened at all kinds of parks or mostly at National Parks.
 :::
 
-![Figure 5. Change in average yearly visits from 2005-09 to 2021-25 for every NPS unit, grouped by type.](/pages/project/figs/fig05-growth-by-type.png){width=95% fig-alt="Five horizontal box plots with every NPS unit shown as a dot, comparing the change in yearly visits from 2005-09 to 2021-25 by type of unit. National Parks, highlighted in blue, have a median change of +40 percent, and most of their box is above zero. Recreation and Water has a median of +18 percent; Parkways, Preserves and Trails +6 percent; Monuments +2 percent; and History and Memorials -6 percent, with its 159 units spread widely from about -95 percent to about +190 percent."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** Each dot represents one park unit, and the box shows the middle half of units in each group. The typical National Park grew 40% between 2005-09 and 2021-25. The typical historic site or memorial *lost* 6%. The spread inside each group shows how differently parks of the same type did. Some of the historic sites more than doubled while others lost over 90% of their visitors.
+```{r}
+#| label: widget-05
+show_fig("fig05", 9, 5.5)
+```
 
-**How to read it.** Each row is one type of place, such as National Parks or History & Memorials. Each dot is one place in that group, positioned by how much its yearly visits changed from 2005-09 to 2021-25. For example, Zion's dot sits at +83% in the National Parks row. Dots to the right of the 0% line gained visitors, and dots to the left lost them. The box covers the middle half of the places in each row, and the line inside it marks the typical place (the median). A wide box or scattered dots mean places of that type had very different results.
+### Static
 
-**Design choices.** An average would hide that spread, so the chart shows the whole distribution. The box marks the median and middle 50%, and the jittered dots show every individual unit. That spread is a form of uncertainty: it tells you how much to trust the median as a description of any single park. The groups are sorted by median, and the y-axis labels carry the median and sample size so readers know how many parks each box is based on.
+![Change in average yearly visits from 2005-09 to 2021-25 for the 340 NPS units with at least 10,000 visits a year, grouped by type.](figs/fig05-growth-by-type.png){#fig-05 fig-alt="Five horizontal box plots with every NPS unit shown as a dot, comparing the change in yearly visits from 2005-09 to 2021-25 by type of unit. National Parks, highlighted in green, have a median change of +40 percent, and most of their box is above zero. Recreation and Water has a median of +18 percent; Parkways, Preserves and Trails +6 percent; Monuments +2 percent; and History and Memorials -6 percent, with its 159 units spread widely from about -95 percent to about +190 percent."}
+::::
+
+**What it shows.** The typical National Park grew 40% between 2005-09 and 2021-25, while the typical historic site or memorial *lost* 6%. Recreation & Water (+18%) sits in between, and Monuments (+2%) and Parkways, Preserves & Trails (+6%) barely changed. The spread inside each group matters too: some historic sites more than doubled while others lost over 90% of their visitors.
+
+**How to read it.** Each dot is one place, positioned by how much its yearly visits changed (Zion sits at +83% in the National Parks row); dots right of 0% gained visitors. The box covers the middle half of each row and the line inside it is the typical place (the median), so a wide box means places of that type had very different results.
 
 ## 6. How did yearly visits change by State?
 
 ::: {.callout-note appearance="simple" icon=false}
-This graph shows how yearly visits to all NPS units changed in each state.
+This graph shows how yearly visits to all NPS units changed in each state, to see where in the country the growth happened.
 :::
 
-![Figure 6. Tile-grid map of the United States showing the change in visits to all NPS units in each state, with a sparkline of yearly visits from 1990 to 2025.](/pages/project/figs/fig06-state-tile-map.png){width=95% fig-alt="Tile-grid map with one equal-sized square per state, arranged roughly in its geographic position. Each square holds a small line chart of yearly visits from 1990 to 2025 and is colored from red (decline) through gray to blue (growth) by the change from 2005-09 to 2021-25. The strongest growth is in Utah (+89 percent), Florida (+89 percent), Maine (+88 percent), Michigan (+66 percent), Idaho (+58 percent), Arkansas and West Virginia (+56 percent) and Wisconsin (+55 percent). The largest declines are Illinois (-66 percent), Alabama (-46 percent) and Rhode Island (-30 percent). Vermont, Connecticut and Delaware are white because they have no units with complete records."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** Zooming out to all NPS units (National Parks plus historic sites, seashores, lakeshores and monuments), growth clusters in states with big outdoor parks: Utah (+89%), Maine (+88%, almost all Acadia), the Great Lakes shorelines of Michigan (+66%) and Wisconsin (+55%), and Florida (+89%, led by Gulf Islands and Big Cypress).
+```{r}
+#| label: widget-06
+show_fig("fig06", 9, 7.2)
+```
 
-States where most units are historic sites tended to lose visitors. In Illinois (-66%), the only unit with complete records is Lincoln Home NHS. In Alabama (-46%), the losses come mainly from Tuskegee Institute NHS. The sparklines also show *when* each state changed: Utah's line is flat until about 2013 and then climbs steeply, the same turning point as in Figure 1.
+### Static
 
-**How to read it.** Each square is a state, placed roughly where it sits on a real map. The color is the change in yearly visits from 2005-09 to 2021-25: blue is growth, red is decline, and gray is no change. The small line is that state's yearly visits from 1990 to 2025, scaled to the state's own minimum and maximum, so it shows the *shape* of the trend and not its size.
+![Tile-grid map of the United States showing the change in visits to all NPS units in each state, with a sparkline of yearly visits from 1990 to 2025.](figs/fig06-state-tile-map.png){#fig-06 fig-alt="Tile-grid map with one equal-sized square per state, arranged roughly in its geographic position. Each square holds a small line chart of yearly visits from 1990 to 2025 and is colored in five bins from purple (decline) through gray to green (growth) by the change from 2005-09 to 2021-25. The strongest growth is in Utah (+89 percent), Florida (+89 percent), Maine (+88 percent), Michigan (+66 percent), Idaho (+58 percent), Arkansas and West Virginia (+56 percent) and Wisconsin (+55 percent). The largest declines are Illinois (-66 percent), Alabama (-46 percent) and Rhode Island (-30 percent). Vermont, Connecticut and Delaware are empty squares because they have no units with complete records."}
+::::
 
-**Design choices.** On a normal choropleth, Alaska and Texas would take up much of the page and Rhode Island would be invisible. A tile grid gives every state the same space. The diverging color scale has two opposite hues with a neutral gray middle, so "no change" reads as nothing and the eye goes straight to the extremes. Only units that reported every year from 1990 to 2025 are counted. Without that rule, a state that opened a new park would look like it grew. One caveat is that some states have only one or two units, so their color reflects a single site.
+**What it shows.** Zooming out to all NPS units (National Parks plus historic sites, seashores, lakeshores and monuments), growth clusters in states with big outdoor parks: Utah (+89%), Maine (+88%, almost all Acadia), the Great Lakes shorelines of Michigan (+66%) and Wisconsin (+55%), and Florida (+89%, led by Gulf Islands and Big Cypress). States where most units are historic sites tended to lose visitors. In Illinois (-66%), the only unit with complete records is Lincoln Home NHS, and in Alabama (-46%) the losses come mainly from Tuskegee Institute NHS. The sparklines also show *when* each state changed: Utah's line is flat until about 2013 and then climbs steeply, the same turning point as in Figure 1.
+
+**How to read it.** Each square is a state, placed roughly where it sits on a map, and its color is the change in yearly visits (gray = within 15%). The small line is that state's yearly visits from 1990 to 2025, scaled to its own range, so it shows the *shape* of the trend, not its size; point at a color in the legend to light up every state in that range.
+:::::
+::::::
+
+:::::: {.chapter .band-sand .column-screen}
+::::: {.chapter-inner}
+## When in the year do people go, and is that changing? {#part-3 .chapter-title .unnumbered}
 
 ## 7. The summer rush is going away
 
 ::: {.callout-note appearance="simple" icon=false}
-This graph shows the share of each year's visits that falls in each month.
+This graph shows the share of each year's visits that falls in each month, to see whether the summer rush is shrinking.
 :::
 
-![Figure 7. Share of each year's National Park visits falling in each month, 1980-89 vs. 2016-25, with 95% confidence intervals.](/pages/project/figs/fig07-summer-flattening.png){width=95% fig-alt="Interval plot with months January to December across. For each month there are two points with error bars: gray for 1980-89 and blue for 2016-25. July and August are the highest months in both periods, but the blue points are much lower: July falls from about 18.5 percent to 15.5 percent of the year, and August from about 17.7 percent to 13.8 percent, with no overlap between the error bars. From March to May and from September to December the blue points are higher than the gray ones. A note reads: July plus August share of the year, 1980-89 36 percent, 2016-25 29 percent."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** In the 1980s, 36% of a year's National Park visits happened in July and August. In the last decade, that fell to 29%, and spring and fall picked up the difference. The bars show how confident we can be in each average.
+```{r}
+#| label: widget-07
+show_fig("fig07", 9, 5)
+```
 
-In July and August, the two periods' bars don't come close to overlapping, so this is a real shift and not a few unusual years. The parks are still busier overall, but the busiest weeks now carry a smaller share of the load.
+### Static
 
-**How to read it.** For each month, the gray point is the 1980s average share and the blue point is 2016-25. The vertical bar through each point is its 95% confidence interval. 2020 is left out because the closures distort it.
+![Share of each year's National Park visits falling in each month, 1980-89 vs. 2016-25, with 95% confidence intervals.](figs/fig07-summer-flattening.png){#fig-07 fig-alt="Interval plot with months January to December across. For each month there are two points with error bars: gray for 1980-89 and green for 2016-25, each joined by a thin line. July and August are the highest months in both periods, but the green points are much lower: July falls from about 18.5 percent to 15.5 percent of the year, and August from about 17.7 percent to 13.8 percent, with no overlap between the error bars. From March to May and from September to December the green points are higher than the gray ones. A note reads: July plus August share of the year, 1980-89 36 percent, 2016-25 29 percent."}
+::::
 
-**Design choices.** This is the uncertainty plot. Each point is an average over about ten years, and the bar is a 95% confidence interval for that average. Showing the interval, and not just the point, lets readers judge whether a difference is bigger than normal year-to-year noise. Correll and Gleicher (2014) showed that how an interval is drawn changes how people read it. I used plain point-and-interval marks, which avoid the bias that bar charts with error bars create. Gray is the past (context), and blue is now (subject).
+**What it shows.** In the 1980s, 36% of a year's National Park visits happened in July and August. In the last decade that fell to 29%, and spring and fall picked up the difference. In July and August the two periods' bars don't come close to overlapping, so this is a real shift and not a few unusual years.
+
+**How to read it.** Gray points are the 1980s and green points are 2016-25, joined by a thin line to show the shape of each period's year. The bar through each point is its 95% confidence interval, the range where the true average most likely falls (2020 is left out); point at a period's name to highlight its line.
 
 ## 8. People are starting to visit parks, not just in the summer.
 
@@ -149,17 +314,22 @@ In July and August, the two periods' bars don't come close to overlapping, so th
 This graph shows how much each park's summer share changed, to see whether the change in Figure 7 happened at a few big parks or nearly everywhere.
 :::
 
-![Figure 8. Change in each National Park's share of visits that fall in June-August, 2005-09 to 2021-25.](/pages/project/figs/fig08-summer-shift.png){width=75% fig-alt="Diverging bar chart with one bar per National Park, 56 in all, sorted by the change in the share of yearly visits that fall in June to August, comparing 2005-09 with 2021-25. 43 parks have blue bars extending left of zero, meaning they became less summer-heavy, with the longest at the bottom: Yellowstone and Petrified Forest at about minus 11 percentage points, then Carlsbad Caverns, New River Gorge, Death Valley and Glacier Bay at about minus 9. 13 parks at the top have orange bars at or right of zero, most under 3 points; Everglades has the largest rise at about plus 6 points."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** 43 of the 56 parks now get a smaller share of their visitors in June-August than they did in 2005-09. The biggest drops are at Yellowstone and Petrified Forest (about 11 points each), and the change reaches from Alaska (Glacier Bay, Denali) to the Rockies (Rocky Mountain, Glacier) to Utah (Capitol Reef, Bryce Canyon, Zion, Arches).
+```{r}
+#| label: widget-08
+show_fig("fig08", 7.5, 10)
+```
 
-Only 13 parks went the other way, most of them by less than 3 points; Everglades (+6) is the one clear exception. This is a system-wide change in how Americans use their parks.
+### Static
 
-**How to read it.** Each bar is one park. A blue bar to the left of zero means the park now gets a smaller share of its yearly visits in June-August than it did in 2005-09. An orange bar to the right means a larger share. For example, Yellowstone got 69% of its visits in summer in 2005-09 and 58% in 2021-25, so its bar reaches about -11 points.
+![Change in each National Park's share of visits that fall in June-August, 2005-09 to 2021-25.](figs/fig08-summer-shift.png){#fig-08 fig-alt="Diverging bar chart with one bar per National Park, 56 in all, sorted by the change in the share of yearly visits that fall in June to August, comparing 2005-09 with 2021-25. 43 parks have green bars extending left of zero, meaning they became less summer-heavy, with the longest at the bottom: Yellowstone and Petrified Forest at about minus 11 percentage points, then Carlsbad Caverns, New River Gorge, Death Valley and Glacier Bay at about minus 9. 13 parks at the top have bars at or right of zero, shading from gray to purple as the rise gets bigger, most under 3 points; Everglades has the largest rise at about plus 6 points."}
+::::
 
-**Design choices.** Plotting the change itself leaves one thing to judge for each park: left or right of zero, measured on a shared scale, which is the most accurate way people compare values (Heer & Bostock, 2010). Sorting the bars lets the eye count how many parks went each way, and every park is labeled by name. Color carries one message (blue = smaller summer share now). The change is in percentage points, so a park going from 40% to 30% reads as -10 points.
+**What it shows.** 43 of the 56 parks now get a smaller share of their visitors in June-August than they did in 2005-09. The biggest drops are at Yellowstone and Petrified Forest (about 11 points each), and the change reaches from Alaska (Glacier Bay, Denali) to the Rockies (Rocky Mountain, Glacier) to Utah (Capitol Reef, Bryce Canyon, Zion, Arches). Only 13 parks went the other way, most of them by less than 3 points; Everglades (+6) is the one clear exception. This is a system-wide change in how Americans use their parks.
 
-My first version was a scatterplot of each park's summer share in 2005-09 against 2021-25, with a 45-degree "no change" line. It was accurate but hard to read because the points sat close to the line, and the small shifts were hard to see.
+**How to read it.** Each bar is one park. Left of zero means the park now gets a smaller share of its visits in June-August, and the color follows the size of the change (deeper green = bigger drop, purple = a rise); for example, Yellowstone went from 69% of its visits in summer to 58%, so its bar reaches about -11 points.
 
 ## 9. Every park has its own season
 
@@ -167,40 +337,84 @@ My first version was a scatterplot of each park's summer share in 2005-09 agains
 This graph shows each National Park's monthly pattern, to see how much the seasons differ from park to park.
 :::
 
-![Figure 9. Visits by month for all 63 National Parks, each row scaled to that park's busiest month.](/pages/project/figs/fig09-seasonal-fingerprints.png){width=85% fig-alt="Tall heatmap with one row per National Park and one column per month, grouped into three sections. 'All year' has Hawaii Volcanoes, Death Valley, Haleakala and American Samoa, which are dark in most months. 'Winter and spring peak' has 11 parks, including Joshua Tree, Big Bend, Saguaro and Everglades, which are darkest from January to April and lighter in summer. 'Summer peak' has the remaining 48 parks, sorted from mild peaks such as Hot Springs and Grand Canyon to extreme peaks in Alaska parks such as Katmai, Kenai Fjords and Gates of the Arctic, which are almost white except in June, July and August."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** The national totals hide very different parks. Each row here is a park's "seasonal fingerprint." Four parks get about the same number of visitors all year: three in the tropics, plus Death Valley. Eleven parks, mostly in the desert Southwest and Florida, peak in winter and spring, when the weather is bearable. In Joshua Tree, only 15% of visits come in June through August. The other 48 parks peak in summer, but to very different degrees. At Grand Canyon or Great Smoky Mountains, visitors come in every season. At Katmai in Alaska, 83% of the year's visits fall in June, July and August.
+```{r}
+#| label: widget-09
+show_fig("fig09", 8.5, 13)
+```
 
-**How to read it.** Each row is scaled to its own busiest month. The darkest tile is that park's peak, and white means almost nobody comes. That scaling makes Kobuk Valley (a few thousand visitors) and Great Smoky Mountains (over 12 million) comparable. Parks in the summer group are sorted from the mildest peak to the sharpest.
+### Static
 
-**Design choices.** Plotting raw counts would turn the chart into a ranking of park size and hide the seasonality. Scaling each row makes shape the only thing being compared. Rows are sorted by a statistic (the circular mean month and how concentrated visits are around it) instead of alphabetically, so similar parks sit next to each other and clusters appear on their own. This was the hardest figure to get right: my first version sorted only by the average month, which put year-round parks such as American Samoa at the top and bottom, where they looked like extreme cases. Splitting parks into three labeled groups fixed that.
+![Visits by month for all 63 National Parks, each row scaled to that park's busiest month.](figs/fig09-seasonal-fingerprints.png){#fig-09 fig-alt="Tall heatmap with one row per National Park and one column per month, grouped into four sections by each park's peak month. 'All year' has Hawaii Volcanoes, Death Valley, Haleakala and American Samoa, which are dark in most months. 'Winter and spring peak' has 12 parks, including Joshua Tree, Big Bend, Saguaro, Everglades, Canyonlands and Capitol Reef, which are darkest between January and May. 'Summer peak' has 45 parks, sorted from mild peaks such as Biscayne and Hot Springs to extreme peaks in Alaska parks such as Kenai Fjords, Wrangell-St. Elias and Katmai, which are almost blank except in June, July and August. 'Fall peak' has Kobuk Valley and Shenandoah, which are busiest in October."}
+::::
+
+**What it shows.** The national totals hide very different parks, and each row here is a park's "seasonal fingerprint." Four parks get about the same number of visitors all year: three in the tropics, plus Death Valley. Twelve parks, mostly in the desert Southwest, Florida and the Caribbean, peak between winter and spring; in Joshua Tree only 15% of visits come in June through August. Forty-five parks peak in summer, from mild peaks at Biscayne and Hot Springs to Katmai in Alaska, where 83% of the year's visits fall in June, July and August. Two parks, Kobuk Valley and Shenandoah, are busiest in October.
+
+**How to read it.** Each row is scaled to its own busiest month, so the strongest tile is that park's peak, and Kobuk Valley (a few thousand visitors) and Great Smoky Mountains (over 12 million) become comparable. Parks are grouped by their peak month, and pointing at a tile highlights that park's whole row.
+:::::
+::::::
+
+:::::: {.chapter .band-forest .column-screen}
+::::: {.chapter-inner}
+## How did different kinds of parks recover after the 2020 closures? {#part-4 .chapter-title .unnumbered}
 
 ## 10. What happened after 2020?
 
 ::: {.callout-note appearance="simple" icon=false}
-This graph shows, for each type of NPS unit, how monthly visits from 2020 to 2023 compared with the same month in 2019, the last normal year before the closures.
+This graph shows, for each type of NPS unit, how monthly visits from 2020 to 2025 compared with the same month in 2019, the last normal year before the closures.
 :::
 
-![Figure 10. Monthly visits in 2020-2023 as a percent of the same month in 2019, by type of park unit.](/pages/project/figs/fig10-covid-recovery.png){width=100% fig-alt="Five small line charts, one per group of park units, showing monthly visits from 2020 to 2023 as a percent of the same month in 2019, with a reference line at 100 percent. In each panel the named group is blue and the other four are gray. All groups fall sharply in spring 2020. National Parks, Recreation and Water, and Parkways, Preserves and Trails return to about 100 percent by mid to late 2020. Monuments fall to about 15 percent and do not get back to about 100 percent until around the end of 2021. History and Memorials stay below 85 percent through most of 2021 and recover around the end of 2021."}
+:::: {.panel-tabset .fig-frame}
+### Interactive
 
-**What it shows.** In spring 2020, every type of park lost visitors, but some lost far more than others. At the low point in May 2020, National Parks were down to 38% of their 2019 visits, and Monuments were down to just 16%.
+```{r}
+#| label: widget-10
+show_fig("fig10", 10, 4.6)
+```
 
-What happened next depended on the kind of place. Outdoor places recovered within months: Recreation & Water was back to normal by July 2020, and National Parks and Parkways, Preserves & Trails by October 2020. Some even ran above 2019 as people looked for safe things to do outside. Monuments and History & Memorials, which depend on visitor centers, tours, indoor exhibits and city tourists, averaged only 66% and 77% of normal in 2021 and did not get back to 2019 levels until around the end of 2021.
+### Static
 
-**How to read it.** There are five small charts, one for each type of NPS unit, named at the top of each panel. Recreation & Water includes recreation areas, seashores, lakeshores and rivers; History & Memorials includes historic sites, battlefields and memorials. In each panel, the thick blue line is that panel's group, and the thin gray lines are the other four groups, repeated so you can compare. The height of the line is that month's visits as a percent of the same month in 2019. The dark horizontal line at 100% means "back to normal": above it, more visitors than in 2019; below it, fewer. For example, 50% in May 2020 would mean half as many visits as in May 2019. Lines are 3-month rolling averages, so one rainy or snowy month doesn't dominate.
+![Monthly visits in 2020-2025 as a percent of the same month in 2019 (3-month rolling average), by type of park unit.](figs/fig10-covid-recovery.png){#fig-10 fig-alt="Five small area charts side by side, one per type of park unit, showing monthly visits from 2020 to 2025 as a percent of the same month in 2019 (3-month rolling average), with a line at 100 percent. Areas above the line are green and areas below are purple. Panels go from fastest to slowest recovery: Recreation and Water dips to about 69 percent and is back to 100 percent by July 2020; National Parks fall to 38 percent and are back by November 2020; Parkways, Preserves and Trails fall to 65 percent, are back by December 2020 and later run well above 2019. Monuments fall to 16 percent and History and Memorials to 25 percent; both first reach 100 percent around the end of 2021, rise above it only at seasonal peaks after that, and end 2025 at about 83 and 82 percent."}
+::::
 
-**Design choices.** Comparing each month to *the same month in 2019* removes seasonality, which would otherwise swamp the recovery (Figure 9 shows how strong seasonality is). Small multiples give each group its own panel, so the five lines don't tangle, and the gray "ghost" lines keep the other groups in view for comparison. Every panel shares the same y-axis so heights can be compared directly. The panels are ordered from fastest to slowest recovery, so the reader sees the message left to right.
+**What it shows.** In spring 2020 every type of park lost visitors: at the low point in May 2020, National Parks fell to 38% of their 2019 visits and Monuments to 16% (3-month averages). Outdoor places recovered within months: Recreation & Water was back to 2019 levels by July 2020, National Parks by November and Parkways, Preserves & Trails by December. Monuments and History & Memorials first got back to 2019 levels around the end of 2021, and after that only at seasonal peaks. In 2025 they still averaged 88% and 91% of their 2019 monthly visits, so they have not fully recovered.
 
-## Takeaways
+**How to read it.** Each panel is one type of unit (Recreation & Water includes seashores, lakeshores and rivers; History & Memorials includes historic sites and battlefields). The line is each month's visits as a percent of the same month in 2019, smoothed over 3 months: green above the 100% line means more visitors than in 2019, purple below means fewer.
+:::::
+::::::
+
+::::: {.chapter .band-paper .chapter-end .column-screen}
+:::: {.chapter-inner}
+## Takeaways {#takeaways .chapter-title .unnumbered}
 
 This project set out to explain how Americans use their national parks, and the 45 years of data tell a clear story with three parts.
 
-- **Visits are at record highs, but the growth is recent and concentrated.** Almost all of the gain since 1987 came after 2013. It went mostly to big outdoor parks, led by Utah, Joshua Tree and Acadia, while the typical historic site lost visitors (Figures 1, 3-6).
+- **Visits are at record highs, but the growth is recent and concentrated.** Almost all of the gain since 1987 came after 2013. It went mostly to big outdoor parks, led by Utah, Joshua Tree and Acadia, while the typical historic site lost visitors (Figures 1, 4-6).
 - **The season is getting longer.** In the 1980s, 36% of visits fell in July and August, and today it is 29%. 43 of 56 parks became less summer-heavy, which matters for crowding, staffing, and how parks plan timed-entry systems (Figures 2, 7, 8).
-- **"National park" covers very different places.** Desert parks peak in winter, Alaska parks almost close outside summer, and outdoor parks recovered from the 2020 closures within months while historic sites took until the end of 2021 (Figures 9, 10).
+- **"National park" covers very different places.** Desert parks peak in winter and spring, Alaska parks almost close outside summer, and outdoor parks recovered from the 2020 closures within months, while monuments and historic sites first got back to 2019 levels around the end of 2021 and still have not fully recovered (Figures 9, 10).
 
 The broader lesson is that "national park attendance" is not one number. It is a total of very different places with different seasons, different visitors, and different trends. Any plan for managing crowds, such as reservations, shuttles, or staffing, has to start from the specific park and month and not from the national total.
 
 **Limitations.** Visit counts are estimates. Parks count in different ways (vehicle counters with multipliers, tickets, trail counters) and sometimes change methods, so small year-to-year changes at a single park should be read with caution. This project describes patterns and does not test *why* they happened. Explanations such as the centennial or social media are possible reasons, not proven causes.
 
-*Data: National Park Service, Integrated Resource Management Applications (IRMA) Visitor Use Statistics, monthly recreation visits 1980-2025. See [Data & Methods](page01.qmd).*
+**AI use.** This project was made with help from Claude (Anthropic). Claude wrote most of the R and site code and drafted parts of the text, which I directed, reviewed and edited. I chose the questions, the story and the design decisions. The [AI Usage](ai-usage.qmd) page has the details.
+
+## References {#references .unnumbered}
+
+::: {.references-list}
+National Park Service. (n.d.). *Fees & passes: Great Smoky Mountains National Park*. U.S. Department of the Interior. Retrieved December 11, 2026, from https://www.nps.gov/grsm/planyourvisit/fees.htm
+
+National Park Service. (2018). *Find your park: Centennial*. U.S. Department of the Interior. Retrieved December 11, 2026, from https://www.nps.gov/subjects/centennial/findyourpark.htm
+
+National Park Service. (2025). *Visitor use statistics* [Data set]. Integrated Resource Management Applications. https://irma.nps.gov/Stats/
+:::
+
+The research behind each design choice is cited on the [Data & Methods](page01.qmd#references) page.
+
+[Previous: Data & Methods](page01.qmd) · [Next: AI Usage](ai-usage.qmd)
+
+[Back to top](#){.back-to-top}
+::::
+:::::

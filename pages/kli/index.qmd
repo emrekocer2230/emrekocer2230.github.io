@@ -1,0 +1,14 @@
+---
+title: "KLI Responsible Leadership Dashboard"
+subtitle: "Kravis Leadership Institute · Claremont McKenna College · 2025-26"
+page-layout: full
+image: /files/kli-preview.png
+---
+
+As research team lead at the Kravis Leadership Institute, I built this dashboard to explore how 330 CMC students describe a responsible leader, across two survey waves (Wave 1: 150 students graduating 2024–27; Wave 2: 180 students graduating 2026–29). Responses to an open-ended question were coded into seven themes. Pick a wave at the top, and use the list on the left to filter by gender, class year, major, or career path, compare groups, or see how each theme shifted between waves. Some career groups are small (as few as 8 people), so treat those differences with caution.
+
+```{=html}
+<iframe src="kli_dashboard.html" width="100%" height="900" style="border:0;" title="KLI Responsible Leadership Dashboard"></iframe>
+```
+
+[Open the dashboard in a full window](kli_dashboard.html)

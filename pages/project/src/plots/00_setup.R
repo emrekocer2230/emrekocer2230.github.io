@@ -1,9 +1,13 @@
 ################################################################################
-# Script Name: 00_setup.R
-# Author: Emre Kocer
+# Script:  00_setup.R
+# Author:  Emre Kocer
 #
-# Purpose: Loads libraries, helper functions, and the cleaned data that every
+# Purpose: Loads the libraries, the shared theme and the cleaned data that every
 #          figure script uses. Each figure script sources this file first.
+#
+# Inputs:  data/cleaned/park_visits_clean.Rds, data/cleaned/park_visits_annual.Rds
+#          (built by src/data/clean_park_visits.R if they are missing)
+# Outputs: monthly, annual, np_monthly, np_annual (data frames in the session)
 ################################################################################
 
 library(here)
@@ -12,6 +16,7 @@ library(tidyr)
 library(ggplot2)
 library(scales)
 library(ggrepel)
+library(ggiraph)   # interactive (hover) versions of the geoms
 
 source(here::here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 source(here::here("pages", "project", "src", "functions", "theme_parks.R"))

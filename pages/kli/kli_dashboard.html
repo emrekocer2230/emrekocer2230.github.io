@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KLI Responsible Leadership Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design language as the site: off-white page, white framed surfaces,
+   forest green accent, Inter / Inter Tight. Data: kli_dashboard_final.html
+   (Wave 1 n = 150, Wave 2 n = 180, total n = 330). */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --page:#f3f1ec; --surface:#fff; --ink:#18191b; --muted:#5d6066; --hair:rgba(0,0,0,.08);
+  --forest:#1f4e3d; --forest2:#173d30; --sage:#8fb3a0; --track:#eeece6;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ring:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(31,78,61,.08);
+}
+html,body{background:var(--page);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px;min-height:100vh;align-items:start}
+
+/* side: views */
+nav{position:sticky;top:20px;background:var(--surface);border-radius:16px;box-shadow:var(--ring);padding:14px 10px}
+.grp{margin-bottom:12px}
+.grp:last-child{margin-bottom:0}
+.gl{font-size:12px;color:var(--muted);padding:2px 10px 6px;display:flex;justify-content:space-between}
+.vb{display:flex;justify-content:space-between;align-items:center;width:100%;padding:7px 10px;border:0;background:none;
+  border-radius:9px;font-size:14px;cursor:pointer;text-align:left;transition:background .2s var(--ease),color .2s var(--ease)}
+.vb:hover{background:var(--track)}
+.vb .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vb[aria-pressed="true"]{background:var(--forest);color:#fff}
+.vb[aria-pressed="true"] .n{color:rgba(255,255,255,.75)}
+.vb:focus-visible,.seg button:focus-visible,select:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+select{display:none;width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:0;background:var(--surface);
+  box-shadow:var(--ring);color:var(--ink);appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+
+/* main panel */
+main{background:var(--surface);border-radius:20px;box-shadow:var(--ring);padding:26px 28px 24px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:28px;letter-spacing:-.035em;line-height:1.1}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.seg{display:inline-flex;background:var(--track);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);
+  transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--hair);font-size:13px;color:var(--muted)}
+.leg{display:flex;gap:14px;flex-wrap:wrap}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.caution{color:#7a5a2a}
+
+/* single bars */
+.bars{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:150px 1fr 56px;gap:12px;align-items:center}
+.lab{font-size:14px;text-align:right}
+.trk{position:relative;height:26px;background:var(--track);border-radius:7px;overflow:hidden;cursor:crosshair}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;transition:width .8s var(--ease),opacity .2s}
+.val{font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* grouped comparison: one block per theme */
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.blk{border:1px solid var(--hair);border-radius:14px;padding:12px 14px}
+.blk h3{font-size:13px;font-weight:600;margin-bottom:8px}
+.blk .row{grid-template-columns:96px 1fr 44px;gap:8px}
+.blk .lab{font-size:12px;color:var(--muted)}
+.blk .trk{height:14px;border-radius:5px}
+.blk .fill{border-radius:5px}
+.blk .val{font-size:12px}
+
+/* wave shift: diverging bars */
+.div .trk{background:none;overflow:visible}
+.div .trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(0,0,0,.25)}
+.div .fill{border-radius:5px}
+
+.bars .row:hover .fill,.blk .row:hover .fill{opacity:.85}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--hair);font-size:12px;color:var(--muted);line-height:1.6}
+
+#tip{position:fixed;pointer-events:none;background:#fff;color:var(--ink);border:1px solid #ddd;border-radius:6px;padding:6px 9px;
+  font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08);opacity:0;transition:opacity .12s;z-index:10;white-space:nowrap}
+#tip b{font-weight:600}
+
+
+/* dark mode: follows the site's toggle when embedded, the system setting when opened alone */
+html.dark{--page:#0f1f19;--surface:#16291f;--ink:#ece6d8;--muted:#a9b3ab;--hair:rgba(255,255,255,.1);
+  --forest:#7fc4a4;--track:#203a2e;--ring:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35)}
+html.dark .vb[aria-pressed="true"]{background:#2f6b54;color:#fff}
+html.dark .seg button[aria-pressed="true"]{background:#2c4a3c;color:var(--ink);box-shadow:none}
+html.dark .div .trk::before{background:rgba(255,255,255,.3)}
+html.dark .caution{color:#d8b070}
+html.dark #tip{background:#16291f;color:var(--ink);border-color:rgba(255,255,255,.15)}
+html.in-site,html.in-site body{background:transparent}
+
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr;padding:10px;gap:10px}
+  nav{display:none}
+  select{display:block}
+  main{padding:18px 14px;border-radius:16px}
+  h1{font-size:23px}
+  .row{grid-template-columns:104px 1fr 48px;gap:8px}
+  .lab{font-size:12.5px}
+  .cmp{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav id="nav" aria-label="Choose a view"></nav>
+  <div style="min-width:0">
+    <select id="sel" aria-label="Choose a view"></select>
+    <main>
+      <div class="top">
+        <div>
+          <h1 id="title">All respondents</h1>
+          <div class="sub">Key characteristics of a responsible leader · share of respondents mentioning each theme</div>
+        </div>
+        <div class="seg" role="group" aria-label="Survey wave">
+          <button data-w="1">Wave 1</button><button data-w="2">Wave 2</button><button data-w="both">Both</button>
+        </div>
+      </div>
+      <div class="meta"><span id="nlab"></span><span class="leg" id="leg"></span><span id="caution" class="caution"></span></div>
+      <div id="chart" role="img"></div>
+      <div class="foot">Wave 1: class of 2024–27 graduates, n = 150. Wave 2: class of 2026–29 graduates, n = 180. Total n = 330.
+        Open-ended responses coded into seven themes (bias-corrected). Class year was collected in Wave 2 only.
+        Kravis Leadership Institute research team: Santiago ’26, Koçer ’27, Rickert ’28, with Dr. Dannhäuser.</div>
+    </main>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const T=["Empathy","Accountability","Communication","Inclusivity","Vision","Stakeholder Focus","Competence"];
+// numbers copied unchanged from kli_dashboard_final.html
+const D={
+  ov:{w1:{n:150,v:[58.0,42.0,36.0,22.0,33.3,84.7,40.0]},w2:{n:180,v:[58.3,47.8,37.2,21.7,33.3,84.4,39.4]}},
+  gn:{w1:{F:{n:97,v:[55.7,41.2,40.2,22.7,33.0,85.6,43.3]},M:{n:50,v:[64.0,46.0,26.0,22.0,32.0,84.0,32.0]}},
+      w2:{F:{n:107,v:[56.1,41.1,40.2,22.4,33.6,85.0,41.1]},M:{n:69,v:[62.3,47.8,30.4,20.3,31.9,84.1,36.2]}}},
+  yr:{Freshman:{n:24,v:[54.2,33.3,29.2,16.7,45.8,87.5,50.0]},Sophomore:{n:52,v:[59.6,34.6,32.7,17.3,23.1,88.5,38.5]},
+      Junior:{n:56,v:[62.5,42.9,44.6,28.6,35.7,83.9,33.9]},Senior:{n:27,v:[51.9,55.6,37.0,22.2,44.4,77.8,33.3]}},
+  mj:{w1:{S:{n:93,v:[58.1,44.1,33.3,18.3,33.3,84.9,38.7]},H:{n:42,v:[59.5,40.5,45.2,23.8,35.7,81.0,40.5]}},
+      w2:{S:{n:117,v:[59.8,44.4,35.9,17.1,35.0,86.3,38.5]},H:{n:46,v:[56.5,45.7,45.7,26.1,34.8,78.3,41.3]}}},
+  ca:{Finance:{w1:{n:19,v:[73.7,42.1,26.3,10.5,47.4,84.2,52.6]},w2:{n:24,v:[70.8,50.0,37.5,8.3,45.8,87.5,54.2]}},
+      Consulting:{w1:{n:26,v:[46.2,42.3,34.6,11.5,34.6,80.8,30.8]},w2:{n:32,v:[53.1,46.9,31.2,12.5,40.6,84.4,31.2]}},
+      Tech:{w1:{n:13,v:[76.9,53.8,23.1,30.8,23.1,92.3,46.2]},w2:{n:15,v:[73.3,53.3,33.3,40.0,26.7,86.7,46.7]}},
+      Law:{w1:{n:8,v:[50.0,37.5,37.5,0.0,25.0,87.5,75.0]},w2:{n:12,v:[41.7,41.7,33.3,8.3,16.7,83.3,66.7]}},
+      Medicine:{w1:{n:10,v:[50.0,50.0,70.0,30.0,50.0,100.0,50.0]},w2:{n:11,v:[54.5,45.5,63.6,36.4,45.5,100.0,45.5]}},
+      "Inv. Banking":{w1:{n:8,v:[50.0,75.0,37.5,25.0,37.5,100.0,25.0]},w2:{n:9,v:[55.6,66.7,33.3,22.2,33.3,100.0,22.2]}}}
+};
+const W1C="#8fb3a0", W2C="#1f4e3d";
+const CAREER_C=["#1f4e3d","#5f8f78","#b08a4f","#6b7280","#8a5a44","#3d6e8f"];
+const YEAR_C=["#b9d0c3","#7fa894","#3f7a60","#173d30"];
+const SMALL=15;
+
+const VIEWS=[
+  {g:"Overview",items:[{id:"overall",l:"All respondents"},{id:"delta",l:"Wave shift",n:"W1→W2"}]},
+  {g:"Gender",items:[{id:"female",l:"Female"},{id:"male",l:"Male"},{id:"gcmp",l:"Compare genders",n:"↔"}]},
+  {g:"Class year",note:"Wave 2",items:[{id:"Freshman",l:"Freshman"},{id:"Sophomore",l:"Sophomore"},{id:"Junior",l:"Junior"},{id:"Senior",l:"Senior"},{id:"ycmp",l:"Compare years",n:"↔"}]},
+  {g:"Major",items:[{id:"stem",l:"STEM / Quant"},{id:"social",l:"Social Sciences"},{id:"mcmp",l:"Compare majors",n:"↔"}]},
+  {g:"Career path",items:["Finance","Consulting","Tech","Law","Medicine","Inv. Banking"].map(c=>({id:c,l:c})).concat([{id:"ccmp",l:"Compare careers",n:"↔"}])}
+];
+let wave=1, view="overall";
+const YEARS=["Freshman","Sophomore","Junior","Senior"], CAREERS=Object.keys(D.ca);
+
+// n shown next to each view for the chosen wave
+function nFor(id){
+  const pick=o=>wave===1?o.w1.n:wave===2?o.w2.n:o.w1.n+o.w2.n;
+  if(id==="overall")return pick(D.ov);
+  if(id==="female")return pick({w1:D.gn.w1.F,w2:D.gn.w2.F});
+  if(id==="male")return pick({w1:D.gn.w1.M,w2:D.gn.w2.M});
+  if(YEARS.includes(id))return D.yr[id].n;
+  if(id==="stem")return pick({w1:D.mj.w1.S,w2:D.mj.w2.S});
+  if(id==="social")return pick({w1:D.mj.w1.H,w2:D.mj.w2.H});
+  if(D.ca[id])return pick(D.ca[id]);
+  return "";
+}
+function buildNav(){
+  const nav=document.getElementById("nav"), sel=document.getElementById("sel");
+  nav.innerHTML=VIEWS.map(g=>`<div class="grp"><div class="gl"><span>${g.g}</span>${g.note?`<span>${g.note}</span>`:""}</div>${
+    g.items.map(it=>`<button class="vb" data-v="${it.id}" aria-pressed="${it.id===view}">${it.l}<span class="n">${it.n||nFor(it.id)}</span></button>`).join("")}</div>`).join("");
+  sel.innerHTML=VIEWS.map(g=>`<optgroup label="${g.g}${g.note?" ("+g.note+")":""}">${g.items.map(it=>`<option value="${it.id}" ${it.id===view?"selected":""}>${it.l}</option>`).join("")}</optgroup>`).join("");
+  nav.querySelectorAll(".vb").forEach(b=>b.onclick=()=>go(b.dataset.v));
+}
+document.getElementById("sel").onchange=e=>go(e.target.value);
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(!b.disabled){wave=b.dataset.w==="both"?"both":+b.dataset.w;buildNav();render();}});
+function go(v){view=v;buildNav();render();}
+
+const esc=s=>String(s).replace(/"/g,"&quot;");
+function tipAttr(text){return `data-tip="${esc(text)}"`}
+function singleBars(vals,n,color){
+  const items=T.map((t,i)=>({t,v:vals[i]})).sort((a,b)=>b.v-a.v);
+  return `<div class="bars">${items.map((it,i)=>`<div class="row" aria-label="${it.t}: ${it.v.toFixed(1)}% of ${n}">
+    <div class="lab">${it.t}</div><div class="trk" ${tipAttr(`<b>${it.t}</b> · ${it.v.toFixed(1)}% · n = ${n}`)}><div class="fill" data-w="${it.v}" style="background:${color};transition-delay:${i*50}ms"></div></div>
+    <div class="val">${it.v.toFixed(1)}%</div></div>`).join("")}</div>`;
+}
+function grouped(groups){
+  return `<div class="cmp">${T.map((t,ti)=>`<div class="blk"><h3>${t}</h3>${groups.map((g,gi)=>`<div class="row" aria-label="${t}, ${g.label}: ${g.v[ti].toFixed(1)}% of ${g.n}">
+    <div class="lab">${g.label}</div><div class="trk" ${tipAttr(`<b>${t}</b> · ${g.label} · ${g.v[ti].toFixed(1)}% · n = ${g.n}`)}><div class="fill" data-w="${g.v[ti]}" style="background:${g.c};transition-delay:${Math.min(ti*60+gi*15,520)}ms"></div></div>
+    <div class="val">${g.v[ti].toFixed(1)}%</div></div>`).join("")}</div>`).join("")}</div>`;
+}
+function delta(){
+  const d=T.map((t,i)=>({t,v:+(D.ov.w2.v[i]-D.ov.w1.v[i]).toFixed(1)})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+  const mx=Math.max(...d.map(x=>Math.abs(x.v)));
+  return `<div class="bars div">${d.map((it,i)=>{const w=Math.abs(it.v)/mx*50, pos=it.v>=0;
+    const lbl=(pos?"+":"")+it.v.toFixed(1)+" pp";
+    return `<div class="row" aria-label="${it.t}: ${lbl} from Wave 1 to Wave 2">
+    <div class="lab">${it.t}</div><div class="trk" ${tipAttr(`<b>${it.t}</b> · ${D.ov.w1.v[T.indexOf(it.t)].toFixed(1)}% → ${D.ov.w2.v[T.indexOf(it.t)].toFixed(1)}% · ${lbl}`)}><div class="fill" data-w="${w}" style="${pos?"left:50%":"left:auto;right:50%"};background:${pos?W2C:"#a8a49a"};transition-delay:${i*50}ms"></div></div>
+    <div class="val">${lbl}</div></div>`}).join("")}</div>`;
+}
+const legend=items=>items.map(x=>`<span><i style="background:${x.c}"></i>${x.l}</span>`).join("");
+const pairWaves=(o1,o2)=>[{label:"Wave 1",n:o1.n,v:o1.v,c:W1C},{label:"Wave 2",n:o2.n,v:o2.v,c:W2C}];
+
+function render(){
+  // class year exists in Wave 2 only; the wave switch is irrelevant there
+  const yearView=YEARS.includes(view)||view==="ycmp", deltaView=view==="delta";
+  document.querySelectorAll(".seg button").forEach(b=>{
+    const w=b.dataset.w==="both"?"both":+b.dataset.w;
+    b.disabled=yearView?w!==2:deltaView;
+    b.setAttribute("aria-pressed",String(yearView?w===2:deltaView?w==="both":w===wave));
+  });
+  const wl=wave==="both"?"both waves":"Wave "+wave;
+  let title="",nlab="",leg="",html="",small=[];
+  const one=(name,o1,o2,color)=>{   // a single group: bars for one wave, or W1 vs W2
+    title=`${name}`;
+    if(wave==="both"){nlab=`n = ${o1.n} + ${o2.n}`;leg=legend([{c:W1C,l:"Wave 1"},{c:W2C,l:"Wave 2"}]);html=grouped(pairWaves(o1,o2));small=[o1.n,o2.n];}
+    else{const o=wave===1?o1:o2;nlab=`${wl} · n = ${o.n}`;html=singleBars(o.v,o.n,color||(wave===1?"#3f7a60":W2C));small=[o.n];}
+  };
+  if(view==="overall") one("All respondents",D.ov.w1,D.ov.w2);
+  else if(view==="delta"){title="Wave shift, Wave 1 → Wave 2";nlab="Percentage-point change · n = 150 vs 180";
+    leg=legend([{c:W2C,l:"Higher in Wave 2"},{c:"#a8a49a",l:"Lower in Wave 2"}]);html=delta();}
+  else if(view==="female") one("Female",D.gn.w1.F,D.gn.w2.F);
+  else if(view==="male") one("Male",D.gn.w1.M,D.gn.w2.M);
+  else if(view==="gcmp"){title="Female vs. male";const g=D.gn;
+    const gs=wave==="both"?[{label:"Female W1",n:g.w1.F.n,v:g.w1.F.v,c:W1C},{label:"Male W1",n:g.w1.M.n,v:g.w1.M.v,c:"#d6c39c"},{label:"Female W2",n:g.w2.F.n,v:g.w2.F.v,c:W2C},{label:"Male W2",n:g.w2.M.n,v:g.w2.M.v,c:"#a07f45"}]
+      :(o=>[{label:"Female",n:o.F.n,v:o.F.v,c:W2C},{label:"Male",n:o.M.n,v:o.M.v,c:"#a07f45"}])(wave===1?g.w1:g.w2);
+    nlab=`${wl} · n = ${gs.reduce((s,x)=>s+x.n,0)}`;leg=legend(gs.map(x=>({c:x.c,l:`${x.label} (${x.n})`})));html=grouped(gs);}
+  else if(YEARS.includes(view)){const o=D.yr[view];title=view;nlab=`Wave 2 · n = ${o.n}`;html=singleBars(o.v,o.n,W2C);small=[o.n];}
+  else if(view==="ycmp"){title="All class years";const gs=YEARS.map((y,i)=>({label:y,n:D.yr[y].n,v:D.yr[y].v,c:YEAR_C[i]}));
+    nlab="Wave 2 · n = 159";leg=legend(gs.map(x=>({c:x.c,l:`${x.label} (${x.n})`})));html=grouped(gs);}
+  else if(view==="stem") one("STEM / Quant",D.mj.w1.S,D.mj.w2.S);
+  else if(view==="social") one("Social Sciences",D.mj.w1.H,D.mj.w2.H);
+  else if(view==="mcmp"){title="STEM vs. Social Sciences";const m=D.mj;
+    const gs=wave==="both"?[{label:"STEM W1",n:m.w1.S.n,v:m.w1.S.v,c:W1C},{label:"Social W1",n:m.w1.H.n,v:m.w1.H.v,c:"#d6c39c"},{label:"STEM W2",n:m.w2.S.n,v:m.w2.S.v,c:W2C},{label:"Social W2",n:m.w2.H.n,v:m.w2.H.v,c:"#a07f45"}]
+      :(o=>[{label:"STEM",n:o.S.n,v:o.S.v,c:W2C},{label:"Social Sci.",n:o.H.n,v:o.H.v,c:"#a07f45"}])(wave===1?m.w1:m.w2);
+    nlab=`${wl} · n = ${gs.reduce((s,x)=>s+x.n,0)}`;leg=legend(gs.map(x=>({c:x.c,l:`${x.label} (${x.n})`})));html=grouped(gs);}
+  else if(view==="ccmp"){title="All career paths";
+    const gs=wave==="both"?CAREERS.flatMap((c,i)=>[{label:c+" W1",n:D.ca[c].w1.n,v:D.ca[c].w1.v,c:CAREER_C[i]+"80"},{label:c+" W2",n:D.ca[c].w2.n,v:D.ca[c].w2.v,c:CAREER_C[i]}])
+      :CAREERS.map((c,i)=>{const o=wave===1?D.ca[c].w1:D.ca[c].w2;return{label:c,n:o.n,v:o.v,c:CAREER_C[i]}});
+    nlab=`${wl} · n = ${gs.reduce((s,x)=>s+x.n,0)}`;leg=legend(CAREERS.map((c,i)=>({c:CAREER_C[i],l:c})).concat(wave==="both"?[{c:"#bbb",l:"lighter = Wave 1"}]:[]));
+    html=grouped(gs);small=gs.map(x=>x.n);}
+  else if(D.ca[view]) one(view,D.ca[view].w1,D.ca[view].w2);
+
+  document.getElementById("title").textContent=title;
+  document.getElementById("nlab").textContent=nlab;
+  document.getElementById("leg").innerHTML=tint(leg);
+  const mn=small.length?Math.min(...small):99;
+  document.getElementById("caution").textContent=mn<SMALL?`Small group (n = ${mn}): read differences with caution.`:"";
+  const ch=document.getElementById("chart");
+  ch.setAttribute("aria-label",`${title}, ${nlab}. Bar chart of the share of respondents mentioning each of seven themes.`);
+  ch.innerHTML=tint(html);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ch.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")));
+}
+
+// tooltips
+const tip=document.getElementById("tip");
+document.addEventListener("mousemove",e=>{
+  const t=e.target.closest("[data-tip]");
+  if(!t){tip.style.opacity=0;return;}
+  tip.innerHTML=t.dataset.tip;tip.style.opacity=1;
+  const r=tip.getBoundingClientRect();
+  let x=e.clientX+14,y=e.clientY+14;
+  if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;
+  if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;
+  tip.style.left=x+"px";tip.style.top=y+"px";
+});
+
+// dark mode -------------------------------------------------------------------
+// the data colors are tuned for white; on the dark panel each one swaps for a
+// lighter partner so bars keep their contrast (light ramps flip direction)
+const DARK={"#1f4e3d":"#7fc4a4","#173d30":"#c4e6d4","#3f7a60":"#8cc6aa","#7fa894":"#5f9a80","#b9d0c3":"#3f6b57",
+  "#8fb3a0":"#4f7d68","#a8a49a":"#6f7a73","#d6c39c":"#8a7a55","#a07f45":"#d1ad6e","#5f8f78":"#5fa085",
+  "#b08a4f":"#d8b070","#6b7280":"#9aa1ad","#8a5a44":"#c98d6f","#3d6e8f":"#79aed1","#bbb":"#666"};
+const tint=h=>document.documentElement.classList.contains("dark")?h.replace(/#[0-9a-f]{3,6}\b/gi,c=>DARK[c.toLowerCase()]||c):h;
+function parentBody(){try{return window.parent!==window&&window.parent.document.body}catch(e){return null}}
+function setMode(){
+  const pb=parentBody(), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  const dark=pb?pb.classList.contains("quarto-dark"):mq.matches;
+  if(dark===document.documentElement.classList.contains("dark"))return false;
+  document.documentElement.classList.toggle("dark",dark);return true;
+}
+(function(){
+  const pb=parentBody();
+  if(pb){document.documentElement.classList.add("in-site");new MutationObserver(()=>{if(setMode())render();}).observe(pb,{attributes:true,attributeFilter:["class"]});}
+  else window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(setMode())render();});
+  setMode();
+})();
+buildNav();render();
+</script>
+</body>
+</html>

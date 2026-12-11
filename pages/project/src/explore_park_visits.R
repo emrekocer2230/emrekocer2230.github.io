@@ -1,14 +1,14 @@
 ################################################################################
-# Script Name: explore_park_visits.R
-# Author: Emre Kocer
+# Script:  explore_park_visits.R
+# Author:  Emre Kocer
 #
-# Purpose: SANDBOX / SCRATCH WORK. Playing around with the NPS park visits data
-#          to get a feel for it before picking a project direction. None of
-#          these plots are final project figures; they are quick looks to see
-#          what's in the data and which angles might be worth pursuing.
+# Purpose: Exploratory first look at the data, before the project direction
+#          was picked. None of these plots are final figures; the Data &
+#          Methods page describes how they led to the final ones.
 #
-# Run clean_park_visits.R first (or it gets sourced below).
-# Plots save to pages/project/figs/explore/
+# Inputs:  data/cleaned/park_visits_clean.Rds, data/cleaned/park_visits_annual.Rds
+#          (rebuilt by src/data/clean_park_visits.R)
+# Outputs: figs/explore/*.png
 ################################################################################
 
 library(here)

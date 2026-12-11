@@ -1,0 +1,21 @@
+---
+pagetitle: "Page not found"
+toc: false
+page-layout: full
+---
+
+```{=html}
+<div class="nf">
+  <div class="nf-inner">
+    <div class="nf-code" role="heading" aria-level="1">404</div>
+    <p class="nf-line">Page not found. The link may be old, or the page has moved.</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-quiet" href="/pages/project/">The Parks project</a>
+    </div>
+  </div>
+  <svg class="hero-line" viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path class="hl-line" pathLength="1" d="M-12.0,226.7 L15.2,212.5 L42.4,211.4 L69.6,206.6 L96.8,211.7 L124.0,207.5 L151.2,189.5 L178.4,175.2 L205.6,173.2 L232.8,169.6 L260.0,181.6 L287.2,163.6 L314.4,156.6 L341.6,147.6 L368.8,143.1 L396.0,132.0 L423.2,137.2 L450.4,128.2 L477.6,130.0 L504.8,132.5 L532.0,140.5 L559.2,149.8 L586.4,147.0 L613.6,155.0 L640.8,155.5 L668.0,154.7 L695.2,171.0 L722.4,163.0 L749.6,170.2 L776.8,160.2 L804.0,151.3 L831.2,162.1 L858.4,151.3 L885.6,159.8 L912.8,138.7 L940.0,110.7 L967.2,78.5 L994.4,70.7 L1021.6,78.1 L1048.8,63.6 L1076.0,165.1 L1103.2,58.1 L1130.4,73.9 L1157.6,57.5 L1184.8,49.1 L1212.0,50.9"/>
+</svg>
+</div>
+```

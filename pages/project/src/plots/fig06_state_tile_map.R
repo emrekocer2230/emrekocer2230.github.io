@@ -1,9 +1,14 @@
 ################################################################################
-# fig06_state_tile_map.R
-# A tile-grid map of the U.S. Each state is one square with a sparkline of
-# visits to all of its NPS units since 1990, colored by the change from
-# 2005-09 to 2021-25. Uses only units that reported every year 1990-2025 so
-# new parks don't inflate growth.
+# Script:  fig06_state_tile_map.R
+# Author:  Emre Kocer
+#
+# Purpose: Figure 6, tile-grid map with sparklines. One square per state,
+#          colored by the change in yearly visits from 2005-09 to 2021-25, with
+#          a line of its visits since 1990. Uses only units that reported every
+#          year 1990-2025, so new parks don't look like growth.
+#
+# Inputs:  annual (from 00_setup.R)
+# Outputs: p (ggplot), figs/fig06-state-tile-map.png
 ################################################################################
 
 source(here::here("pages", "project", "src", "plots", "00_setup.R"))
@@ -49,15 +54,31 @@ state_year <-
 tiles <- state_year |> distinct(state, col, row, change)
 empty <- anti_join(grid_tbl, tiles, by = "state")
 
+# five bins of change, so the legend can point at a group of states
+bin_labs <- c("-45% or less", "-45% to -15%", "-15% to +15%", "+15% to +45%", "+45% or more")
+tiles <- tiles |>
+  mutate(bin = cut(change, c(-Inf, -.45, -.15, .15, .45, Inf), labels = bin_labs),
+         tip = sprintf("%s: %+.0f%% yearly visits, 2005-09 to 2021-25", state, 100 * change))
+state_year <- state_year |> left_join(select(tiles, state, bin, tip), by = "state")
+
+# a hand-drawn legend inside the plot, so each color key can carry the same
+# data_id as its states (hovering a key lights up those states)
+legend_tbl <- tibble(bin = factor(bin_labs, levels = bin_labs), y = -(7:3) + .5,
+                     tip = paste("States with", bin_labs))
+
 pad <- .1
 p <-
   ggplot() +
-  geom_tile(data = tiles, aes(col, -row, fill = change), width = .94, height = .94) +
+  # each tile's data_id is its bin: hovering a tile, or a key in the legend,
+  # lights up every state with a similar change
+  geom_tile_interactive(data = tiles,
+                        aes(col, -row, fill = bin, data_id = bin, tooltip = tip),
+                        width = .94, height = .94) +
   geom_tile(data = empty, aes(col, -row), width = .94, height = .94,
-            fill = "white", color = park_cols$grid) +
-  geom_line(data = state_year,
+            fill = park_cols$bg, color = park_cols$grid) +
+  geom_line_interactive(data = state_year,
             aes(x = col - .5 + pad + (year - 1990) / 35 * (1 - 2 * pad),
-                y = -row - .42 + .55 * y_s, group = state),
+                y = -row - .42 + .55 * y_s, group = state, data_id = bin, tooltip = tip),
             color = park_cols$ink, linewidth = .35) +
   geom_text(data = tiles, aes(col - .4, -row + .38, label = state),
             hjust = 0, vjust = 1, size = 2.9, fontface = "bold", color = park_cols$ink) +
@@ -65,21 +86,22 @@ p <-
             hjust = 1, vjust = 1, size = 2.3, color = park_cols$ink) +
   geom_text(data = empty, aes(col - .4, -row + .38, label = state),
             hjust = 0, vjust = 1, size = 2.9, color = park_cols$ink_3) +
-  scale_fill_gradient2(low = park_cols$red, mid = park_cols$mid, high = park_cols$blue,
-                       midpoint = 0, limits = c(-.6, .6), oob = squish,
-                       breaks = c(-.6, -.3, 0, .3, .6),
-                       labels = c("-60% or less", "-30%", "No change", "+30%", "+60% or more"),
-                       name = "Change in yearly visits, 2005-09 to 2021-25") +
+  geom_tile_interactive(data = legend_tbl, aes(11.75, y, fill = bin, data_id = bin, tooltip = tip),
+                        width = .45, height = .82) +
+  geom_text_interactive(data = legend_tbl, aes(12.1, y, label = bin, data_id = bin, tooltip = tip),
+                        hjust = 0, size = 3.1, color = park_cols$ink_2) +
+  annotate("text", x = 11.53, y = -1.45, hjust = 0, vjust = 1, size = 3.3, lineheight = 1,
+           color = park_cols$ink_2, label = "Change in yearly visits,\n2005-09 to 2021-25") +
+  scale_fill_manual(values = setNames(park_cols$diverge5, bin_labs), drop = FALSE, guide = "none") +
+  scale_x_continuous(limits = c(-.6, 14), expand = expansion(0)) +
   coord_equal() +
-  guides(fill = guide_colorbar(barwidth = unit(18, "lines"), barheight = unit(.5, "lines"),
-                               title.position = "top")) +
   labs(
     title = "Change in yearly visits to all NPS units, by state, 2005-09 to 2021-25",
-    subtitle = "Color = percent change. The line in each square is that state's yearly visits 1990-2025, scaled to its own range.\nWhite = no units with complete records.",
+    subtitle = "Color = percent change, 2005-09 to 2021-25. The line in each square is that state's\nyearly visits 1990-2025, scaled to its own range. Empty squares = no units with complete records.",
     x = NULL, y = NULL,
     caption = park_caption
   ) +
   theme(panel.grid.major = element_blank(), axis.text = element_blank(),
-        legend.position = "top", legend.justification = "left")
+        legend.position = "none")
 
 save_plot_as_png(plot = p, file_name = "fig06-state-tile-map.png", width = 9, height = 7.2)

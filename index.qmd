@@ -1,48 +1,197 @@
 ---
-title: "Emre Koçer"       # the title of the index page
-subtitle: "Economics & Psychology · Claremont McKenna College"
-about:
-  template: trestles
-  image: files/profile-pic.jpg
-  image-width: 18em            # to adjust size
-  image-shape: round           # to make round
-  links:
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/emre-kocer
-    - icon: github
-      text: GitHub
-      href: https://github.com/emrekocer2230
-    - icon: file-earmark-text
-      text: Resume
-      href: files/resume.pdf
+pagetitle: "Emre Koçer"
+toc: false
+page-layout: full
+description: "Economics and Psychology at Claremont McKenna College. Data visualization, research, and projects."
+image: /files/og-image.png
 ---
 
-Hi, I'm Emre. I study Economics and Psychology with a Data Science sequence at Claremont McKenna College (Class of 2027). I'm interested in how people make decisions, and in turning messy data into clear stories that help them make better ones.
+:::::: {.home}
 
-Outside of class I've worked on the go-to-market team at an AI startup, sourced deals as a venture capital analyst, and led a research team studying responsible leadership. When I'm not doing that, I'm usually playing chess or basketball, or diving (I'm a scuba instructor).
+```{=html}
+<canvas class="home-bg" aria-hidden="true"></canvas>
+<script>
+// Home page background: one continuous scene behind every section. Each faint
+// line is the same curve, 45 years of National Park visits, stacked like a
+// contour map. It drifts slowly, moves at a slower speed than the page as you
+// scroll, and the tint deepens from top to bottom.
+(function () {
+  var V = [0.0,0.08,0.086,0.113,0.084,0.108,0.209,0.29,0.301,0.322,0.254,0.355,0.395,0.445,0.471,0.533,0.504,0.555,0.544,0.53,0.485,0.433,0.449,0.404,0.401,0.405,0.314,0.359,0.318,0.374,0.425,0.364,0.425,0.377,0.495,0.653,0.834,0.878,0.837,0.918,0.347,0.949,0.86,0.953,1.0,0.99];
+  var cv = document.querySelector(".home-bg"), cx = cv.getContext("2d");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W, H, dpr, t0 = performance.now(), N = 16;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function at(x) {                       // curve value at 0..1 across the screen
+    var f = x * (V.length - 1), i = Math.floor(f), r = f - i;
+    return V[Math.min(i, V.length - 1)] * (1 - r) + V[Math.min(i + 1, V.length - 1)] * r;
+  }
+  function mix(a, b, p) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * p); }); }
+  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
+  function draw(now) {
+    var dark = document.body.classList.contains("quarto-dark");
+    var max = Math.max(1, document.documentElement.scrollHeight - H);
+    var p = Math.min(1, scrollY / max), t = still ? 0 : (now - t0) / 1000;
+    var top = dark ? mix([20, 43, 33], [15, 31, 25], p) : mix([243, 241, 236], [236, 240, 235], p);
+    var bot = dark ? mix([15, 31, 25], [10, 23, 18], p) : mix([236, 240, 235], [228, 236, 230], p);
+    var g = cx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot));
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    var gap = Math.max(70, H / 9), amp = Math.min(160, H * .2, W * .3);
+    var shift = still ? 0 : (scrollY * .25) % gap;            // slower than the page
+    var intro = still ? 1 : Math.min(1, t / 2.2);             // the lines draw in once
+    intro = 1 - Math.pow(1 - intro, 3);
+    var span = Math.max(W, 1100), off = (span - W) * .55;   // narrow screens see a slice, so the curve keeps its shape
+    cx.lineWidth = 1.2;
+    for (var k = -2; k < N; k++) {
+      var base = k * gap - shift + amp * .6, a = .08 + .07 * Math.sin(k * 1.7) * Math.sin(k * 1.7);
+      cx.strokeStyle = dark ? "rgba(127,196,164," + (a + .04) + ")" : "rgba(31,78,61," + a + ")";
+      cx.beginPath();
+      for (var x = 0; x <= intro * 1.04; x += .01) {
+        var y = base - at(Math.min(1, x)) * amp + Math.sin(t * .25 + k * .9 + x * 3) * 5;
+        x === 0 ? cx.moveTo(-10 - off, y) : cx.lineTo(x * span - off, y);
+      }
+      cx.stroke();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  size(); addEventListener("resize", size);
+  if (still) { addEventListener("scroll", function () { draw(0); }, { passive: true });
+               new MutationObserver(function () { draw(0); }).observe(document.body, { attributes: true }); draw(0); }
+  else requestAnimationFrame(draw);
+})();
+</script>
+```
 
-::: project-card
-**Featured project: [45 Years of National Park Visits](pages/project/index.qmd)**
 
-Using National Park Service data from 1980 to 2025, I look at how park visits sat on a 27-year plateau before jumping to record highs, which parks drove that growth, and why the summer rush is fading. Ten charts, built in R.
+::::: {.home-hero}
+
+![](files/profile-pic.jpg){.home-photo fig-alt="Portrait photo of Emre Koçer."}
+
+:::: {.hero-text}
+
+# Emre Koçer {.unnumbered .unlisted}
+
+I study how people make decisions, and I like turning messy data into clear stories. I've worked on a go-to-market team at an AI startup and as a VC analyst, and I've been leading a research team studying perceptions of responsible leadership. I also play chess and basketball.
+
+[[LinkedIn](https://www.linkedin.com/in/emre-kocer) · [GitHub](https://github.com/emrekocer2230) · [Resume](files/resume.pdf) · [See my work ↓](#work)]{.about-links}
+
+::::
+
+:::::
+
+::::::::: {.work-band}
+:::::::: {.work-inner}
+
+## Work {#work}
+
+::::: {.card-x .feature}
+:::: {.card-media}
+![](files/parks-preview.png){.preview-light fig-alt="Preview of the National Parks project: a green heatmap of monthly visits to the 63 National Parks from 1980 to 2025, strongest every July and August."}![](files/parks-preview-dark.png){.preview-dark fig-alt="Preview of the National Parks project: a green heatmap of monthly visits to the 63 National Parks from 1980 to 2025, strongest every July and August."}
+::::
+:::: {.card-body}
+[45 Years of National Park Visits](pages/project/index.qmd){.card-title .stretched-link}
+::::
+:::::
+
+:::::: {.card-grid}
+
+::::: {.card-x}
+:::: {.card-media}
+```{=html}
+<div class="thesis-cover" aria-hidden="true">
+  <span class="tc-kicker">Senior Thesis in Psychology</span>
+  <span class="tc-title">The Different Identities of Bilinguals</span>
+  <span class="tc-foot">Claremont McKenna College · 2026</span>
+</div>
+```
+::::
+:::: {.card-body}
+[Senior Thesis: The Different Identities of Bilinguals](thesis.qmd){.card-title .stretched-link}
+::::
+:::::
+
+::::: {.card-x}
+:::: {.card-media}
+![](files/kli-preview.png){.preview-light fig-alt="Screenshot of the KLI Responsible Leadership Dashboard: horizontal bars of the leadership themes 150 Wave 1 students named, led by stakeholder focus at 84.7 percent."}![](files/kli-preview-dark.png){.preview-dark fig-alt="Screenshot of the KLI Responsible Leadership Dashboard: horizontal bars of the leadership themes 150 Wave 1 students named, led by stakeholder focus at 84.7 percent."}
+::::
+:::: {.card-body}
+[KLI Responsible Leadership Dashboard](pages/kli/index.qmd){.card-title .stretched-link}
+::::
+:::::
+
+::::::
+
+::::::::
+:::::::::
+
+::::: {.cv .cv-wrap}
+
+## Experience
+
+::: {.cv-list}
+[**Research Team Lead**, Kravis Leadership Institute, CMC]{.cv-what} [2023 to present]{.cv-when}
+
+[**Go-to-Market Engineer**, Unthread]{.cv-what} [2025 to 2026]{.cv-when}
+
+[**Analyst**, Treeo VC]{.cv-what} [2024 to 2025]{.cv-when}
+
+[**Tour Guide**, CMC Admission]{.cv-what} [2022 to present]{.cv-when}
 :::
 
 ## Education
 
-**Claremont McKenna College** · Claremont, CA\
-B.A. in Economics and Psychology, Data Science Sequence · Expected May 2027
-
-## Experience
-
-**Kravis Leadership Institute, CMC** · Research Team Lead · 2023 to present
-
-**Unthread** · Go-to-Market Engineer · 2025 to 2026
-
-**Treeo VC** · Analyst · 2024 to 2025
-
-**CMC Admission** · Tour Guide · 2022 to present
+::: {.cv-list}
+[**Claremont McKenna College**, Claremont, CA<br>B.A. in Economics and Psychology, Data Science Sequence]{.cv-what} [Expected May 2027]{.cv-when}
+:::
 
 ## Skills
 
-R, Python, SQL, Tableau · Turkish (native), English (fluent), Spanish (conversational)
+::: {.cv-list}
+[R, Python, SQL, Tableau, Quarto]{.cv-what} [Tools]{.cv-when}
+
+[Turkish (native), English (fluent), Spanish (conversational)]{.cv-what} [Languages]{.cv-when}
+:::
+
+:::::
+
+::::::::: {#contact .contact-band}
+:::::::: {.work-inner}
+
+## Get in touch
+
+Have a question about my work, or an idea to build together? Send me a note.
+
+```{=html}
+<div class="contact-actions">
+  <a class="btn btn-cream js-only" id="mail-btn" href="#contact" hidden>Email me</a>
+  <button class="btn btn-ghost-cream js-only" id="copy-btn" type="button" hidden>Copy email</button>
+  <noscript><a class="btn btn-cream" href="https://www.linkedin.com/in/emre-kocer">Message me on LinkedIn</a></noscript>
+</div>
+<script>
+// the address is put together here so it never sits on the page as text
+(function () {
+  var a = ["ekocer", "74"].join("") + "@" + ["students", "claremontmckenna", "edu"].join(".");
+  var mail = document.getElementById("mail-btn"), copy = document.getElementById("copy-btn");
+  mail.href = "mailto:" + a; mail.hidden = false;
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(a).then(function () {
+        copy.textContent = "Copied"; copy.classList.add("is-done");
+        setTimeout(function () { copy.textContent = "Copy email"; copy.classList.remove("is-done"); }, 1800);
+      });
+    });
+  }
+})();
+</script>
+```
+
+::::::::
+:::::::::
+
+::::::

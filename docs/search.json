@@ -1,5 +1,299 @@
 [
   {
+    "objectID": "pages/kli/index.html",
+    "href": "pages/kli/index.html",
+    "title": "KLI Responsible Leadership Dashboard",
+    "section": "",
+    "text": "As research team lead at the Kravis Leadership Institute, I built this dashboard to explore how 330 CMC students describe a responsible leader, across two survey waves (Wave 1: 150 students graduating 2024–27; Wave 2: 180 students graduating 2026–29). Responses to an open-ended question were coded into seven themes. Pick a wave at the top, and use the list on the left to filter by gender, class year, major, or career path, compare groups, or see how each theme shifted between waves. Some career groups are small (as few as 8 people), so treat those differences with caution.\n\nOpen the dashboard in a full window"
+  },
+  {
+    "objectID": "pages/project/index.html",
+    "href": "pages/project/index.html",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "",
+    "text": "How many people visit, when they come, and where the crowds have grown"
+  },
+  {
+    "objectID": "pages/project/index.html#part-1",
+    "href": "pages/project/index.html#part-1",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "How many people visit, and how has that changed?",
+    "text": "How many people visit, and how has that changed?"
+  },
+  {
+    "objectID": "pages/project/index.html#a-27-year-plateau-then-a-virus",
+    "href": "pages/project/index.html#a-27-year-plateau-then-a-virus",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "1. A 27-year plateau, then a virus",
+    "text": "1. A 27-year plateau, then a virus\n\n\n\n\n\n\nThis graph shows total yearly visits to the 63 National Parks from 1980 to 2025.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: Annual recreation visits to the 63 National Parks, 1980-2025.\n\n\n\n\n\n\nWhat it shows. For 27 years, from 1987 to 2013, National Park visits barely moved: they averaged about 70 million a year and stayed between 64 and 76 million. Then, in just three years from 2013 to 2016, visits jumped 27%. That jump came in the run-up to the Park Service’s 2016 centennial and its “Find Your Park” campaign (National Park Service, 2018). The 2020 closures erased that gain for one year (a 25% drop), but by 2021 visits were back above 2019, and 2024 set the record at 94.3 million.\nHow to read it. The line is total yearly visits. The gray band marks the plateau years, the thin line inside it is the plateau average, and the hollow points are the four years the notes refer to."
+  },
+  {
+    "objectID": "pages/project/index.html#the-attraction-of-the-parks-month-by-month",
+    "href": "pages/project/index.html#the-attraction-of-the-parks-month-by-month",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "2. The attraction of the parks, month by month",
+    "text": "2. The attraction of the parks, month by month\n\n\n\n\n\n\nThis graph shows monthly visits to the 63 National Parks, to see whether the growth came evenly across the year or in certain seasons.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Monthly visits to the 63 National Parks, every month from January 1980 to December 2025.\n\n\n\n\n\n\nWhat it shows. This is the same data as Figure 1, broken into 552 months. Summer has always dominated: July and August are the strongest rows in every one of the 46 years. Since 2014 the busy band has spread outward, so May, September and October now look the way June used to. The April-May 2020 closures show up as a gap.\nHow to read it. Each tile is one month at all 63 parks combined. Read across a row to follow one month over 46 years, or down a column to see one year’s season; the tile you point at gets an outline."
+  },
+  {
+    "objectID": "pages/project/index.html#is-there-one-best-park",
+    "href": "pages/project/index.html#is-there-one-best-park",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "3. Is there one best park?",
+    "text": "3. Is there one best park?\n\n\n\n\n\n\nThis graph shows the 15 most-visited National Parks, ranked by their 2025 visits, to see whether a few parks carry most of the crowds.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 3: Recreation visits in 2025 for the 15 most-visited National Parks.\n\n\n\n\n\n\nWhat it shows. Great Smoky Mountains, on the Tennessee-North Carolina line, had 11.5 million visits in 2025. That is more than Zion and Yellowstone combined, and about one in every eight visits to any National Park. It charges no entrance fee, only a parking tag (National Park Service, n.d.). The 15 parks shown here account for about two-thirds of all National Park visits, and the other 48 parks share the remaining third.\nHow to read it. Each bar is one park’s 2025 visits, sorted from most to least, with the exact value at the end of the bar."
+  },
+  {
+    "objectID": "pages/project/index.html#part-2",
+    "href": "pages/project/index.html#part-2",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "Which parks, places, and types of parks grew?",
+    "text": "Which parks, places, and types of parks grew?"
+  },
+  {
+    "objectID": "pages/project/index.html#who-grew-the-most-from-2005-09-to-2021-25-four-of-the-top-seven-are-in-utah",
+    "href": "pages/project/index.html#who-grew-the-most-from-2005-09-to-2021-25-four-of-the-top-seven-are-in-utah",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "4. Who grew the most from 2005-09 to 2021-25? Four of the top seven are in Utah",
+    "text": "4. Who grew the most from 2005-09 to 2021-25? Four of the top seven are in Utah\n\n\n\n\n\n\nThis graph shows how much each big National Park grew before and after the boom, to see whether the growth from Figure 1 was shared equally.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 4: Average yearly visits in 2005-09 versus 2021-25 for every National Park now above 1 million visits per year.\n\n\n\n\n\n\nWhat it shows. The boom was not shared equally throughout the parks. Out of the 25 National Parks that get more than a million visits a year, the four Utah parks were among the seven fastest-growing: Capitol Reef (+136%), Bryce Canyon (+120%), Zion (+83%) and Arches (+76%). Joshua Tree (+131%) and Acadia (+88%) also roughly doubled. Some famous parks, by contrast, barely moved: Grand Canyon grew 7% and Olympic 1%. Gateway Arch, the most urban park on the list, is the only one that shrank (-18%).\nHow to read it. Each row is a park: the gray dot is its average yearly visits in 2005-09 and the colored dot is 2021-25. The longer the bar, the bigger the growth, and the color repeats it (deeper green = more growth, purple = decline; legend at right)."
+  },
+  {
+    "objectID": "pages/project/index.html#grouping-by-different-kinds-of-parks",
+    "href": "pages/project/index.html#grouping-by-different-kinds-of-parks",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "5. Grouping by different kinds of parks",
+    "text": "5. Grouping by different kinds of parks\n\n\n\n\n\n\nThis graph shows how visits changed for every type of NPS unit, to see whether the growth in Figure 4 happened at all kinds of parks or mostly at National Parks.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 5: Change in average yearly visits from 2005-09 to 2021-25 for the 340 NPS units with at least 10,000 visits a year, grouped by type.\n\n\n\n\n\n\nWhat it shows. The typical National Park grew 40% between 2005-09 and 2021-25, while the typical historic site or memorial lost 6%. Recreation & Water (+18%) sits in between, and Monuments (+2%) and Parkways, Preserves & Trails (+6%) barely changed. The spread inside each group matters too: some historic sites more than doubled while others lost over 90% of their visitors.\nHow to read it. Each dot is one place, positioned by how much its yearly visits changed (Zion sits at +83% in the National Parks row); dots right of 0% gained visitors. The box covers the middle half of each row and the line inside it is the typical place (the median), so a wide box means places of that type had very different results."
+  },
+  {
+    "objectID": "pages/project/index.html#how-did-yearly-visits-change-by-state",
+    "href": "pages/project/index.html#how-did-yearly-visits-change-by-state",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "6. How did yearly visits change by State?",
+    "text": "6. How did yearly visits change by State?\n\n\n\n\n\n\nThis graph shows how yearly visits to all NPS units changed in each state, to see where in the country the growth happened.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 6: Tile-grid map of the United States showing the change in visits to all NPS units in each state, with a sparkline of yearly visits from 1990 to 2025.\n\n\n\n\n\n\nWhat it shows. Zooming out to all NPS units (National Parks plus historic sites, seashores, lakeshores and monuments), growth clusters in states with big outdoor parks: Utah (+89%), Maine (+88%, almost all Acadia), the Great Lakes shorelines of Michigan (+66%) and Wisconsin (+55%), and Florida (+89%, led by Gulf Islands and Big Cypress). States where most units are historic sites tended to lose visitors. In Illinois (-66%), the only unit with complete records is Lincoln Home NHS, and in Alabama (-46%) the losses come mainly from Tuskegee Institute NHS. The sparklines also show when each state changed: Utah’s line is flat until about 2013 and then climbs steeply, the same turning point as in Figure 1.\nHow to read it. Each square is a state, placed roughly where it sits on a map, and its color is the change in yearly visits (gray = within 15%). The small line is that state’s yearly visits from 1990 to 2025, scaled to its own range, so it shows the shape of the trend, not its size; point at a color in the legend to light up every state in that range."
+  },
+  {
+    "objectID": "pages/project/index.html#part-3",
+    "href": "pages/project/index.html#part-3",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "When in the year do people go, and is that changing?",
+    "text": "When in the year do people go, and is that changing?"
+  },
+  {
+    "objectID": "pages/project/index.html#the-summer-rush-is-going-away",
+    "href": "pages/project/index.html#the-summer-rush-is-going-away",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "7. The summer rush is going away",
+    "text": "7. The summer rush is going away\n\n\n\n\n\n\nThis graph shows the share of each year’s visits that falls in each month, to see whether the summer rush is shrinking.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Share of each year’s National Park visits falling in each month, 1980-89 vs. 2016-25, with 95% confidence intervals.\n\n\n\n\n\n\nWhat it shows. In the 1980s, 36% of a year’s National Park visits happened in July and August. In the last decade that fell to 29%, and spring and fall picked up the difference. In July and August the two periods’ bars don’t come close to overlapping, so this is a real shift and not a few unusual years.\nHow to read it. Gray points are the 1980s and green points are 2016-25, joined by a thin line to show the shape of each period’s year. The bar through each point is its 95% confidence interval, the range where the true average most likely falls (2020 is left out); point at a period’s name to highlight its line."
+  },
+  {
+    "objectID": "pages/project/index.html#people-are-starting-to-visit-parks-not-just-in-the-summer.",
+    "href": "pages/project/index.html#people-are-starting-to-visit-parks-not-just-in-the-summer.",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "8. People are starting to visit parks, not just in the summer.",
+    "text": "8. People are starting to visit parks, not just in the summer.\n\n\n\n\n\n\nThis graph shows how much each park’s summer share changed, to see whether the change in Figure 7 happened at a few big parks or nearly everywhere.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 8: Change in each National Park’s share of visits that fall in June-August, 2005-09 to 2021-25.\n\n\n\n\n\n\nWhat it shows. 43 of the 56 parks now get a smaller share of their visitors in June-August than they did in 2005-09. The biggest drops are at Yellowstone and Petrified Forest (about 11 points each), and the change reaches from Alaska (Glacier Bay, Denali) to the Rockies (Rocky Mountain, Glacier) to Utah (Capitol Reef, Bryce Canyon, Zion, Arches). Only 13 parks went the other way, most of them by less than 3 points; Everglades (+6) is the one clear exception. This is a system-wide change in how Americans use their parks.\nHow to read it. Each bar is one park. Left of zero means the park now gets a smaller share of its visits in June-August, and the color follows the size of the change (deeper green = bigger drop, purple = a rise); for example, Yellowstone went from 69% of its visits in summer to 58%, so its bar reaches about -11 points."
+  },
+  {
+    "objectID": "pages/project/index.html#every-park-has-its-own-season",
+    "href": "pages/project/index.html#every-park-has-its-own-season",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "9. Every park has its own season",
+    "text": "9. Every park has its own season\n\n\n\n\n\n\nThis graph shows each National Park’s monthly pattern, to see how much the seasons differ from park to park.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 9: Visits by month for all 63 National Parks, each row scaled to that park’s busiest month.\n\n\n\n\n\n\nWhat it shows. The national totals hide very different parks, and each row here is a park’s “seasonal fingerprint.” Four parks get about the same number of visitors all year: three in the tropics, plus Death Valley. Twelve parks, mostly in the desert Southwest, Florida and the Caribbean, peak between winter and spring; in Joshua Tree only 15% of visits come in June through August. Forty-five parks peak in summer, from mild peaks at Biscayne and Hot Springs to Katmai in Alaska, where 83% of the year’s visits fall in June, July and August. Two parks, Kobuk Valley and Shenandoah, are busiest in October.\nHow to read it. Each row is scaled to its own busiest month, so the strongest tile is that park’s peak, and Kobuk Valley (a few thousand visitors) and Great Smoky Mountains (over 12 million) become comparable. Parks are grouped by their peak month, and pointing at a tile highlights that park’s whole row."
+  },
+  {
+    "objectID": "pages/project/index.html#part-4",
+    "href": "pages/project/index.html#part-4",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "How did different kinds of parks recover after the 2020 closures?",
+    "text": "How did different kinds of parks recover after the 2020 closures?"
+  },
+  {
+    "objectID": "pages/project/index.html#what-happened-after-2020",
+    "href": "pages/project/index.html#what-happened-after-2020",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "10. What happened after 2020?",
+    "text": "10. What happened after 2020?\n\n\n\n\n\n\nThis graph shows, for each type of NPS unit, how monthly visits from 2020 to 2025 compared with the same month in 2019, the last normal year before the closures.\n\n\n\n\nInteractiveStatic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 10: Monthly visits in 2020-2025 as a percent of the same month in 2019 (3-month rolling average), by type of park unit.\n\n\n\n\n\n\nWhat it shows. In spring 2020 every type of park lost visitors: at the low point in May 2020, National Parks fell to 38% of their 2019 visits and Monuments to 16% (3-month averages). Outdoor places recovered within months: Recreation & Water was back to 2019 levels by July 2020, National Parks by November and Parkways, Preserves & Trails by December. Monuments and History & Memorials first got back to 2019 levels around the end of 2021, and after that only at seasonal peaks. In 2025 they still averaged 88% and 91% of their 2019 monthly visits, so they have not fully recovered.\nHow to read it. Each panel is one type of unit (Recreation & Water includes seashores, lakeshores and rivers; History & Memorials includes historic sites and battlefields). The line is each month’s visits as a percent of the same month in 2019, smoothed over 3 months: green above the 100% line means more visitors than in 2019, purple below means fewer."
+  },
+  {
+    "objectID": "pages/project/index.html#takeaways",
+    "href": "pages/project/index.html#takeaways",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "Takeaways",
+    "text": "Takeaways\nThis project set out to explain how Americans use their national parks, and the 45 years of data tell a clear story with three parts.\n\nVisits are at record highs, but the growth is recent and concentrated. Almost all of the gain since 1987 came after 2013. It went mostly to big outdoor parks, led by Utah, Joshua Tree and Acadia, while the typical historic site lost visitors (Figures 1, 4-6).\nThe season is getting longer. In the 1980s, 36% of visits fell in July and August, and today it is 29%. 43 of 56 parks became less summer-heavy, which matters for crowding, staffing, and how parks plan timed-entry systems (Figures 2, 7, 8).\n“National park” covers very different places. Desert parks peak in winter and spring, Alaska parks almost close outside summer, and outdoor parks recovered from the 2020 closures within months, while monuments and historic sites first got back to 2019 levels around the end of 2021 and still have not fully recovered (Figures 9, 10).\n\nThe broader lesson is that “national park attendance” is not one number. It is a total of very different places with different seasons, different visitors, and different trends. Any plan for managing crowds, such as reservations, shuttles, or staffing, has to start from the specific park and month and not from the national total.\nLimitations. Visit counts are estimates. Parks count in different ways (vehicle counters with multipliers, tickets, trail counters) and sometimes change methods, so small year-to-year changes at a single park should be read with caution. This project describes patterns and does not test why they happened. Explanations such as the centennial or social media are possible reasons, not proven causes.\nAI use. This project was made with help from Claude (Anthropic). Claude wrote most of the R and site code and drafted parts of the text, which I directed, reviewed and edited. I chose the questions, the story and the design decisions. The AI Usage page has the details."
+  },
+  {
+    "objectID": "pages/project/index.html#references",
+    "href": "pages/project/index.html#references",
+    "title": "Finding America’s Parks: 45 Years of National Park Visits",
+    "section": "References",
+    "text": "References\n\nNational Park Service. (n.d.). Fees & passes: Great Smoky Mountains National Park. U.S. Department of the Interior. Retrieved December 11, 2026, from https://www.nps.gov/grsm/planyourvisit/fees.htm\nNational Park Service. (2018). Find your park: Centennial. U.S. Department of the Interior. Retrieved December 11, 2026, from https://www.nps.gov/subjects/centennial/findyourpark.htm\nNational Park Service. (2025). Visitor use statistics [Data set]. Integrated Resource Management Applications. https://irma.nps.gov/Stats/\n\nThe research behind each design choice is cited on the Data & Methods page.\nPrevious: Data & Methods · Next: AI Usage\nBack to top"
+  },
+  {
+    "objectID": "now.html",
+    "href": "now.html",
+    "title": "Now",
+    "section": "",
+    "text": "What I’m focused on right now. Last updated December 2026."
+  },
+  {
+    "objectID": "now.html#research",
+    "href": "now.html#research",
+    "title": "Now",
+    "section": "Research",
+    "text": "Research\nI just submitted my senior thesis proposal, The Different Identities of Bilinguals. It asks whether the language you remember in changes who stands at the center of your own memories."
+  },
+  {
+    "objectID": "now.html#building",
+    "href": "now.html#building",
+    "title": "Now",
+    "section": "Building",
+    "text": "Building\nThis website, including 45 Years of National Park Visits, my final project for PSYC167 Data Visualization."
+  },
+  {
+    "objectID": "now.html#leading",
+    "href": "now.html#leading",
+    "title": "Now",
+    "section": "Leading",
+    "text": "Leading\nA research team at the Kravis Leadership Institute, building a framework for responsible leadership in tech."
+  },
+  {
+    "objectID": "now.html#next",
+    "href": "now.html#next",
+    "title": "Now",
+    "section": "Next",
+    "text": "Next\nFinishing the fall semester, then my last semester at CMC before graduating in May 2027."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "I study how people make decisions, and I like turning messy data into clear stories. I’ve worked on a go-to-market team at an AI startup and as a VC analyst, and I’ve been leading a research team studying perceptions of responsible leadership. I also play chess and basketball.\nLinkedIn · GitHub · Resume · See my work ↓\n\n\n\n\n\n\n\n\n\n\n45 Years of National Park Visits\n\n\n\n\n\n\n  Senior Thesis in Psychology\n  The Different Identities of Bilinguals\n  Claremont McKenna College · 2026\n\n\n\nSenior Thesis: The Different Identities of Bilinguals\n\n\n\n\n\n\n\nKLI Responsible Leadership Dashboard\n\n\n\n\n\n\n\n\n\nResearch Team Lead, Kravis Leadership Institute, CMC 2023 to present\nGo-to-Market Engineer, Unthread 2025 to 2026\nAnalyst, Treeo VC 2024 to 2025\nTour Guide, CMC Admission 2022 to present\n\n\n\n\n\nClaremont McKenna College, Claremont, CAB.A. in Economics and Psychology, Data Science Sequence Expected May 2027\n\n\n\n\n\nR, Python, SQL, Tableau, Quarto Tools\nTurkish (native), English (fluent), Spanish (conversational) Languages\n\n\n\n\n\n\nHave a question about my work, or an idea to build together? Send me a note.\n\n  Email me\n  Copy email\n  Message me on LinkedIn"
+  },
+  {
+    "objectID": "index.html#work",
+    "href": "index.html#work",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "45 Years of National Park Visits\n\n\n\n\n\n\n  Senior Thesis in Psychology\n  The Different Identities of Bilinguals\n  Claremont McKenna College · 2026\n\n\n\nSenior Thesis: The Different Identities of Bilinguals\n\n\n\n\n\n\n\nKLI Responsible Leadership Dashboard"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "Research Team Lead, Kravis Leadership Institute, CMC 2023 to present\nGo-to-Market Engineer, Unthread 2025 to 2026\nAnalyst, Treeo VC 2024 to 2025\nTour Guide, CMC Admission 2022 to present"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "Claremont McKenna College, Claremont, CAB.A. in Economics and Psychology, Data Science Sequence Expected May 2027"
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "R, Python, SQL, Tableau, Quarto Tools\nTurkish (native), English (fluent), Spanish (conversational) Languages"
+  },
+  {
+    "objectID": "index.html#get-in-touch",
+    "href": "index.html#get-in-touch",
+    "title": "Emre Koçer",
+    "section": "",
+    "text": "Have a question about my work, or an idea to build together? Send me a note.\n\n  Email me\n  Copy email\n  Message me on LinkedIn"
+  },
+  {
+    "objectID": "thesis.html",
+    "href": "thesis.html",
+    "title": "The Different Identities of Bilinguals",
+    "section": "",
+    "text": "Read the full thesis (PDF)\nA student who has just moved to a new country reads the question on the board, understands it, but can’t find the words to answer it. They haven’t become less intelligent. They just haven’t built a way to express the same self in the new language yet. Whether the person who eventually answers that question is the same person who first walked into the classroom is the question behind this thesis."
+  },
+  {
+    "objectID": "thesis.html#the-question",
+    "href": "thesis.html#the-question",
+    "title": "The Different Identities of Bilinguals",
+    "section": "The question",
+    "text": "The question\nBilinguals often remember events from one part of their life in the language of another. My thesis asks whether the language a memory is recalled in changes only which memories come to mind, or also how a memory is told and who stands at its center.\nTwo models give different answers:\n\nEncoding specificity (Tulving & Thomson, 1973). A memory is easiest to reach in the language it was formed in. Language changes which memories are available, but the same memory should be told the same way in either language.\nThe self-memory system (Conway & Pleydell-Pearce, 2000), together with cultural frame switching (Hong et al., 2000). Memories are rebuilt around the self that is active when you recall them. Each language brings back a different cultural self, so the same memory can be told with more focus on “I” or on “we.” This is the model I test.\n\nEarlier work with Russian-English bilinguals (Marian & Neisser, 2000; Marian & Kaushanskaya, 2004) found that language shaped both which memories were recalled and how they were told. But because each memory was only told in one language, both models could explain the results. My three experiments are built to pull them apart."
+  },
+  {
+    "objectID": "thesis.html#how-the-self-is-measured",
+    "href": "thesis.html#how-the-self-is-measured",
+    "title": "The Different Identities of Bilinguals",
+    "section": "How the self is measured",
+    "text": "How the self is measured\nEvery experiment uses the same outcome: the main agent rating (Marian & Kaushanskaya, 2004), where coders read each memory and rate who the main actor is.\n\n  \n    \n    1\n    2\n    3\n    4\n    5\n  \n  SelfOthers\n\n\n\n\n\n\n\n\n\nRating\nWho is at the center\nExample\n\n\n\n\n1\nOnly the self\n“I took the ferry alone and walked along the shore until it got dark.”\n\n\n2\nMostly the self\n“I cooked dinner for the first time while my sister watched TV.”\n\n\n3\nSelf and others equally\n“My friends and I planned the trip together and split the driving.”\n\n\n4\nMostly others\n“My grandmother made the holiday meal, and we all helped set the table.”\n\n\n5\nOnly others\n“My uncles argued all evening, and my aunts tried to calm them down.”\n\n\n\nA lower number means a more self-focused memory; a higher number means a more group-focused one. Coders rate each transcript in the language it was told in, and no coder sees both tellings of the same memory."
+  },
+  {
+    "objectID": "thesis.html#experiment-1-same-memory-two-languages",
+    "href": "thesis.html#experiment-1-same-memory-two-languages",
+    "title": "The Different Identities of Bilinguals",
+    "section": "Experiment 1: Same memory, two languages",
+    "text": "Experiment 1: Same memory, two languages\n200 Russian-English bilinguals who moved to the U.S. between ages 8 and 16. Each person tells the same four memories (two from Russia, two from the U.S.) in Russian and, a week later, in English, to the same interviewer.\nPrediction: the same memory gets a higher, more group-focused rating when told in Russian, and the gap is biggest for memories from Russia. If encoding specificity is enough, there should be no difference at all. This is the head-to-head test of the two models."
+  },
+  {
+    "objectID": "thesis.html#experiment-2-does-it-matter-how-you-learned-english",
+    "href": "thesis.html#experiment-2-does-it-matter-how-you-learned-english",
+    "title": "The Different Identities of Bilinguals",
+    "section": "Experiment 2: Does it matter how you learned English?",
+    "text": "Experiment 2: Does it matter how you learned English?\n200 Turkish-English bilinguals in the U.S., all raised in Turkey. Half learned English online as teenagers in Turkey; half learned it by immersion after moving. Both groups tell memories from their teenage years in Turkey, once in Turkish and once in English.\nPrediction: the language shift is larger for immersion learners, because their English self was built in a different life. For online learners, English was already part of their teenage life in Turkey."
+  },
+  {
+    "objectID": "thesis.html#experiment-3-bilinguals-who-never-moved",
+    "href": "thesis.html#experiment-3-bilinguals-who-never-moved",
+    "title": "The Different Identities of Bilinguals",
+    "section": "Experiment 3: Bilinguals who never moved",
+    "text": "Experiment 3: Bilinguals who never moved\n400 people at five sites (Thailand, Mexico, Türkiye, Poland, Italy) who have never lived in an English-speaking country: a pre-internet generation (45 to 60) and a social media generation (18 to 25). They do the same two-language recall, and report their daily hours of English used online.\nPrediction: a smaller version of the shift appears for the social media generation and grows with daily online English, showing that online life can build part of an English-linked self without moving abroad."
+  },
+  {
+    "objectID": "thesis.html#why-it-matters",
+    "href": "thesis.html#why-it-matters",
+    "title": "The Different Identities of Bilinguals",
+    "section": "Why it matters",
+    "text": "Why it matters\nMore than 1 in 5 people in the United States speak a language other than English at home (U.S. Census Bureau, 2025), and 5.3 million U.S. public school students are English learners (NCES, 2024). If the language someone remembers in can change who stands at the center of their past, bilinguals may carry more than one version of their own history. That matters for therapy held in a second language, for testimony given in English about events lived in another language, and for teachers asking students to write about their own lives.\nThis is a research proposal: the experiments are designed and powered but not yet run. Submitted December 2026 to Professor Gabriel Cook."
+  },
+  {
+    "objectID": "thesis.html#key-references",
+    "href": "thesis.html#key-references",
+    "title": "The Different Identities of Bilinguals",
+    "section": "Key references",
+    "text": "Key references\nConway, M. A., & Pleydell-Pearce, C. W. (2000). The construction of autobiographical memories in the self-memory system. Psychological Review, 107(2), 261–288.\nHong, Y., Morris, M. W., Chiu, C., & Benet-Martínez, V. (2000). Multicultural minds: A dynamic constructivist approach to culture and cognition. American Psychologist, 55(7), 709–720.\nMarian, V., & Kaushanskaya, M. (2004). Self-construal and emotion in bicultural bilinguals. Journal of Memory and Language, 51(2), 190–201.\nMarian, V., & Neisser, U. (2000). Language-dependent recall of autobiographical memories. Journal of Experimental Psychology: General, 129(3), 361–368.\nTulving, E., & Thomson, D. M. (1973). Encoding specificity and retrieval processes in episodic memory. Psychological Review, 80(5), 352–373."
+  },
+  {
+    "objectID": "pages/project/ai-usage.html",
+    "href": "pages/project/ai-usage.html",
+    "title": "AI Usage",
+    "section": "",
+    "text": "I worked with AI, mainly Claude (Anthropic), as a coding and writing partner on this project. I chose the questions, the story and the design decisions, decided which charts and findings to keep, reviewed every figure and directed every redesign. Claude wrote most of the code (data cleaning, the ggplot figures, the ggiraph interactivity and the site’s CSS and JavaScript), found research to support design choices, and drafted parts of the text, which I directed, reviewed and edited."
+  },
+  {
+    "objectID": "pages/project/ai-usage.html#what-i-decided",
+    "href": "pages/project/ai-usage.html#what-i-decided",
+    "title": "AI Usage",
+    "section": "What I decided",
+    "text": "What I decided\n\nThe questions and the story. I picked the four questions, the order of the figures and the takeaways, and I wrote the section headings in my own voice.\nThe look of the site. I asked for the forest-green design, dark mode as the default, and a simpler, less busy layout.\nInteractivity first. After seeing the static charts, I asked for every chart to be interactive and for the interaction to be obvious: exact numbers on hover, highlighting instead of extra labels, and legends you can point at. Each figure now has an Interactive tab and a Static tab with the plain image and its full description.\nThe December 2026 redesign. I asked for one green-and-gold color system with purple for decline (a purple-gray-green scale that stays readable for color-blind readers); to color Figure 4 by percent change instead of highlighting Utah; to move Figure 6’s legend to the right and make it interactive; to join Figure 7’s points with a line; to color Figure 8 by the size of the change; and to replace Figure 10, where I chose small-multiple area charts from the options Claude suggested."
+  },
+  {
+    "objectID": "pages/project/ai-usage.html#what-claude-did",
+    "href": "pages/project/ai-usage.html#what-claude-did",
+    "title": "AI Usage",
+    "section": "What Claude did",
+    "text": "What Claude did\n\nCleaning. Checked the raw file (190,444 park-months, 1980-2025) and fixed what we found: Salem Maritime’s two names were merged into one, four negative counts (NPS corrections) were set to 0, and units that started reporting late were flagged so new parks don’t look like growth. It also grouped 20 unit types into 5.\nFigures. Wrote and revised the ten figure scripts and the shared theme (theme_parks.R), including the light and dark palettes and the ggiraph tooltips and highlighting.\nResearch. Found the published studies cited in the design choices on the Data & Methods page (for example Pandey et al., 2015 and Witt, 2019 for Figure 1’s axis, and Correll & Gleicher, 2014 for Figure 7’s intervals).\nText. Drafted alt text, the “What it shows” and “How to read it” text, and parts of the Data & Methods page, which I edited."
+  },
+  {
+    "objectID": "pages/project/ai-usage.html#figure-by-figure",
+    "href": "pages/project/ai-usage.html#figure-by-figure",
+    "title": "AI Usage",
+    "section": "Figure by figure",
+    "text": "Figure by figure\n\n\n\n\n\n\n\n\n\nFigure\nChart type\nBiggest change along the way\nWhat’s interactive\n\n\n\n\n1\nLine chart\nAxis starts at 50M, plateau band and notes\nYear and visits on hover\n\n\n2\nCalendar heatmap\nSingle green scale, gold box for 2020\nMonth, year and visits; the hovered tile is outlined\n\n\n3\nRanked bar chart\nOnly the Smokies highlighted (gold)\nPark and 2025 visits\n\n\n4\nDumbbell chart\nColored by % change instead of a Utah highlight\nBoth averages and the exact %; the whole row highlights\n\n\n5\nBox plot with dots\nEvery unit shown; medians in the labels\nUnit name, type and % change\n\n\n6\nTile-grid map\nFive color bins with a legend on the right\nPointing at a legend color lights up those states\n\n\n7\nInterval plot\nLines join each period’s months\nMonthly share and 95% interval; period labels highlight a line\n\n\n8\nDiverging bar chart\nReplaced a hard-to-read scatterplot; colored by size of change\nBoth summer shares and the change\n\n\n9\nSeasonal heatmap\nParks grouped by peak month\nPark, month and share; the whole row highlights\n\n\n10\nSmall-multiple area charts\nReplaced overlaid lines; extended to 2025\nPointing at a panel highlights it; exact % by month"
+  },
+  {
+    "objectID": "pages/project/ai-usage.html#what-i-checked",
+    "href": "pages/project/ai-usage.html#what-i-checked",
+    "title": "AI Usage",
+    "section": "What I checked",
+    "text": "What I checked\n\nI reviewed every chart and its text and directed the changes.\nClaude re-checked the numbers in the text against the data."
+  },
+  {
     "objectID": "pages/project/page01.html",
     "href": "pages/project/page01.html",
     "title": "Data & Methods",
@@ -18,35 +312,42 @@
     "href": "pages/project/page01.html#cleaning-steps",
     "title": "Data & Methods",
     "section": "Cleaning steps",
-    "text": "Cleaning steps\nAll cleaning happens in pages/project/src/data/clean_park_visits.R:\n\n\n\n\n\n\n\nIssue found\nWhat I did\n\n\n\n\nOne unit code (SAMA) has two names after Salem Maritime was redesignated\nUsed the most recent name so the unit is one series\n\n\n4 rows have negative visit counts (NPS corrections, e.g. San Juan Island NHP, Nov 2002: -20,331)\nFlagged them and set them to 0\n\n\nThe number of units reporting grows from 275 (1980) to 400 (2025)\nBuilt an in_since_1980 flag, and for the state map kept only units reporting every year 1990-2025, so new parks don’t look like growth\n\n\n20 park types are too many to compare\nGrouped them into 5 groups: National Parks; Monuments; History & Memorials; Recreation & Water; Parkways, Preserves & Trails\n\n\nNeed monthly and yearly views\nWrote a monthly park-level file and a yearly park-level summary (with summer share and peak month) to data/cleaned/\n\n\n\nNote on “National Park.” The park_type column holds each unit’s current designation for every year. Units that were upgraded recently, such as Gateway Arch (2018), Indiana Dunes (2019) and New River Gorge (2020), count as National Parks for the whole series. That makes the “63 National Parks” a fixed set, which is what you want when comparing trends."
+    "text": "Cleaning steps\nAll cleaning happens in pages/project/src/data/clean_park_visits.R:\n\n\n\n\n\n\n\nIssue found\nWhat I did\n\n\n\n\nOne unit code (SAMA) has two names after Salem Maritime was redesignated\nUsed the most recent name so the unit is one series\n\n\n4 rows have negative visit counts (NPS corrections, e.g. San Juan Island NHP, Nov 2002: -20,331)\nFlagged them and set them to 0\n\n\nThe number of units reporting grows from 275 (1980) to 400 (2025)\nBuilt an in_since_1980 flag, and for the state map kept only units reporting every year 1990-2025, so new parks don’t look like growth\n\n\n20 park types are too many to compare\nGrouped them into 5 groups: National Parks; Monuments; History & Memorials; Recreation & Water; Parkways, Preserves & Trails\n\n\nNeed monthly and yearly views\nWrote a monthly park-level file and a yearly park-level summary (with summer share and peak month) to data/cleaned/\n\n\n\nNote on “National Park.” The park_type column holds each unit’s current designation for every year. Units that were upgraded recently, such as Gateway Arch, Indiana Dunes and New River Gorge, count as National Parks for the whole series. That makes the “63 National Parks” a fixed set, which is what you want when comparing trends."
   },
   {
     "objectID": "pages/project/page01.html#analysis-choices",
     "href": "pages/project/page01.html#analysis-choices",
     "title": "Data & Methods",
     "section": "Analysis choices",
-    "text": "Analysis choices\n\nFive-year averages (Figures 4, 5, 6, 8). Comparing 2005-09 to 2021-25 instead of single years keeps one fire, flood, or shutdown year from driving the result.\nShares instead of counts (Figures 7, 8, 9). These figures ask about the shape of the season, so each year or park is converted to the percent of its own yearly visits that fall in each month.\nConfidence intervals (Figure 7). For each month and period I averaged the monthly share across the ten years and computed a t-based 95% confidence interval: mean ± t(0.975, n-1) × SD/√n.\nDistributions instead of averages (Figure 5). Units are compared by median and interquartile range, with every unit shown, and units under 10,000 visits a year are dropped because small denominators produce extreme percentages.\nSeasonal center and strength (Figure 9). Months wrap around (December sits next to January), so I averaged them as angles on a circle. The direction gives the center of a park’s season. The length (0 to 1) gives how concentrated visits are. Parks with strength below 0.10 are labeled “All year,” and the rest are split by whether their center falls in summer.\nSame-month-of-2019 index (Figure 10). Each month of 2020-23 is divided by the same month of 2019 to remove seasonality, then smoothed with a 3-month rolling average.\n2020 left out of seasonal averages. Closures in spring 2020 would distort any “typical year” shape."
+    "text": "Analysis choices\n\nFive-year averages (Figures 4, 5, 6, 8). Comparing 2005-09 to 2021-25 instead of single years keeps one fire, flood, or shutdown year from driving the result.\nShares instead of counts (Figures 7, 8, 9). These figures ask about the shape of the season, so each year or park is converted to the percent of its own yearly visits that fall in each month.\nConfidence intervals (Figure 7). For each month and period I averaged the monthly share across the ten years and computed a t-based 95% confidence interval: mean ± t(0.975, n-1) × SD/√n.\nDistributions instead of averages (Figure 5). Units are compared by median and interquartile range, with every unit shown, and units under 10,000 visits a year are dropped because small denominators produce extreme percentages.\nSeasonal center and strength (Figure 9). Months wrap around (December sits next to January), so I averaged them as angles on a circle. The direction gives the center of a park’s season. The length (0 to 1) gives how concentrated visits are. Parks with strength below 0.10 are labeled “All year,” and the rest are grouped by their peak month (winter and spring, summer, or fall). Center and strength then sort the parks within each group.\nSame-month-of-2019 index (Figure 10). Each month of 2020-25 is divided by the same month of 2019 to remove seasonality, then smoothed with a 3-month rolling average.\n2020 left out of seasonal averages. Closures in spring 2020 would distort any “typical year” shape."
   },
   {
     "objectID": "pages/project/page01.html#design-system",
     "href": "pages/project/page01.html#design-system",
     "title": "Data & Methods",
     "section": "Design system",
-    "text": "Design system\nAll ten figures share one theme (src/functions/theme_parks.R) so the site reads as one piece:\n\nColor has one job per chart. Blue is the main series. Orange is the single highlight (Great Smoky Mountains in Figure 3, Utah in Figure 4, the 2020 closure in Figure 2). Gray is context. A single blue ramp from light to dark encodes magnitude, with darker meaning more (Schloss et al., 2018). A blue-gray-red diverging scale with a neutral gray midpoint encodes growth vs. decline. I replaced the default viridis and rainbow-style palettes from my exploratory plots, because a single-hue ramp reads more intuitively as “more vs. less” (Liu & Heer, 2018).\nHeadings state the finding; chart titles say what is plotted. Each section heading is a sentence with the finding, a one-line box above the chart says why the chart is there, and the chart’s own title and subtitle say exactly what is plotted and how to read it. Text such as titles plays a large role in what people remember and understand from a visualization (Borkin et al., 2015).\nPosition first. The comparisons that matter most (trend, before vs. after, monthly share) use position on a common scale. That is the most accurate channel in graphical perception experiments (Heer & Bostock, 2010). Color is saved for the heatmaps, where the goal is to see an overall pattern.\nHonest axes. Where an axis does not start at zero (Figure 1), the subtitle says so and the annotations give the real percentages (Pandey et al., 2015; Witt, 2019). Figure 4 uses a log scale and says so in both the subtitle and the axis title.\nPlot types. The ten figures use seven types, with no type used more than twice: line chart (1, 10), heatmap (2, 9), bar chart (ranked bar chart in 3, diverging bar chart in 8), dumbbell plot (4), box plot with jittered points (5), tile-grid map with sparklines (6), and interval (point-range) plot (7). Together they cover trends (1, 2, 10), comparisons (3, 4, 5, 6, 8), uncertainty (5, 7) and annotation and direct labels (1, 3, 4, 7, 8).\nAccessibility. Every figure has descriptive alt text. Key values are labeled directly so no reader depends on color alone, and the blue and orange pair stays distinguishable for the most common forms of color blindness."
+    "text": "Design system\nAll ten figures share one theme (src/functions/theme_parks.R) so the site reads as one piece:\n\nColor has one job per chart. Green shows how much (a single light-to-dark ramp, where darker means more; Schloss et al., 2018), gold is the one highlight (the Smokies in Figure 3, the 2020 closures in Figure 2), gray is context, and a purple-gray-green scale shows decline vs. growth (Figures 4, 6, 8, 10). Single-hue ramps replaced the default viridis and rainbow palettes from my exploration because they read more naturally as “more vs. less” (Liu & Heer, 2018). Every chart also has a dark-mode version drawn from the same theme, where brighter means more.\nHeadings state the finding; chart titles say what is plotted. Each section heading is a sentence with the finding, a one-line box above the chart says why the chart is there, and the chart’s own title and subtitle say exactly what is plotted and how to read it. Text such as titles plays a large role in what people remember and understand from a visualization (Borkin et al., 2015).\nPosition first. The comparisons that matter most (trend, before vs. after, monthly share) use position on a common scale. That is the most accurate channel in graphical perception experiments (Heer & Bostock, 2010). Color is saved for the heatmaps, where the goal is to see an overall pattern, and for repeating the size of a change.\nHonest axes. Where an axis does not start at zero (Figure 1), the subtitle says so and the annotations give the real percentages (Pandey et al., 2015; Witt, 2019). Figure 4 uses a log scale and says so in both the subtitle and the axis title.\nPlot types. The ten figures use eight types, with no type used more than twice: line chart (1), heatmap (2, 9), bar chart (ranked bar chart in 3, diverging bar chart in 8), dumbbell plot (4), box plot with jittered points (5), tile-grid map with sparklines (6), interval (point-range) plot (7), and small-multiple area charts (10). Together they cover trends (1, 2, 10), comparisons (3, 4, 5, 6, 8), uncertainty (5, 7) and annotation and direct labels (1, 3, 4, 7, 8).\nAccessibility. Every figure has a Static tab with the plain image and a full text description (alt text). The decline vs. growth scale uses purple and green (a PRGn-style pair) instead of red and green, so it stays distinguishable for the common forms of color blindness, and the direction of every change is also shown by position (left or right of zero, above or below 100%) and by labels or hover text.\nInteractivity. Each figure opens on an Interactive tab. Hovering works the same way on every chart: the item under the cursor stays solid, everything else fades, and a tooltip gives the exact numbers. In Figure 6 the legend keys are interactive, in Figure 7 the period labels are, and in Figures 4, 9 and 10 hovering any piece of a row or panel highlights the whole park or group. The Static tab shows the saved PNG, which carries its full title, subtitle and labels, so it reads without any hovering."
+  },
+  {
+    "objectID": "pages/project/page01.html#design-choices-by-figure",
+    "href": "pages/project/page01.html#design-choices-by-figure",
+    "title": "Data & Methods",
+    "section": "Design choices by figure",
+    "text": "Design choices by figure\n\nFigure 1: yearly visits\nThe y-axis starts at 50 million instead of 0, because a zero baseline would squash the plateau and the 2013-2016 jump into a nearly flat line. Cutting an axis can exaggerate change (Pandey et al., 2015), so the subtitle says the axis is cut and the notes give the real percentages. Witt (2019) found that tighter axis ranges help viewers judge effect sizes, which supports zooming in.\n\n\nFigure 2: calendar heatmap\nThe heatmap puts the two time scales (year and season) on two axes so both are visible at once, and readers can take in a whole region of tiles at a glance (Szafir et al., 2016). The single green scale follows the “dark-is-more” expectation people have on a light background (Schloss et al., 2018) and avoids rainbow scales, which perform poorly in colormap studies (Liu & Heer, 2018).\n\n\nFigure 3: the most-visited parks\nA ranked bar chart is the simplest accurate way to compare a handful of amounts, because bar length on a common baseline is easy to judge (Heer & Bostock, 2010). Only the Smokies are colored (gold), so the eye goes straight to the outlier.\n\n\nFigure 4: who grew the most\nA dumbbell shows before, after and change in one mark. The log scale makes equal lengths mean equal percent growth, so the Smokies (12 million visits) don’t dwarf everything else, and the labeled percentages mean nobody has to decode the log scale. Five-year averages smooth out single bad years such as fires or shutdowns.\n\n\nFigure 5: growth by type of park\nAn average would hide the spread within each type, so the chart shows every unit on top of a box plot. The spread is a form of uncertainty: it tells you how much to trust the median as a description of any one park. Each row label gives the median and the number of units behind it.\n\n\nFigure 6: growth by state\nA tile grid gives every state the same space, where a normal map would let Alaska and Texas fill the page and hide Rhode Island. The diverging scale has a neutral gray middle, so “no change” fades back and the eye goes to the extremes. Only units that reported every year from 1990 to 2025 count, so a new park doesn’t look like growth; some states have only one or two such units, so their color reflects a single site.\n\n\nFigure 7: the summer share\nThis is the uncertainty plot: each point averages about ten years, and showing its interval lets readers judge whether a difference is bigger than normal year-to-year noise. Correll and Gleicher (2014) showed that how an interval is drawn changes how people read it, so I used plain point-and-interval marks instead of bars with error bars. Gray is the past (context) and green is now (subject).\n\n\nFigure 8: change in summer share by park\nPlotting the change itself leaves one thing to judge for each park, left or right of zero on a shared scale, which is the most accurate way people compare values (Heer & Bostock, 2010). Sorting the bars lets the eye count how many parks went each way.\n\n\nFigure 9: every park’s season\nRaw counts would turn the chart into a ranking of park size, so scaling each row makes the shape of the season the only thing being compared. Parks are grouped by their peak month and sorted by when their season centers and how concentrated it is, so similar parks sit together. This was the hardest figure to get right: my first version put year-round parks such as American Samoa at the top and bottom, where they looked extreme, and splitting the parks into labeled groups fixed that.\n\n\nFigure 10: recovery after 2020\nComparing each month to the same month in 2019 removes seasonality, which would otherwise swamp the recovery (see Figure 9). Small multiples on a shared y-axis keep the five groups from tangling, and filling the gap to 100% turns “how far from normal, and for how long” into an area you can compare at a glance. The panels run from fastest to slowest recovery, so the message reads left to right."
   },
   {
     "objectID": "pages/project/page01.html#from-exploration-to-final-figures",
     "href": "pages/project/page01.html#from-exploration-to-final-figures",
     "title": "Data & Methods",
     "section": "From exploration to final figures",
-    "text": "From exploration to final figures\nMy first round of exploratory plots (in src/explore_park_visits.R) used default ggplot styling: a viridis heatmap by region, a stacked area chart of park-group shares, and a scatterplot of summer share against park size. They showed that seasonality and the post-2013 jump were the most interesting patterns. The final figures change the design in four ways:\n\nNational totals moved from region-level to park-level views.\nStacked areas, which are hard to compare except on the bottom layer, became separate lines and small multiples.\nRainbow-like palettes became single-purpose colors.\nEvery chart got a plain title that says what is plotted, a section heading that states its finding, and annotations that explain the key points."
+    "text": "From exploration to final figures\nMy first round of exploratory plots (in src/explore_park_visits.R) used default ggplot styling: a viridis heatmap by region, a stacked area chart of park-group shares, and a scatterplot of summer share against park size. They showed that seasonality and the post-2013 jump were the most interesting patterns. The final figures change the design in four ways:\n\nNational totals moved from region-level to park-level views.\nStacked areas, which are hard to compare except on the bottom layer, became separate lines and small multiples.\nRainbow-like palettes became single-purpose colors.\nEvery chart got a plain title that says what is plotted, a section heading that states its finding, and annotations that explain the key points. In the last round every chart also became interactive."
   },
   {
     "objectID": "pages/project/page01.html#reproducing-the-site",
     "href": "pages/project/page01.html#reproducing-the-site",
     "title": "Data & Methods",
     "section": "Reproducing the site",
-    "text": "Reproducing the site\n\nOpen bio-and-project-site.Rproj in RStudio.\nMake sure pages/project/data/park_visits_irma_nps_gov.Rds exists. The cleaning script reads it.\nRender the site (quarto render, or Build &gt; Render Website). index.qmd sources every src/plots/fig*.R script, which rebuilds the cleaned data if needed and saves each figure to pages/project/figs/.\n\nPackages: here, dplyr, tidyr, ggplot2, scales, ggrepel, ragg.\nAll figure code is in pages/project/src/plots/ (one script per figure, fig01_...R to fig10_...R, plus 00_setup.R), and the shared theme is in pages/project/src/functions/theme_parks.R."
+    "text": "Reproducing the site\n\nOpen bio-and-project-site.Rproj in RStudio.\nMake sure pages/project/data/park_visits_irma_nps_gov.Rds exists. The cleaning script reads it.\nRender the site (quarto render, or Build &gt; Render Website). index.qmd sources every src/plots/fig*.R script, which rebuilds the cleaned data if needed and saves each figure to pages/project/figs/. Each script runs twice, once with the light palette (saved as the PNG) and once with the dark palette for the site’s dark mode.\n\nRequires R 4.1 or newer (the code uses the native pipe |&gt;). Packages: here, dplyr, tidyr, ggplot2, scales, ggrepel, ragg, ggiraph, htmlwidgets, htmltools, jsonlite and knitr.\nAll figure code is in pages/project/src/plots/ (one script per figure, fig01_...R to fig10_...R, plus 00_setup.R), and the shared theme is in pages/project/src/functions/theme_parks.R."
   },
   {
     "objectID": "pages/project/page01.html#references",
@@ -54,173 +355,5 @@
     "title": "Data & Methods",
     "section": "References",
     "text": "References\nBorkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., & Oliva, A. (2015). Beyond memorability: Visualization recognition and recall. IEEE Transactions on Visualization and Computer Graphics, 22(1), 519-528.\nCorrell, M., & Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. IEEE Transactions on Visualization and Computer Graphics, 20(12), 2142-2151.\nHeer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 203-212.\nLiu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, 1-12.\nNational Park Service. (2025). Visitor Use Statistics [Data set]. Integrated Resource Management Applications. https://irma.nps.gov/Stats/\nPandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems, 1469-1478.\nSchloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., & Wang, A. S. (2018). Mapping color to meaning in colormap data visualizations. IEEE Transactions on Visualization and Computer Graphics, 25(1), 810-819.\nSzafir, D. A., Haroz, S., Gleicher, M., & Franconeri, S. (2016). Four types of ensemble coding in data visualizations. Journal of Vision, 16(5), 11.\nWitt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. Meta-Psychology, 3."
-  },
-  {
-    "objectID": "pages/project/ai-usage.html",
-    "href": "pages/project/ai-usage.html",
-    "title": "AI Usage",
-    "section": "",
-    "text": "I collaborated with several AI models during this project, mainly Claude (Anthropic), as a coding and writing partner. Together we cleaned the data, wrote and revised the R code for each figure, tested design options, and drafted the explanations. I chose the questions, decided which charts and findings to keep, checked the results against the data, and rewrote the explanations in my own words. This page is a running log of what we did together, and I update it as the project changes."
-  },
-  {
-    "objectID": "pages/project/ai-usage.html#cleaning-and-organizing-the-data",
-    "href": "pages/project/ai-usage.html#cleaning-and-organizing-the-data",
-    "title": "AI Usage",
-    "section": "Cleaning and organizing the data",
-    "text": "Cleaning and organizing the data\n\nWalking through the raw data. We first checked the raw file (190,444 rows, one park unit per month, 1980-2025) for problems before making any charts.\nWhat we found and fixed:\n\nOne unit (Salem Maritime) appears under two names after it was renamed. We merged it into one series.\nFour months have negative visit counts, which are NPS corrections. We flagged them and set them to 0.\n19 values are missing in the overnight-stays column. No figure uses that column, so we left it as is.\nThe number of units reporting grows from 275 in 1980 to 400 in 2025. We added a flag for units reporting since 1980, and for the state map we kept only units that reported every year from 1990 to 2025, so newly opened parks don’t look like growth.\n\nNational Parks vs. everything else. The data covers about 400 NPS “units,” but only 63 are officially National Parks. We separated those 63 from the monuments, historic sites, seashores and other units, and grouped the 20 unit types into 5 groups so the types could be compared.\nBuilding views to explore. We made monthly and yearly summary files so we could look at yearly totals, individual parks, the season within each year, growth over time, and changes by state."
-  },
-  {
-    "objectID": "pages/project/ai-usage.html#design-choices-across-all-figures",
-    "href": "pages/project/ai-usage.html#design-choices-across-all-figures",
-    "title": "AI Usage",
-    "section": "Design choices across all figures",
-    "text": "Design choices across all figures\n\nOne color system. Blue for the main data, orange for the one thing to notice, gray for context, and a red-to-blue scale for growth vs. decline. The colors were chosen with colorblind readers in mind.\nTitles, boxes and headings. At first each chart’s title stated its finding, which repeated the section heading. We restructured it: the section heading states the finding, a one-line box above the chart explains why the chart is there, and the chart’s own title and subtitle say exactly what is plotted. Later I rewrote the section headings in my own words, several as questions, and changed every box to start with “This graph shows…”.\nClean backgrounds. We removed gridlines that showed through the heatmaps and the state map, and fixed labels that were cut off or overlapping.\nBacking choices with readings. I directed the revisions to each chart, and I used AI models to find published research that supports the design choices. Each reading is cited in the Design choices text where it applies. Borkin et al. (2015), which found that titles strongly shape what people remember from a chart, supports the clear titles and headings."
-  },
-  {
-    "objectID": "pages/project/ai-usage.html#figure-by-figure",
-    "href": "pages/project/ai-usage.html#figure-by-figure",
-    "title": "AI Usage",
-    "section": "Figure by figure",
-    "text": "Figure by figure\nFigure 1: Yearly visits. The starting point: how many people visit National Parks each year, and how that has changed.\n\nStarted the y-axis at 50 million so the 27-year plateau and the 2013-2016 jump are visible, and said so in the subtitle.\nAdded a gray band for the plateau years and labeled the key years (the jump, the 2020 drop, the 2024 record) with real percentages.\nFixed a mismatch where the text called it the “2014 jump” while the chart showed 2013-2016, and shortened the chart subtitle.\nBacked by Pandey et al. (2015) and Witt (2019), which support starting the y-axis at 50 million.\n\nFigure 2: Month-by-month heatmap. To see whether the trend from Figure 1 is spread across the year or concentrated in certain seasons.\n\nUsed a single blue scale from light to dark instead of a rainbow palette, so darker always means more visits.\nOutlined the April-May 2020 closures in orange.\nShortened the chart subtitle and tightened the design explanation.\nBacked by Szafir et al. (2016) for reading the heatmap at a glance, and Schloss et al. (2018) and Liu & Heer (2018) for the light-to-dark blue scale.\n\nFigure 3: The most-visited parks. To find the “shining stars” that take the biggest share of visits.\n\nHighlighted Great Smoky Mountains in orange and left every other bar gray, so the outlier stands out.\nLabeled values directly on the bars so no one has to read the axis.\nRemoved the in-chart note comparing the Smokies to Zion and Yellowstone, since the text already makes that point.\nBacked by Heer & Bostock (2010), which supports using bar length on a shared baseline.\n\nFigure 4: Who grew the most. Looking at growth in each big park to spot the up-and-coming ones.\n\nUsed a dumbbell chart (before dot, after dot) on a log scale so equal distances mean equal percent growth.\nColored the four Utah parks orange, since they turned out to be a big part of the story.\nReworded the heading to name both periods being compared (2005-09 to 2021-25).\n\nFigure 5: Growth by type of park. Checking whether the boom happened at every kind of park or mainly at National Parks.\n\nShowed every unit as a dot over a box plot, so the spread is visible and not just the average.\nPut each group’s median and number of units in its label, and left out tiny units whose percent changes are too noisy.\nMade the dots slightly more visible and rewrote “How to read it” in plainer language with a worked example (Zion).\n\nFigure 6: Growth by state. Looking at a new variable, geography, to see where in the country park visits grew or shrank.\n\nUsed a tile map so every state gets the same space, with a small trend line inside each square.\nUsed a red-to-blue scale with a gray middle, so growth and decline read as opposites.\nReworded the heading and text so the turning point matches Figure 1.\n\nFigure 7: Is the summer rush shrinking? Figure 2 hinted that the busy season was getting longer, so we tested whether summer’s share of each year’s visits had really dropped.\n\nMade the confidence-interval bars darker so they can be seen even when they are short.\nShortened the explanation inside the chart and moved the reasoning into the text above it.\nSimplified the box and subtitle, and corrected the description of the confidence-interval bars.\nBacked by Correll & Gleicher (2014), which guided how the confidence intervals are drawn.\n\nFigure 8: Is it every park, or just a few? We wanted to know whether the change in Figure 7 was happening at most parks or only at a few big ones.\n\nReplaced the hard-to-read scatterplot with a sorted diverging bar chart of each park’s change in summer share: blue bars to the left for parks that became less summer-heavy, orange bars to the right for the rest.\nBacked by Heer & Bostock (2010), which supports comparing lengths on a shared scale.\n\nFigure 9: Every park’s season. One large chart to see big patterns, especially when each park is busiest, which also shows the best time to visit each one.\n\nOrganized the parks into three groups: year-round parks, parks that peak in winter and spring, and summer parks.\nFixed the sorting after the first version put year-round parks at the top and bottom, where they looked like extreme cases. Within each group, parks are sorted by when their season centers, and summer parks from the mildest peak to the sharpest.\nReviewed the text and the row order (kept sorting by season rather than by state, so similar parks sit together).\n\nFigure 10: Recovery after COVID-19. A focus on one critical event, the 2020 shutdowns, to see how each type of park performed afterward.\n\nCompared each month with the same month in 2019 to remove normal seasonal swings.\nGave each park type its own panel and kept the other types as gray lines behind it for comparison.\nRewrote the text to explain what each panel and line means, and checked the recovery dates against the data (Monuments and History & Memorials recovered around the end of 2021, not 2022)."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Emre Koçer",
-    "section": "",
-    "text": "Hi, I’m Emre. I study Economics and Psychology with a Data Science sequence at Claremont McKenna College (Class of 2027). I’m interested in how people make decisions, and in turning messy data into clear stories that help them make better ones.\nOutside of class I’ve worked on the go-to-market team at an AI startup, sourced deals as a venture capital analyst, and led a research team studying responsible leadership. When I’m not doing that, I’m usually playing chess or basketball, or diving (I’m a scuba instructor)."
-  },
-  {
-    "objectID": "index.html#education",
-    "href": "index.html#education",
-    "title": "Emre Koçer",
-    "section": "Education",
-    "text": "Education\nClaremont McKenna College · Claremont, CA\nB.A. in Economics and Psychology, Data Science Sequence · Expected May 2027"
-  },
-  {
-    "objectID": "index.html#experience",
-    "href": "index.html#experience",
-    "title": "Emre Koçer",
-    "section": "Experience",
-    "text": "Experience\nKravis Leadership Institute, CMC · Research Team Lead · 2023 to present\nUnthread · Go-to-Market Engineer · 2025 to 2026\nTreeo VC · Analyst · 2024 to 2025\nCMC Admission · Tour Guide · 2022 to present"
-  },
-  {
-    "objectID": "index.html#skills",
-    "href": "index.html#skills",
-    "title": "Emre Koçer",
-    "section": "Skills",
-    "text": "Skills\nR, Python, SQL, Tableau · Turkish (native), English (fluent), Spanish (conversational)"
-  },
-  {
-    "objectID": "now.html",
-    "href": "now.html",
-    "title": "Now",
-    "section": "",
-    "text": "What I’m focused on right now. Last updated November 2026."
-  },
-  {
-    "objectID": "now.html#building",
-    "href": "now.html#building",
-    "title": "Now",
-    "section": "Building",
-    "text": "Building\n\nThis website. I’m finishing 45 Years of National Park Visits, a data visualization project for PSYC167 Data Visualization. It looks at how National Park visits went from a 27-year plateau to record highs, and why the summer rush is fading."
-  },
-  {
-    "objectID": "now.html#studying",
-    "href": "now.html#studying",
-    "title": "Now",
-    "section": "Studying",
-    "text": "Studying\n\nData visualization and perception. How the way a chart is designed changes what people see in it, from color scales to cut-off axes."
-  },
-  {
-    "objectID": "now.html#working-on",
-    "href": "now.html#working-on",
-    "title": "Now",
-    "section": "Working on",
-    "text": "Working on\n\nLeading the research team at the Kravis Leadership Institute, building a framework for responsible leadership in tech.\nPlanning my senior year, including thesis work for Spring 2027.\n\n\nMy Project page · Go back home"
-  },
-  {
-    "objectID": "pages/project/index.html",
-    "href": "pages/project/index.html",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "",
-    "text": "The National Park Service data set counts the visitors to every one of its park units, each month. This project dives deeper into the data from 1980 through 2025 (190,444 park-months across ~ 400 units) to answer these four questions:\nMost graphs in this study focus on the true 63 units officially named “National Park” (such as Yellowstone, Zion, Great Smoky Mountains), since that is what most people mean by “national parks.” However, Figures 5, 6 and 10 use all 400 NPS units. The Data & Methods page explains the data, the cleaning steps, and the design choices."
-  },
-  {
-    "objectID": "pages/project/index.html#a-27-year-plateau-then-a-virus",
-    "href": "pages/project/index.html#a-27-year-plateau-then-a-virus",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "1. A 27-year plateau, then a virus",
-    "text": "1. A 27-year plateau, then a virus\n\n\n\n\n\n\nThis graph shows total yearly visits to the 63 National Parks from 1980 to 2025.\n\n\n\n\n\n\nFigure 1. Annual recreation visits to the 63 National Parks, 1980-2025.\n\n\nWhat it shows. For 27 years, from 1987 to 2013, National Park visits barely moved. They averaged about 70 million a year and never left the range of 65 to 76 million. Then, in just three years from 2013 to 2016, visits jumped 27%.\nThat jump happened in the run-up to the Park Service’s 2016 centennial, when the NPS ran a huge ad campaign. The 2020 closures erased that gain for one year (a 25% drop), but by 2021 visits were back above 2019, and 2024 set the record at 94.3 million.\nHow to read it. The line is total yearly visits. The gray band marks the plateau years, and the thin line inside is the plateau average. Hollow points mark the four years the annotations refer to.\nDesign choices. The y-axis starts at 50 million instead of 0. A zero baseline would squash the plateau and the 2013-2016 jump into a nearly flat line, which would eliminate the visual purpose of the graph. Cutting an axis can exaggerate change (Pandey et al., 2015), so the subtitle says plainly that the axis is cut, and the annotations give the real percentages so readers don’t have to judge size from slope. Witt (2019) found that axis ranges of about 1.5 standard deviations help viewers judge effect sizes better than full-range axes, which supports zooming in. I used one color for one series and added annotations instead of a legend, so the chart reads as a single story."
-  },
-  {
-    "objectID": "pages/project/index.html#the-attraction-of-the-parks-month-by-month",
-    "href": "pages/project/index.html#the-attraction-of-the-parks-month-by-month",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "2. The attraction of the parks, month by month",
-    "text": "2. The attraction of the parks, month by month\n\n\n\n\n\n\nThis graph shows monthly visits to the 63 National Parks, to see whether the growth came evenly across the year or in certain seasons.\n\n\n\n\n\n\nFigure 2. Monthly visits to the 63 National Parks, every month from January 1980 to December 2025.\n\n\nWhat it shows. This is the same data portrayed in Figure 1, but broken into 552 months. Two patterns stand out. First, summer has always dominated: July and August are the darkest row in every one of the 46 years. Second, since 2014 the dark band has spread outward, and May, September and October now look the way June used to. The April-May 2020 closures stand out as a pale gap.\nHow to read it. Each tile is one month at all 63 parks combined. Read across a row to follow one month over 46 years, or down a column to see one year’s season. Darker blue means more visits.\nDesign choices. The heatmap separates the two time scales (year and season) onto two axes so both are visible at once. Readers can take in the overall “summary” of a region of tiles at a glance, which is the kind of ensemble perception Szafir et al. (2016) describe. The color scale uses a single hue that runs from light to dark. That matches the “dark-is-more” expectation people have for color scales on a light background (Schloss et al., 2018) and avoids the rainbow scales that perform poorly in colormap studies (Liu & Heer, 2018)."
-  },
-  {
-    "objectID": "pages/project/index.html#is-there-one-best-park",
-    "href": "pages/project/index.html#is-there-one-best-park",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "3. Is there one best park?",
-    "text": "3. Is there one best park?\n\n\n\n\n\n\nThis graph shows the 15 most-visited National Parks, ranked by their 2025 visits.\n\n\n\n\n\n\nFigure 3. Recreation visits in 2025 for the 15 most-visited National Parks.\n\n\nWhat it shows. Great Smoky Mountains, on the Tennessee-North Carolina line, had 11.5 million visits in 2025. That is more than Zion and Yellowstone combined, and about one in every eight visits to any National Park. It sits within a day’s drive of much of the eastern U.S. with no entrance fee, so it works more like a giant regional park than a once-in-a-lifetime trip.\nThe 15 parks shown here account for about two-thirds of all National Park visits. The other 48 parks share the remaining third.\nHow to read it. Each bar is one park’s 2025 visits, sorted from most to least, with the exact value at the end of the bar.\nDesign choices. A ranked bar chart is the simplest accurate way to compare a handful of amounts, because bar length on a common baseline is easy to judge (Heer & Bostock, 2010). Only the subject of the chart is colored, and everything else is gray context, so the eye goes straight to the outlier. Values are labeled directly on the bars, so there is no need to read the axis."
-  },
-  {
-    "objectID": "pages/project/index.html#who-grew-the-most-from-2005-09-to-2021-25-four-of-the-top-seven-are-in-utah",
-    "href": "pages/project/index.html#who-grew-the-most-from-2005-09-to-2021-25-four-of-the-top-seven-are-in-utah",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "4. Who grew the most from 2005-09 to 2021-25? Four of the top seven are in Utah",
-    "text": "4. Who grew the most from 2005-09 to 2021-25? Four of the top seven are in Utah\n\n\n\n\n\n\nThis graph shows how much each big National Park grew before and after the boom, to see whether the growth from Figure 1 was shared equally.\n\n\n\n\n\n\nFigure 4. Average yearly visits in 2005-09 versus 2021-25 for every National Park now above 1 million visits per year.\n\n\nWhat it shows. The boom was not shared equally throughout the parks. Out of the 25 National Parks that get more than a million visits a year, the four Utah parks were among the seven fastest-growing: Capitol Reef (+136%), Bryce Canyon (+120%), Zion (+83%) and Arches (+76%).\nJoshua Tree (+131%) and Acadia (+88%) also roughly doubled. Some famous parks, by contrast, barely moved: Grand Canyon grew 7% and Olympic 1%. Gateway Arch, the most urban park on the list, is the only one that shrank (-18%).\nHow to read it. Each row is a park. The gray dot is its average yearly visits in 2005-09 and the colored dot is 2021-25. The longer the bar, the bigger the growth. Five-year averages smooth out single bad years such as fires or shutdowns.\nDesign choices. A dumbbell shows before, after and change in one mark, where two bar charts would make the reader compare across them. The x-axis is logarithmic, so equal lengths mean equal percent growth. That keeps Great Smoky Mountains (12 million visits) from dwarfing everything else. Color is used for one job only: orange picks out Utah and every other park is blue. The labeled percentages are there so no reader has to decode a log scale to get the answer."
-  },
-  {
-    "objectID": "pages/project/index.html#grouping-by-different-kinds-of-parks",
-    "href": "pages/project/index.html#grouping-by-different-kinds-of-parks",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "5. Grouping by different kinds of parks",
-    "text": "5. Grouping by different kinds of parks\n\n\n\n\n\n\nThis graph shows how visits changed for every type of NPS unit, to see whether the growth in Figure 4 happened at all kinds of parks or mostly at National Parks.\n\n\n\n\n\n\nFigure 5. Change in average yearly visits from 2005-09 to 2021-25 for every NPS unit, grouped by type.\n\n\nWhat it shows. Each dot represents one park unit, and the box shows the middle half of units in each group. The typical National Park grew 40% between 2005-09 and 2021-25. The typical historic site or memorial lost 6%. The spread inside each group shows how differently parks of the same type did. Some of the historic sites more than doubled while others lost over 90% of their visitors.\nHow to read it. Each row is one type of place, such as National Parks or History & Memorials. Each dot is one place in that group, positioned by how much its yearly visits changed from 2005-09 to 2021-25. For example, Zion’s dot sits at +83% in the National Parks row. Dots to the right of the 0% line gained visitors, and dots to the left lost them. The box covers the middle half of the places in each row, and the line inside it marks the typical place (the median). A wide box or scattered dots mean places of that type had very different results.\nDesign choices. An average would hide that spread, so the chart shows the whole distribution. The box marks the median and middle 50%, and the jittered dots show every individual unit. That spread is a form of uncertainty: it tells you how much to trust the median as a description of any single park. The groups are sorted by median, and the y-axis labels carry the median and sample size so readers know how many parks each box is based on."
-  },
-  {
-    "objectID": "pages/project/index.html#how-did-yearly-visits-change-by-state",
-    "href": "pages/project/index.html#how-did-yearly-visits-change-by-state",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "6. How did yearly visits change by State?",
-    "text": "6. How did yearly visits change by State?\n\n\n\n\n\n\nThis graph shows how yearly visits to all NPS units changed in each state.\n\n\n\n\n\n\nFigure 6. Tile-grid map of the United States showing the change in visits to all NPS units in each state, with a sparkline of yearly visits from 1990 to 2025.\n\n\nWhat it shows. Zooming out to all NPS units (National Parks plus historic sites, seashores, lakeshores and monuments), growth clusters in states with big outdoor parks: Utah (+89%), Maine (+88%, almost all Acadia), the Great Lakes shorelines of Michigan (+66%) and Wisconsin (+55%), and Florida (+89%, led by Gulf Islands and Big Cypress).\nStates where most units are historic sites tended to lose visitors. In Illinois (-66%), the only unit with complete records is Lincoln Home NHS. In Alabama (-46%), the losses come mainly from Tuskegee Institute NHS. The sparklines also show when each state changed: Utah’s line is flat until about 2013 and then climbs steeply, the same turning point as in Figure 1.\nHow to read it. Each square is a state, placed roughly where it sits on a real map. The color is the change in yearly visits from 2005-09 to 2021-25: blue is growth, red is decline, and gray is no change. The small line is that state’s yearly visits from 1990 to 2025, scaled to the state’s own minimum and maximum, so it shows the shape of the trend and not its size.\nDesign choices. On a normal choropleth, Alaska and Texas would take up much of the page and Rhode Island would be invisible. A tile grid gives every state the same space. The diverging color scale has two opposite hues with a neutral gray middle, so “no change” reads as nothing and the eye goes straight to the extremes. Only units that reported every year from 1990 to 2025 are counted. Without that rule, a state that opened a new park would look like it grew. One caveat is that some states have only one or two units, so their color reflects a single site."
-  },
-  {
-    "objectID": "pages/project/index.html#the-summer-rush-is-going-away",
-    "href": "pages/project/index.html#the-summer-rush-is-going-away",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "7. The summer rush is going away",
-    "text": "7. The summer rush is going away\n\n\n\n\n\n\nThis graph shows the share of each year’s visits that falls in each month.\n\n\n\n\n\n\nFigure 7. Share of each year’s National Park visits falling in each month, 1980-89 vs. 2016-25, with 95% confidence intervals.\n\n\nWhat it shows. In the 1980s, 36% of a year’s National Park visits happened in July and August. In the last decade, that fell to 29%, and spring and fall picked up the difference. The bars show how confident we can be in each average.\nIn July and August, the two periods’ bars don’t come close to overlapping, so this is a real shift and not a few unusual years. The parks are still busier overall, but the busiest weeks now carry a smaller share of the load.\nHow to read it. For each month, the gray point is the 1980s average share and the blue point is 2016-25. The vertical bar through each point is its 95% confidence interval. 2020 is left out because the closures distort it.\nDesign choices. This is the uncertainty plot. Each point is an average over about ten years, and the bar is a 95% confidence interval for that average. Showing the interval, and not just the point, lets readers judge whether a difference is bigger than normal year-to-year noise. Correll and Gleicher (2014) showed that how an interval is drawn changes how people read it. I used plain point-and-interval marks, which avoid the bias that bar charts with error bars create. Gray is the past (context), and blue is now (subject)."
-  },
-  {
-    "objectID": "pages/project/index.html#people-are-starting-to-visit-parks-not-just-in-the-summer.",
-    "href": "pages/project/index.html#people-are-starting-to-visit-parks-not-just-in-the-summer.",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "8. People are starting to visit parks, not just in the summer.",
-    "text": "8. People are starting to visit parks, not just in the summer.\n\n\n\n\n\n\nThis graph shows how much each park’s summer share changed, to see whether the change in Figure 7 happened at a few big parks or nearly everywhere.\n\n\n\n\n\n\nFigure 8. Change in each National Park’s share of visits that fall in June-August, 2005-09 to 2021-25.\n\n\nWhat it shows. 43 of the 56 parks now get a smaller share of their visitors in June-August than they did in 2005-09. The biggest drops are at Yellowstone and Petrified Forest (about 11 points each), and the change reaches from Alaska (Glacier Bay, Denali) to the Rockies (Rocky Mountain, Glacier) to Utah (Capitol Reef, Bryce Canyon, Zion, Arches).\nOnly 13 parks went the other way, most of them by less than 3 points; Everglades (+6) is the one clear exception. This is a system-wide change in how Americans use their parks.\nHow to read it. Each bar is one park. A blue bar to the left of zero means the park now gets a smaller share of its yearly visits in June-August than it did in 2005-09. An orange bar to the right means a larger share. For example, Yellowstone got 69% of its visits in summer in 2005-09 and 58% in 2021-25, so its bar reaches about -11 points.\nDesign choices. Plotting the change itself leaves one thing to judge for each park: left or right of zero, measured on a shared scale, which is the most accurate way people compare values (Heer & Bostock, 2010). Sorting the bars lets the eye count how many parks went each way, and every park is labeled by name. Color carries one message (blue = smaller summer share now). The change is in percentage points, so a park going from 40% to 30% reads as -10 points.\nMy first version was a scatterplot of each park’s summer share in 2005-09 against 2021-25, with a 45-degree “no change” line. It was accurate but hard to read because the points sat close to the line, and the small shifts were hard to see."
-  },
-  {
-    "objectID": "pages/project/index.html#every-park-has-its-own-season",
-    "href": "pages/project/index.html#every-park-has-its-own-season",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "9. Every park has its own season",
-    "text": "9. Every park has its own season\n\n\n\n\n\n\nThis graph shows each National Park’s monthly pattern, to see how much the seasons differ from park to park.\n\n\n\n\n\n\nFigure 9. Visits by month for all 63 National Parks, each row scaled to that park’s busiest month.\n\n\nWhat it shows. The national totals hide very different parks. Each row here is a park’s “seasonal fingerprint.” Four parks get about the same number of visitors all year: three in the tropics, plus Death Valley. Eleven parks, mostly in the desert Southwest and Florida, peak in winter and spring, when the weather is bearable. In Joshua Tree, only 15% of visits come in June through August. The other 48 parks peak in summer, but to very different degrees. At Grand Canyon or Great Smoky Mountains, visitors come in every season. At Katmai in Alaska, 83% of the year’s visits fall in June, July and August.\nHow to read it. Each row is scaled to its own busiest month. The darkest tile is that park’s peak, and white means almost nobody comes. That scaling makes Kobuk Valley (a few thousand visitors) and Great Smoky Mountains (over 12 million) comparable. Parks in the summer group are sorted from the mildest peak to the sharpest.\nDesign choices. Plotting raw counts would turn the chart into a ranking of park size and hide the seasonality. Scaling each row makes shape the only thing being compared. Rows are sorted by a statistic (the circular mean month and how concentrated visits are around it) instead of alphabetically, so similar parks sit next to each other and clusters appear on their own. This was the hardest figure to get right: my first version sorted only by the average month, which put year-round parks such as American Samoa at the top and bottom, where they looked like extreme cases. Splitting parks into three labeled groups fixed that."
-  },
-  {
-    "objectID": "pages/project/index.html#what-happened-after-2020",
-    "href": "pages/project/index.html#what-happened-after-2020",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "10. What happened after 2020?",
-    "text": "10. What happened after 2020?\n\n\n\n\n\n\nThis graph shows, for each type of NPS unit, how monthly visits from 2020 to 2023 compared with the same month in 2019, the last normal year before the closures.\n\n\n\n\n\n\nFigure 10. Monthly visits in 2020-2023 as a percent of the same month in 2019, by type of park unit.\n\n\nWhat it shows. In spring 2020, every type of park lost visitors, but some lost far more than others. At the low point in May 2020, National Parks were down to 38% of their 2019 visits, and Monuments were down to just 16%.\nWhat happened next depended on the kind of place. Outdoor places recovered within months: Recreation & Water was back to normal by July 2020, and National Parks and Parkways, Preserves & Trails by October 2020. Some even ran above 2019 as people looked for safe things to do outside. Monuments and History & Memorials, which depend on visitor centers, tours, indoor exhibits and city tourists, averaged only 66% and 77% of normal in 2021 and did not get back to 2019 levels until around the end of 2021.\nHow to read it. There are five small charts, one for each type of NPS unit, named at the top of each panel. Recreation & Water includes recreation areas, seashores, lakeshores and rivers; History & Memorials includes historic sites, battlefields and memorials. In each panel, the thick blue line is that panel’s group, and the thin gray lines are the other four groups, repeated so you can compare. The height of the line is that month’s visits as a percent of the same month in 2019. The dark horizontal line at 100% means “back to normal”: above it, more visitors than in 2019; below it, fewer. For example, 50% in May 2020 would mean half as many visits as in May 2019. Lines are 3-month rolling averages, so one rainy or snowy month doesn’t dominate.\nDesign choices. Comparing each month to the same month in 2019 removes seasonality, which would otherwise swamp the recovery (Figure 9 shows how strong seasonality is). Small multiples give each group its own panel, so the five lines don’t tangle, and the gray “ghost” lines keep the other groups in view for comparison. Every panel shares the same y-axis so heights can be compared directly. The panels are ordered from fastest to slowest recovery, so the reader sees the message left to right."
-  },
-  {
-    "objectID": "pages/project/index.html#takeaways",
-    "href": "pages/project/index.html#takeaways",
-    "title": "Finding America’s Parks: 45 Years of National Park Visits",
-    "section": "Takeaways",
-    "text": "Takeaways\nThis project set out to explain how Americans use their national parks, and the 45 years of data tell a clear story with three parts.\n\nVisits are at record highs, but the growth is recent and concentrated. Almost all of the gain since 1987 came after 2013. It went mostly to big outdoor parks, led by Utah, Joshua Tree and Acadia, while the typical historic site lost visitors (Figures 1, 3-6).\nThe season is getting longer. In the 1980s, 36% of visits fell in July and August, and today it is 29%. 43 of 56 parks became less summer-heavy, which matters for crowding, staffing, and how parks plan timed-entry systems (Figures 2, 7, 8).\n“National park” covers very different places. Desert parks peak in winter, Alaska parks almost close outside summer, and outdoor parks recovered from the 2020 closures within months while historic sites took until the end of 2021 (Figures 9, 10).\n\nThe broader lesson is that “national park attendance” is not one number. It is a total of very different places with different seasons, different visitors, and different trends. Any plan for managing crowds, such as reservations, shuttles, or staffing, has to start from the specific park and month and not from the national total.\nLimitations. Visit counts are estimates. Parks count in different ways (vehicle counters with multipliers, tickets, trail counters) and sometimes change methods, so small year-to-year changes at a single park should be read with caution. This project describes patterns and does not test why they happened. Explanations such as the centennial or social media are possible reasons, not proven causes.\nData: National Park Service, Integrated Resource Management Applications (IRMA) Visitor Use Statistics, monthly recreation visits 1980-2025. See Data & Methods."
   }
 ]

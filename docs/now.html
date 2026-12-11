@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Now</title>
+<title>Now – Emre Koçer</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -40,10 +40,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-10dd7786abc1801b623b0ffa8c1f2e55.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-63cc97d83f267f06efa78e43c321d919.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-205858505183a50446e718b1fb5e9db4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,9 +75,181 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<meta property="og:title" content="Now – Emre Koçer">
+<meta property="og:description" content="Emre Koçer: Economics and Psychology at Claremont McKenna College. Data visualization, research, and projects.">
+<meta property="og:image" content="https://emrekocer2230.github.io/files/og-image.png">
+<meta property="og:site_name" content="Emre Koçer">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Now – Emre Koçer">
+<meta name="twitter:description" content="Emre Koçer: Economics and Psychology at Claremont McKenna College. Data visualization, research, and projects.">
+<meta name="twitter:image" content="https://emrekocer2230.github.io/files/og-image.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -90,14 +264,6 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Emre Koçer</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./now.html" aria-current="page"> 
-<span class="menu-text">Now</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./files/resume.pdf"> 
-<span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-national-parks-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -118,6 +284,33 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-other-work" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Other Work</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-other-work">    
+        <li>
+    <a class="dropdown-item" href="./thesis.html">
+ <span class="dropdown-text">Senior Thesis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./pages/kli/index.html">
+ <span class="dropdown-text">KLI Leadership Dashboard</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="./now.html" aria-current="page"> 
+<span class="menu-text">Now</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./files/resume.pdf"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#contact"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -133,6 +326,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -144,6 +338,7 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -164,34 +359,134 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>What I’m focused on right now. Last updated November 2026.</em></p>
+<p><em>What I’m focused on right now. Last updated December 2026.</em></p>
+<section id="research" class="level2">
+<h2 class="anchored" data-anchor-id="research">Research</h2>
+<p>I just submitted my senior thesis proposal, <a href="./thesis.html">The Different Identities of Bilinguals</a>. It asks whether the language you remember in changes who stands at the center of your own memories.</p>
+</section>
 <section id="building" class="level2">
 <h2 class="anchored" data-anchor-id="building">Building</h2>
-<ul>
-<li><strong>This website.</strong> I’m finishing <a href="./pages/project/index.html">45 Years of National Park Visits</a>, a data visualization project for PSYC167 Data Visualization. It looks at how National Park visits went from a 27-year plateau to record highs, and why the summer rush is fading.</li>
-</ul>
+<p>This website, including <a href="./pages/project/index.html">45 Years of National Park Visits</a>, my final project for PSYC167 Data Visualization.</p>
 </section>
-<section id="studying" class="level2">
-<h2 class="anchored" data-anchor-id="studying">Studying</h2>
-<ul>
-<li><strong>Data visualization and perception.</strong> How the way a chart is designed changes what people see in it, from color scales to cut-off axes.</li>
-</ul>
+<section id="leading" class="level2">
+<h2 class="anchored" data-anchor-id="leading">Leading</h2>
+<p>A research team at the Kravis Leadership Institute, building a framework for responsible leadership in tech.</p>
 </section>
-<section id="working-on" class="level2">
-<h2 class="anchored" data-anchor-id="working-on">Working on</h2>
-<ul>
-<li><strong>Leading the research team</strong> at the Kravis Leadership Institute, building a framework for responsible leadership in tech.</li>
-<li><strong>Planning my senior year</strong>, including thesis work for Spring 2027.</li>
-</ul>
-<hr>
-<p><a href="./pages/project/index.html">My Project page</a> · <a href="./index.html">Go back home</a></p>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<p>Finishing the fall semester, then my last semester at CMC before graduating in May 2027.</p>
 
 
 </section>
 
 </main> <!-- /main -->
+<script>
+// One shared scroll animation for every page: the top of the page builds in on
+// load, then headings, text, tables (row by row), cards and charts rise in and
+// sharpen as they scroll into view. Plays on every visit. Without JavaScript,
+// or with reduced motion turned on, the page simply appears.
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion-on");
+
+  var sel = ".card-x, .cv section, .scale-bar, h2, h3, h4, p, table, ul, ol, figure, .cell, .html-widget, iframe, .callout";
+  // a figure in a tab (the Static charts) shows at once when its tab opens
+  var skip = "#title-block-header, .navbar, .quarto-title-block, .parks-hero, .home-hero, .nf, .tab-pane figure";
+  var items = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+    if (el.closest(skip)) return false;
+    var parent = el.parentElement && el.parentElement.closest(sel);   // outermost only
+    return !(parent && main.contains(parent));
+  });
+
+  var charts = [], rest = [];
+  items.forEach(function (el) {
+    el.classList.add("reveal");
+    if (el.matches(".cell") && el.querySelector(".html-widget")) { el.classList.add("reveal-chart"); charts.push(el); return; }
+    if (el.matches("figure, .card-x, iframe")) el.classList.add("reveal-chart");
+    if (el.matches("h2")) el.classList.add("reveal-head");
+    if (el.matches("table")) {
+      el.classList.add("reveal-table");
+      Array.prototype.forEach.call(el.querySelectorAll("tbody tr"), function (tr, i) {
+        tr.style.setProperty("--r", (120 + i * 110) + "ms");
+      });
+    }
+    rest.push(el);
+  });
+
+  // reveal what enters together in page order, a short step apart; a table that
+  // arrives with the thesis scale waits for the scale to finish drawing
+  var show = function (entries, io) {
+    var hits = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    hits.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    var scale = hits.some(function (el) { return el.matches(".scale-bar"); });
+    hits.forEach(function (el, i) {
+      var d = Math.min(i * 60, 180);
+      if (scale && el.matches("table")) d = 1700;
+      el.style.setProperty("--d", d + "ms");
+      el.classList.add("is-visible");
+      io.unobserve(el);
+    });
+  };
+  var ioText  = new IntersectionObserver(show, { threshold: 0.12 });
+  var ioChart = new IntersectionObserver(show, { threshold: 0.2 });
+  rest.forEach(function (el) { ioText.observe(el); });
+  charts.forEach(function (el) { ioChart.observe(el); });
+});
+</script>
+<script>
+// Light/dark switch. Quarto's own toggle does the switching and remembers the
+// choice; this restyles it (sun in light mode, moon in dark mode), gives it a
+// clear label, and moves it next to the GitHub and LinkedIn icons.
+document.addEventListener("DOMContentLoaded", function () {
+  var t = document.querySelector(".quarto-color-scheme-toggle");
+  if (!t) return;
+  var svg = function (cls, body) {
+    return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  };
+  t.classList.add("mode-switch");
+  t.classList.remove("px-1");
+  t.innerHTML = '<span class="icons">' +
+    svg("sun", '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>') +
+    svg("moon", '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>') + '</span>';
+  var label = function () {
+    var dark = document.body.classList.contains("quarto-dark");
+    var text = dark ? "Switch to light mode" : "Switch to dark mode";
+    t.setAttribute("aria-label", text); t.setAttribute("title", text);
+  };
+  label();
+  new MutationObserver(label).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  // wide screens: first item of the right-hand icon group; narrow: stays in the top bar
+  var right = document.querySelector("#navbarCollapse .navbar-nav.ms-auto");
+  var home = t.parentElement, li = document.createElement("li");
+  li.className = "nav-item mode-li";
+  var place = function (wide) {
+    if (wide && right) { li.appendChild(t); right.insertBefore(li, right.firstChild); }
+    else { home.insertBefore(t, home.firstChild); if (li.parentNode) li.parentNode.removeChild(li); }
+  };
+  var mq = window.matchMedia("(min-width: 992px)");
+  place(mq.matches);
+  mq.addEventListener("change", function (e) { place(e.matches); });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -263,7 +558,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/emrekocer2230\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -594,13 +889,29 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Emre Koçer</p>
+</div>   
     <div class="nav-footer-center">
-<p>Emre Koçer · Claremont McKenna College · Built with R and Quarto</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/emrekocer2230">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/emre-kocer">
+<p>LinkedIn</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./files/resume.pdf">
+<p>Resume</p>
+</a>
+  </li>  
+</ul>
     </div>
   </div>
 </footer>
