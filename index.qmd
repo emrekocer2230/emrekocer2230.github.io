@@ -76,7 +76,7 @@ image: /files/og-image.png
 
 # Emre Koçer {.unnumbered .unlisted}
 
-I study how people make decisions, and I like turning messy data into clear stories. I've worked on a go-to-market team at an AI startup and as a VC analyst, and I've been leading a research team studying perceptions of responsible leadership. I also play chess and basketball.
+I study how people make decisions, and I like turning messy data into clear stories. I've worked on a go-to-market team at an AI startup and as a VC analyst, and I've been leading a research team studying perceptions of responsible leadership. I also play chess and [basketball](https://www.hudl.com/v/2KCLPy){.quiet-link target="_blank" rel="noopener"}.
 
 [[LinkedIn](https://www.linkedin.com/in/emre-kocer) · [GitHub](https://github.com/emrekocer2230) · [Resume](files/resume.pdf) · [See my work ↓](#work)]{.about-links}
 

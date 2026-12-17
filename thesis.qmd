@@ -4,7 +4,28 @@ subtitle: "Senior Thesis in Psychology · Claremont McKenna College · Fall 2026
 author: "Emre Koçer"
 toc: true
 toc-title: "On this page"
+body-classes: thesis-page
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
+
+```{r}
+#| label: setup
+#| include: false
+
+# The four charts below are redrawn from the thesis PDF (figures 2, 3, 6 and 8)
+# by the scripts in pages/thesis/src/plots/, in the thesis's own colors. Each
+# is shown as an interactive chart and as the static png, the same way as on
+# the National Parks page.
+source(here::here("pages", "project", "src", "functions", "interactive_figs.R"))
+figs <- run_figure_scripts(here::here("pages", "thesis", "src", "plots"))
+
+show_fig <- function(id, w, h) {
+  interactive_fig(figs$light[[id]], figs$dark[[id]], w, h, number = as.integer(substr(id, 4, 5)))
+}
+```
 
 [Read the full thesis (PDF)](files/kocer-senior-thesis.pdf)
 
@@ -20,6 +41,20 @@ Two models give different answers:
 - **The self-memory system** (Conway & Pleydell-Pearce, 2000), together with cultural frame switching (Hong et al., 2000). Memories are rebuilt around the self that is active when you recall them. Each language brings back a different cultural self, so the *same* memory can be told with more focus on "I" or on "we." This is the model I test.
 
 Earlier work with Russian-English bilinguals (Marian & Neisser, 2000; Marian & Kaushanskaya, 2004) found that language shaped both which memories were recalled and how they were told. But because each memory was only told in one language, both models could explain the results. My three experiments are built to pull them apart.
+
+
+:::: {.panel-tabset .fig-frame}
+### Interactive
+
+```{r}
+#| label: widget-02
+show_fig("fig02", 7, 5)
+```
+
+### Static
+
+![Thesis Figure 2. Memories retrieved by interview language in Marian and Neisser (2000), Experiment 1. Data from Marian and Neisser (2000).](pages/thesis/figs/fig02-marian-neisser.png){#thesis-figure-02 fig-alt="Line chart of the average number of memories retrieved out of 8 prompts, for Russian-period and English-period memories. In the Russian interview, participants retrieved 5.15 Russian-period memories and 1.30 English-period memories. In the English interview, they retrieved 2.85 Russian-period and 3.35 English-period memories. The two lines cross: each interview language drew out more memories from the part of life lived in that language, and the effect was stronger for Russian."}
+::::
 
 ## How the self is measured
 
@@ -55,17 +90,59 @@ A lower number means a more self-focused memory; a higher number means a more gr
 
 Prediction: the same memory gets a higher, more group-focused rating when told in Russian, and the gap is biggest for memories from Russia. If encoding specificity is enough, there should be no difference at all. This is the head-to-head test of the two models.
 
+
+:::: {.panel-tabset .fig-frame}
+### Interactive
+
+```{r}
+#| label: widget-03
+show_fig("fig03", 9, 5)
+```
+
+### Static
+
+![Thesis Figure 3. Predicted main agent ratings in Experiment 1 under encoding specificity and the self-memory system. Predicted pattern, not data. Higher ratings mean the self is less central.](pages/thesis/figs/fig03-exp1-predicted.png){#thesis-figure-03 fig-alt="Two side-by-side line charts of predicted main agent ratings, from more self-focused at the bottom to more others-focused at the top, for memories from life in Russia and from life in the U.S. This is a predicted pattern, not data. Left panel, encoding specificity: the Russian and English tellings get the same rating, so the two lines overlap, and memories from Russia are rated higher than memories from the U.S. Right panel, the self-memory system: memories told in Russian are rated higher than the same memories told in English, and the gap is larger for memories from Russia than for memories from the U.S."}
+::::
+
 ## Experiment 2: Does it matter how you learned English?
 
 200 Turkish-English bilinguals in the U.S., all raised in Turkey. Half learned English online as teenagers in Turkey; half learned it by immersion after moving. Both groups tell memories from their teenage years in Turkey, once in Turkish and once in English.
 
 Prediction: the language shift is larger for immersion learners, because their English self was built in a different life. For online learners, English was already part of their teenage life in Turkey.
 
+
+:::: {.panel-tabset .fig-frame}
+### Interactive
+
+```{r}
+#| label: widget-06
+show_fig("fig06", 7, 5)
+```
+
+### Static
+
+![Thesis Figure 6. Predicted main agent ratings in Experiment 2. Predicted pattern, not data. The online group is predicted to show a smaller gap between Turkish and English than the immersion group.](pages/thesis/figs/fig06-exp2-predicted.png){#thesis-figure-06 fig-alt="Line chart of predicted main agent ratings for two groups of Turkish-English bilinguals: those who learned English online before moving and those who learned it by immersion after moving. This is a predicted pattern, not data. Memories told in Turkish get the same, fairly others-focused rating in both groups. Memories told in English are rated lower, more self-focused, and lowest for the immersion group, so the gap between Turkish and English is smaller for online learners than for immersion learners."}
+::::
+
 ## Experiment 3: Bilinguals who never moved
 
 400 people at five sites (Thailand, Mexico, Türkiye, Poland, Italy) who have never lived in an English-speaking country: a pre-internet generation (45 to 60) and a social media generation (18 to 25). They do the same two-language recall, and report their daily hours of English used online.
 
 Prediction: a smaller version of the shift appears for the social media generation and grows with daily online English, showing that online life can build part of an English-linked self without moving abroad.
+
+
+:::: {.panel-tabset .fig-frame}
+### Interactive
+
+```{r}
+#| label: widget-08
+show_fig("fig08", 7.5, 5)
+```
+
+### Static
+
+![Thesis Figure 8. Predicted language shift by daily online English use and generation in Experiment 3. Predicted trends, not data. The language shift is the home-language rating minus the English rating for the same memories.](pages/thesis/figs/fig08-exp3-predicted.png){#thesis-figure-08 fig-alt="Line chart of the predicted language shift, from no shift to a larger shift, against daily English use online, from little to a lot. These are predicted trends, not data. Both generations start near no shift. The line for the social media generation (18 to 25) rises steeply as online English use grows, while the line for the pre-internet generation (45 to 60) rises only slightly."}
+::::
 
 ## Why it matters
 

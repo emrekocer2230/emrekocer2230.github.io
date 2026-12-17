@@ -93,3 +93,8 @@ body:has(.home) #quarto-header.headroom--not-top .navbar { background: rgba(15, 
 .fig-frame .nav-tabs { border-bottom-color: rgba(255,255,255,.1); }
 .fig-frame .nav-tabs .nav-link { color: $d-muted; }
 .fig-frame .nav-tabs .nav-link.active { color: $d-cream; border-bottom-color: #7fc4a4; }
+main a.quiet-link { color: inherit; }
+main a.quiet-link:hover, main a.quiet-link:focus-visible { color: $d-green; }
+.thesis-page .panel-tabset.fig-frame { background: $d-surface; color: $d-cream; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px -12px rgba(0,0,0,.5); }
+.thesis-page .panel-tabset.fig-frame:hover { box-shadow: 0 0 0 1px rgba(127,196,164,.6), 0 8px 24px -12px rgba(0,0,0,.55); }
+.thesis-page .fig-frame figcaption { color: $d-muted; border-top-color: rgba(255,255,255,.1); }

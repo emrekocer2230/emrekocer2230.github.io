@@ -18,85 +18,16 @@ execute:
 # sources 00_setup.R (libraries, theme, cleaned data), builds one plot (p) and
 # saves it as a png in pages/project/figs/ with save_plot_as_png().
 # This page shows each figure twice: as an interactive chart (ggiraph) and as
-# the static png.
-library(ggiraph)
+# the static png. The helpers are in src/functions/interactive_figs.R.
+source(here::here("pages", "project", "src", "functions", "interactive_figs.R"))
 plot_dir <- here::here("pages", "project", "src", "plots")
-source(here::here("pages", "project", "src", "functions", "theme_parks.R"))
-```
-
-```{r}
-#| label: make-figures
-#| include: false
-
-# Run every figure script twice and keep its plot:
-#   figs       light palette (this run also saves the png)
-#   figs_dark  dark palette for the site's dark mode (options(parks.dark = TRUE);
-#              the save_plot_as_png() line is skipped, so the pngs stay light)
-figs      <- list()
-figs_dark <- list()
-for (f in list.files(plot_dir, pattern = "^fig[0-9]{2}_.*\\.R$", full.names = TRUE)) {
-  id <- substr(basename(f), 1, 5)
-
-  env <- new.env()
-  source(f, local = env)
-  figs[[id]] <- env$p
-
-  code <- readLines(f)
-  code <- code[!grepl("^\\s*save_plot_as_png\\(", code)]
-  env_dark <- new.env()
-  options(parks.dark = TRUE)
-  eval(parse(text = code), envir = env_dark)
-  options(parks.dark = FALSE)
-  figs_dark[[id]] <- env_dark$p
-}
+figs     <- run_figure_scripts(plot_dir)
 
 # visits line for the top banner (writes figs/hero-line.svg)
 source(file.path(plot_dir, "hero_line.R"), local = new.env())
-```
 
-```{r}
-#| label: show-fig
-#| include: false
-
-# Interactive version of a figure, in a light and a dark copy; the page's CSS
-# shows the copy that matches the color mode. The same hover style is used on
-# every chart: the hovered item stays solid and everything else fades.
 show_fig <- function(id, w, h) {
-  clear <- theme(plot.background   = element_rect(fill = "transparent", color = NA),
-                 panel.background  = element_rect(fill = "transparent", color = NA),
-                 legend.background = element_rect(fill = "transparent", color = NA),
-                 legend.key        = element_rect(fill = "transparent", color = NA))
-  tip_colors <- c(light = "background:#fff;color:#22201c;border:1px solid #ddd;",
-                  dark  = "background:#16291f;color:#ece6d8;border:1px solid rgba(255,255,255,.15);")
-  label <- sprintf("Interactive version of Figure %d. The Static tab has the image with a full text description.",
-                   as.integer(substr(id, 4, 5)))
-  aria  <- sprintf("function(el){el.setAttribute('role','img');el.setAttribute('aria-label',%s);}",
-                   jsonlite::toJSON(label, auto_unbox = TRUE))
-
-  widget <- function(plot, mode) {
-    old <- theme_set(theme_parks(dark = mode == "dark"))
-    on.exit(theme_set(old))
-    girafe(
-      ggobj = plot + clear,
-      width_svg = w, height_svg = h, bg = "transparent",
-      options = list(
-        opts_hover(css = "opacity:1;"),
-        opts_hover_inv(css = "opacity:0.3;"),
-        opts_hover_key(css = "opacity:1;stroke-width:2px;"),
-        opts_tooltip(css = paste0(tip_colors[[mode]], "padding:6px 9px;border-radius:6px;",
-                                  "font-family:Inter,sans-serif;font-size:13px;"),
-                     use_fill = FALSE),
-        opts_selection(type = "none"),
-        opts_toolbar(saveaspng = FALSE)
-      )
-    ) |>
-      htmlwidgets::onRender(aria)
-  }
-
-  htmltools::tagList(
-    htmltools::div(class = "chart-light", widget(figs[[id]], "light")),
-    htmltools::div(class = "chart-dark",  widget(figs_dark[[id]], "dark"))
-  )
+  interactive_fig(figs$light[[id]], figs$dark[[id]], w, h, number = as.integer(substr(id, 4, 5)))
 }
 ```
 
